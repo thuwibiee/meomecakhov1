@@ -63,14 +63,14 @@ export const CatSelectionModal: React.FC<CatSelectionModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl bg-[#FFF9F4] border-4 sm:border-6 border-[#795653] shadow-[8px_8px_0px_#795653] rounded-3xl p-4 sm:p-6 overflow-y-auto max-h-[90vh] flex flex-col cursor-default"
+        className="relative w-full max-w-2xl bg-[#FFF9F0] border-4 sm:border-6 border-[#795653] shadow-[8px_8px_0px_#795653] rounded-3xl p-4 sm:p-6 overflow-y-auto max-h-[90vh] flex flex-col cursor-default"
       >
         {/* Header Ribbon */}
         <div className="flex items-center justify-between border-b-3 border-[#795653] pb-3 mb-3">
           <div className="flex items-center gap-2">
             <div>
               <h2
-                className="text-base sm:text-lg font-black text-[#D6336C] tracking-wide"
+                className="text-base sm:text-lg font-black text-[#C84B1F] tracking-wide"
                 style={{ fontFamily: "'Tiny5', 'Press Start 2P', monospace" }}
               >
                 <span style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}>
@@ -86,7 +86,7 @@ export const CatSelectionModal: React.FC<CatSelectionModalProps> = ({
                 retroAudio.playBlip(320, 0.05);
                 onClose();
               }}
-              className="w-8 h-8 rounded-xl bg-[#FFE5EC] hover:bg-[#FFB3C6] border-2 border-[#795653] text-[#795653] font-black text-xs flex items-center justify-center cursor-pointer shadow-[2px_2px_0px_#795653]"
+              className="w-8 h-8 rounded-xl bg-[#FFF0DE] hover:bg-[#FFD6A6] border-2 border-[#795653] text-[#795653] font-black text-xs flex items-center justify-center cursor-pointer shadow-[2px_2px_0px_#795653]"
             >
               ✕
             </button>
@@ -111,13 +111,13 @@ export const CatSelectionModal: React.FC<CatSelectionModalProps> = ({
                   onClick={() => handleSelectAvatar(cat)}
                   className={`group relative p-2.5 sm:p-3 rounded-2xl border-3 cursor-pointer transition-all flex flex-col items-center justify-between text-center select-none ${
                     isSelected
-                      ? 'bg-[#FFE5EC] border-[#D6336C] shadow-[4px_4px_0px_#D6336C] -translate-y-1'
-                      : 'bg-white hover:bg-[#FFF5F8] border-[#795653] shadow-[2px_2px_0px_#795653] hover:-translate-y-0.5'
+                      ? 'bg-[#FFF0DE] border-[#C84B1F] shadow-[4px_4px_0px_#C84B1F] -translate-y-1'
+                      : 'bg-white hover:bg-[#FFF0DE] border-[#795653] shadow-[2px_2px_0px_#795653] hover:-translate-y-0.5'
                   }`}
                 >
                   {/* Selected Badge */}
                   {isSelected && (
-                    <div className="absolute -top-2.5 -right-2 px-1.5 py-0.5 bg-[#D6336C] text-white text-[9px] font-black rounded-full border border-white shadow-xs">
+                    <div className="absolute -top-2.5 -right-2 px-1.5 py-0.5 bg-[#C84B1F] text-white text-[9px] font-black rounded-full border border-white shadow-xs">
                       ✓ ĐANG CHỌN
                     </div>
                   )}
@@ -128,7 +128,7 @@ export const CatSelectionModal: React.FC<CatSelectionModalProps> = ({
                       src={cat.avatarUrl}
                       alt={cat.name}
                       className={`w-full h-full object-contain transition-transform duration-200 ${
-                        isSelected ? 'scale-110 drop-shadow-[0_4px_0_rgba(214,51,108,0.25)]' : 'group-hover:scale-105'
+                        isSelected ? 'scale-110 drop-shadow-[0_4px_0_rgba(200,75,31,0.25)]' : 'group-hover:scale-105'
                       }`}
                       style={{ imageRendering: 'pixelated' }}
                     />
@@ -150,7 +150,7 @@ export const CatSelectionModal: React.FC<CatSelectionModalProps> = ({
 
           {/* Selected Cat Detail Spotlight */}
           <div className="p-3 bg-white border-2 border-[#795653] rounded-2xl shadow-[2px_2px_0px_#795653] flex items-center gap-3">
-            <div className="w-14 h-14 bg-[#FFE5EC] border-2 border-[#D6336C] rounded-xl flex items-center justify-center shrink-0">
+            <div className="w-14 h-14 bg-[#FFF0DE] border-2 border-[#C84B1F] rounded-xl flex items-center justify-center shrink-0">
               <img
                 src={selectedCat.avatarUrl}
                 alt={selectedCat.name}
@@ -160,7 +160,7 @@ export const CatSelectionModal: React.FC<CatSelectionModalProps> = ({
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-black text-[#D6336C]" style={{ fontFamily: 'Tiny5' }}>
+                <span className="text-xs font-black text-[#C84B1F]" style={{ fontFamily: 'Tiny5' }}>
                   {selectedCat.name}
                 </span>
                 <span
@@ -187,7 +187,7 @@ export const CatSelectionModal: React.FC<CatSelectionModalProps> = ({
                 onChange={(e) => setCatName(e.target.value)}
                 maxLength={20}
                 placeholder="Nhập tên chú mèo (VD: Bánh Mì, Bé Mập, Hạt Tiêu...)"
-                className="flex-1 px-3.5 py-2.5 bg-white border-3 border-[#795653] rounded-xl text-sm font-black text-[#795653] focus:outline-none focus:border-[#D6336C] shadow-[2px_2px_0px_#795653]"
+                className="flex-1 px-3.5 py-2.5 bg-white border-3 border-[#795653] rounded-xl text-sm font-black text-[#795653] focus:outline-none focus:border-[#C84B1F] shadow-[2px_2px_0px_#795653]"
                 style={{ fontFamily: "'Tiny5', 'Press Start 2P', monospace" }}
               />
 
@@ -203,7 +203,7 @@ export const CatSelectionModal: React.FC<CatSelectionModalProps> = ({
             </div>
 
             {errorMessage && (
-              <div className="p-2 bg-[#FFE5EC] border-2 border-[#D6336C] rounded-xl text-xs font-black text-[#D6336C]">
+              <div className="p-2 bg-[#FFF0DE] border-2 border-[#C84B1F] rounded-xl text-xs font-black text-[#C84B1F]">
                 ⚠️ {errorMessage}
               </div>
             )}
@@ -213,7 +213,7 @@ export const CatSelectionModal: React.FC<CatSelectionModalProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3.5 bg-[#FF8FAB] hover:bg-[#FF7599] disabled:opacity-50 text-white font-black text-sm sm:text-base rounded-2xl border-4 border-[#795653] shadow-[4px_4px_0px_#795653] hover:shadow-[2px_2px_0px_#795653] hover:translate-y-0.5 active:translate-y-1 cursor-pointer flex items-center justify-center gap-2 select-none"
+                className="w-full py-3.5 bg-[#FF8E5B] hover:bg-[#DF5F26] disabled:opacity-50 text-white font-black text-sm sm:text-base rounded-2xl border-4 border-[#795653] shadow-[4px_4px_0px_#795653] hover:shadow-[2px_2px_0px_#795653] hover:translate-y-0.5 active:translate-y-1 cursor-pointer flex items-center justify-center gap-2 select-none"
                 style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', 'Press Start 2P', monospace" }}
               >
                 {isSubmitting ? (

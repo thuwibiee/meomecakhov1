@@ -251,14 +251,14 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
     <div className="w-full max-w-[820px] mx-auto py-2 sm:py-6 px-1 sm:px-4">
       {/* ================= SUCCESS STATE ================= */}
       {submittedOrder ? (
-        <div className="bg-[#FFF9F4] rounded-[28px] border-2 border-[#FFB3C6] p-6 sm:p-10 shadow-kawaii text-[#795653] animate-in fade-in zoom-in-95 duration-200 space-y-6">
+        <div className="bg-[#FFF9F0] rounded-[28px] border-2 border-[#FFD0A6] p-6 sm:p-10 shadow-kawaii text-[#795653] animate-in fade-in zoom-in-95 duration-200 space-y-6">
           {/* Header Badge */}
           <div className="text-center space-y-2">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#FFE5EC] border-2 border-[#FF8FAB] text-2xl shadow-inner mb-2 animate-bounce">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#FFF0DE] border-2 border-[#FF8E5B] text-2xl shadow-inner mb-2 animate-bounce">
               💌
             </div>
             <h2
-              className="text-xl sm:text-2xl font-bold text-[#E13F7C] tracking-wide"
+              className="text-xl sm:text-2xl font-bold text-[#DF5F26] tracking-wide"
               style={{ fontFamily: "'Cal Sans', sans-serif" }}
             >
               TIỆM ĐÃ NHẬN PHIẾU ĐẶT CÁ CỦA QUÝ KHÁCH! ♡
@@ -272,17 +272,17 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
           </div>
 
           {/* Receipt Details Ticket */}
-          <div className="bg-white rounded-2xl border-2 border-dashed border-[#FFB3C6] p-5 sm:p-6 space-y-4 shadow-xs">
+          <div className="bg-white rounded-2xl border-2 border-dashed border-[#FFD0A6] p-5 sm:p-6 space-y-4 shadow-xs">
             {/* Order Code Highlight */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#FFE5EC]/60 border border-[#FF8FAB]/40">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#FFF0DE]/60 border border-[#FF8E5B]/40">
               <div className="flex items-center gap-2.5">
-                <Ticket className="w-5 h-5 text-[#E13F7C] shrink-0" />
+                <Ticket className="w-5 h-5 text-[#DF5F26] shrink-0" />
                 <div>
                   <div className="text-[10px] uppercase font-bold text-[#795653]/70 tracking-wider">
                     MÃ PHIẾU ĐẶT CÁ
                   </div>
                   <div
-                    className="text-lg sm:text-xl font-black text-[#E13F7C] font-mono tracking-wider"
+                    className="text-lg sm:text-xl font-black text-[#DF5F26] font-mono tracking-wider"
                   >
                     {submittedOrder.requestId}
                   </div>
@@ -292,7 +292,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
               <button
                 type="button"
                 onClick={() => handleCopyCode(submittedOrder.requestId)}
-                className="self-start sm:self-auto flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#FFE5EC] text-[#795653] border border-[#FF8FAB]/50 text-xs font-bold transition-all shadow-2xs active:scale-95 cursor-pointer"
+                className="self-start sm:self-auto flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#FFF0DE] text-[#795653] border border-[#FF8E5B]/50 text-xs font-bold transition-all shadow-2xs active:scale-95 cursor-pointer"
               >
                 {copiedCode ? (
                   <>
@@ -301,7 +301,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5 text-[#E13F7C]" />
+                    <Copy className="w-3.5 h-3.5 text-[#DF5F26]" />
                     <span style={{ fontFamily: "'Cal Sans', sans-serif" }}>Sao chép mã</span>
                   </>
                 )}
@@ -310,7 +310,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
 
             {/* Other details */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
-              <div className="p-3 rounded-xl bg-[#FFF9F4] border border-[#795653]/15">
+              <div className="p-3 rounded-xl bg-[#FFF9F0] border border-[#795653]/15">
                 <span className="text-[10px] uppercase font-bold text-[#795653]/60 block mb-1">
                   TÊN CÁ KHÔ
                 </span>
@@ -322,7 +322,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
                 </span>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#FFF9F4] border border-[#795653]/15">
+              <div className="p-3 rounded-xl bg-[#FFF9F0] border border-[#795653]/15">
                 <span className="text-[10px] uppercase font-bold text-[#795653]/60 block mb-1">
                   TRẠNG THÁI
                 </span>
@@ -332,7 +332,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
                 </span>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#FFF9F4] border border-[#795653]/15">
+              <div className="p-3 rounded-xl bg-[#FFF9F0] border border-[#795653]/15">
                 <span className="text-[10px] uppercase font-bold text-[#795653]/60 block mb-1">
                   THỜI GIAN GỬI
                 </span>
@@ -345,7 +345,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
 
             {/* Quick summary of what was written */}
             {submittedOrder.description && (
-              <div className="p-3.5 rounded-xl bg-[#FFF9F4] border border-[#795653]/15 text-xs space-y-1">
+              <div className="p-3.5 rounded-xl bg-[#FFF9F0] border border-[#795653]/15 text-xs space-y-1">
                 <span className="font-bold text-[#795653] block text-[11px]">
                   Miêu tả tóm tắt:
                 </span>
@@ -371,7 +371,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
             <button
               type="button"
               onClick={handleStartNewOrder}
-              className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-[#FF8FAB] hover:bg-[#ff7b9d] text-[#795653] font-bold text-xs shadow-xs hover:shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-[#FF8E5B] hover:bg-[#FF8E5B] text-[#795653] font-bold text-xs shadow-xs hover:shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
               style={{ fontFamily: "'Cal Sans', sans-serif" }}
             >
               <Send className="w-4 h-4" />
@@ -381,20 +381,20 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
         </div>
       ) : (
         /* ================= ORDER SHEET FORM ================= */
-        <div className="bg-[#FFF9F4] rounded-[28px] border-2 border-[#FFB3C6] p-5 sm:p-9 shadow-kawaii text-[#795653] relative space-y-6">
+        <div className="bg-[#FFF9F0] rounded-[28px] border-2 border-[#FFD0A6] p-5 sm:p-9 shadow-kawaii text-[#795653] relative space-y-6">
           {/* Top Cute Hanging Clip / Corner Ribbon */}
-          <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#FFE5EC] border border-[#FF8FAB] shadow-2xs text-[11px] font-bold text-[#E13F7C] flex items-center gap-1.5 tracking-wider uppercase">
+          <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#FFF0DE] border border-[#FF8E5B] shadow-2xs text-[11px] font-bold text-[#DF5F26] flex items-center gap-1.5 tracking-wider uppercase">
             <span>⋆🐾°</span>
             <span className="text-[9px] sm:text-[11px]" style={{ fontFamily: "'Cal Sans', sans-serif" }}>MÈO MÊ CÁ KHÔ · SPECIAL ORDER</span>
             <span>⋆🐾°</span>
           </div>
 
           {/* ================= 2. PHẦN ĐẦU PHIẾU ================= */}
-          <div className="text-center pt-3 pb-2 space-y-2 border-b-2 border-dashed border-[#FFB3C6]/60">
+          <div className="text-center pt-3 pb-2 space-y-2 border-b-2 border-dashed border-[#FFD0A6]/60">
             {/* Main Header Title */}
             <div className="flex items-center justify-center">
               <h1
-                className="text-[22px] sm:text-3xl font-extrabold text-[#E13F7C] tracking-wide text-center"
+                className="text-[22px] sm:text-3xl font-extrabold text-[#DF5F26] tracking-wide text-center"
                 style={{ fontFamily: "'Cal Sans', sans-serif" }}
               >
                 ⋆.𐙚 ̊ PHIẾU ĐẶT CÁ KHÔ ⋆.𐙚 ̊
@@ -404,18 +404,18 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
             {/* Welcoming Greeting */}
             <p
               className="max-w-xl mx-auto leading-relaxed"
-              style={{ fontFamily: "'Cal Sans', sans-serif", color: '#ff81b3', fontSize: '13px' }}
+              style={{ fontFamily: "'Cal Sans', sans-serif", color: '#E6763A', fontSize: '13px' }}
             >
               Chào mừng quý khách đến khu vực đặt cá khô theo yêu cầu! Hãy để lại đơn đặt cá khô của mình tại đây nhé ♡
             </p>
 
             {/* < LƯU Ý > Notice Box */}
-            <div className="mt-3 inline-block max-w-2xl mx-auto p-3 sm:p-3.5 rounded-2xl bg-[#FFE5EC]/70 border border-[#FF8FAB]/50 text-left text-xs leading-relaxed shadow-2xs">
+            <div className="mt-3 inline-block max-w-2xl mx-auto p-3 sm:p-3.5 rounded-2xl bg-[#FFF0DE]/70 border border-[#FF8E5B]/50 text-left text-xs leading-relaxed shadow-2xs">
               <div className="flex items-start gap-2">
                 <span className="text-sm shrink-0">⚠️</span>
                 <div>
                   <span
-                    className="font-bold text-[#E13F7C] uppercase tracking-wide block mb-0.5 text-[11px]"
+                    className="font-bold text-[#DF5F26] uppercase tracking-wide block mb-0.5 text-[11px]"
                     style={{ fontFamily: "'Cal Sans', sans-serif" }}
                   >
                     &lt; LƯU Ý &gt;
@@ -432,21 +432,21 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
           </div>
 
           {/* ================= 3. MÃ PHIẾU ĐẶT CÁ ================= */}
-          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-dashed border-[#FFB3C6] flex items-center justify-between gap-3 shadow-2xs">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white border border-dashed border-[#FFD0A6] flex items-center justify-between gap-3 shadow-2xs">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-[#FFE5EC] border border-[#FF8FAB]/40 flex items-center justify-center text-[#E13F7C] text-sm shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-[#FFF0DE] border border-[#FF8E5B]/40 flex items-center justify-center text-[#DF5F26] text-sm shrink-0">
                 🏷️
               </div>
               <div>
                 <span
                   className="text-[10px] uppercase font-bold tracking-wider block"
-                  style={{ fontFamily: "'Cal Sans', sans-serif", color: '#e13f7c' }}
+                  style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}
                 >
                   MÃ PHIẾU ĐẶT CÁ
                 </span>
                 <span
                   className="text-xs sm:text-sm italic"
-                  style={{ fontFamily: "'Nunito', sans-serif", color: '#cfacac', fontWeight: 'normal' }}
+                  style={{ fontFamily: "'Nunito', sans-serif", color: '#C49A7C', fontWeight: 'normal' }}
                 >
                   Mã phiếu sẽ được cấp sau khi gửi thành công
                 </span>
@@ -454,7 +454,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
             </div>
 
             <div
-              className="hidden sm:flex items-center gap-1 text-[11px] font-bold text-[#E13F7C]/60 bg-[#FFF9F4] px-2.5 py-1 rounded-lg border border-[#FFB3C6]/40"
+              className="hidden sm:flex items-center gap-1 text-[11px] font-bold text-[#DF5F26]/60 bg-[#FFF9F0] px-2.5 py-1 rounded-lg border border-[#FFD0A6]/40"
               style={{ fontFamily: "'Cal Sans', sans-serif" }}
             >
               REQ-XXXX
@@ -473,7 +473,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
               <button
                 type="button"
                 onClick={onOpenAuth}
-                className="py-1.5 px-4 rounded-xl bg-[#FF8FAB] hover:bg-[#ff7b9d] text-[#795653] font-bold text-xs shrink-0 transition-transform active:scale-95 shadow-2xs cursor-pointer"
+                className="py-1.5 px-4 rounded-xl bg-[#FF8E5B] hover:bg-[#FF8E5B] text-[#795653] font-bold text-xs shrink-0 transition-transform active:scale-95 shadow-2xs cursor-pointer"
                 style={{ fontFamily: "'Cal Sans', sans-serif" }}
               >
                 Đăng Nhập Ngay ♡
@@ -496,7 +496,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
               <label
                 htmlFor="character-name-input"
                 className="text-xs sm:text-sm font-bold flex items-center gap-1.5"
-                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#E13F7C' }}
+                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}
               >
                 <span>𑣲⋆</span>
                 <span>TÊN CÁ KHÔ (NẾU CÓ)</span>
@@ -517,7 +517,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
                 className={`w-full px-4 py-3 rounded-2xl border bg-white text-xs sm:text-sm text-[#795653] placeholder:text-[#795653]/45 transition-all outline-hidden shadow-2xs ${
                   fieldErrors.characterName
                     ? 'border-rose-400 ring-2 ring-rose-200'
-                    : 'border-[#FFB3C6]/60 focus:border-[#FF8FAB] focus:ring-2 focus:ring-[#FF8FAB]/20'
+                    : 'border-[#FFD0A6]/60 focus:border-[#FF8E5B] focus:ring-2 focus:ring-[#FF8E5B]/20'
                 }`}
               />
 
@@ -529,14 +529,14 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
             </div>
 
             {/* Divider */}
-            <div className="border-t border-dashed border-[#FFB3C6]/40" />
+            <div className="border-t border-dashed border-[#FFD0A6]/40" />
 
             {/* Trường 2 — LOẠI CÁ */}
             <div className="space-y-1.5">
               <label
                 htmlFor="fish-type-input"
                 className="text-xs sm:text-sm font-bold flex items-center gap-1.5"
-                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#E13F7C' }}
+                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}
               >
                 <span>𑣲⋆</span>
                 <span>LOẠI CÁ</span>
@@ -557,7 +557,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
                 className={`w-full px-4 py-3 rounded-2xl border bg-white text-xs sm:text-sm text-[#795653] placeholder:text-[#795653]/45 transition-all outline-hidden shadow-2xs ${
                   fieldErrors.fishType
                     ? 'border-rose-400 ring-2 ring-rose-200'
-                    : 'border-[#FFB3C6]/60 focus:border-[#FF8FAB] focus:ring-2 focus:ring-[#FF8FAB]/20'
+                    : 'border-[#FFD0A6]/60 focus:border-[#FF8E5B] focus:ring-2 focus:ring-[#FF8E5B]/20'
                 }`}
               />
 
@@ -569,20 +569,20 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
             </div>
 
             {/* Divider */}
-            <div className="border-t border-dashed border-[#FFB3C6]/40" />
+            <div className="border-t border-dashed border-[#FFD0A6]/40" />
 
             {/* Trường 3 — MIÊU TẢ CÁ KHÔ */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between" style={{ color: '#E13F7C' }}>
+              <div className="flex items-center justify-between" style={{ color: '#DF5F26' }}>
                 <label
                   htmlFor="description-textarea"
                   className="text-xs sm:text-sm font-bold flex items-center gap-1.5"
-                  style={{ fontFamily: "'Cal Sans', sans-serif", color: '#E13F7C' }}
+                  style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}
                 >
                   <span>𑣲⋆</span>
                   <span style={{ fontSize: '15px', fontFamily: 'Tiny5' }}>MIÊU TẢ CÁ KHÔ</span>
                 </label>
-                <span className="text-xs font-medium" style={{ color: '#E13F7C', fontSize: '15px', fontFamily: 'Tiny5' }}>
+                <span className="text-xs font-medium" style={{ color: '#DF5F26', fontSize: '15px', fontFamily: 'Tiny5' }}>
                   {description.length}/5000
                 </span>
               </div>
@@ -602,7 +602,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
                 className={`w-full p-4 rounded-2xl border bg-white text-xs sm:text-sm text-[#795653] placeholder:text-[#795653]/45 leading-relaxed transition-all outline-hidden shadow-2xs resize-y min-h-[110px] ${
                   fieldErrors.description
                     ? 'border-rose-400 ring-2 ring-rose-200'
-                    : 'border-[#FFB3C6]/60 focus:border-[#FF8FAB] focus:ring-2 focus:ring-[#FF8FAB]/20'
+                    : 'border-[#FFD0A6]/60 focus:border-[#FF8E5B] focus:ring-2 focus:ring-[#FF8E5B]/20'
                 }`}
               />
 
@@ -614,20 +614,20 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
             </div>
 
             {/* Divider */}
-            <div className="border-t border-dashed border-[#FFB3C6]/40" />
+            <div className="border-t border-dashed border-[#FFD0A6]/40" />
 
             {/* Trường 4 — IDEA CỐT TRUYỆN (Lớn nhất trong toàn bộ phiếu) */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between" style={{ color: '#E13F7C' }}>
+              <div className="flex items-center justify-between" style={{ color: '#DF5F26' }}>
                 <label
                   htmlFor="plot-idea-textarea"
                   className="text-xs sm:text-sm font-bold flex items-center gap-1.5"
-                  style={{ fontFamily: "'Cal Sans', sans-serif", color: '#E13F7C' }}
+                  style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}
                 >
                   <span>𑣲⋆</span>
                   <span>IDEA CỐT TRUYỆN</span>
                 </label>
-                <span className="text-[10px] font-medium" style={{ color: '#E13F7C' }}>
+                <span className="text-[10px] font-medium" style={{ color: '#DF5F26' }}>
                   {plotIdea.length}/8000
                 </span>
               </div>
@@ -647,7 +647,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
                 className={`w-full p-4 rounded-2xl border bg-white text-xs sm:text-sm text-[#795653] placeholder:text-[#795653]/45 leading-relaxed transition-all outline-hidden shadow-2xs resize-y min-h-[170px] ${
                   fieldErrors.plotIdea
                     ? 'border-rose-400 ring-2 ring-rose-200'
-                    : 'border-[#FFB3C6]/60 focus:border-[#FF8FAB] focus:ring-2 focus:ring-[#FF8FAB]/20'
+                    : 'border-[#FFD0A6]/60 focus:border-[#FF8E5B] focus:ring-2 focus:ring-[#FF8E5B]/20'
                 }`}
               />
 
@@ -659,20 +659,20 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
             </div>
 
             {/* Divider */}
-            <div className="border-t border-dashed border-[#FFB3C6]/40" />
+            <div className="border-t border-dashed border-[#FFD0A6]/40" />
 
             {/* Trường 5 — THÔNG TIN KHÁC */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between" style={{ color: '#E13F7C' }}>
+              <div className="flex items-center justify-between" style={{ color: '#DF5F26' }}>
                 <label
                   htmlFor="extra-notes-textarea"
                   className="text-xs sm:text-sm font-bold flex items-center gap-1.5"
-                  style={{ fontFamily: "'Cal Sans', sans-serif", color: '#E13F7C' }}
+                  style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}
                 >
                   <span>𑣲⋆</span>
                   <span>THÔNG TIN KHÁC</span>
                 </label>
-                <span className="text-[10px] font-medium" style={{ color: '#E13F7C' }}>
+                <span className="text-[10px] font-medium" style={{ color: '#DF5F26' }}>
                   {extraNotes.length}/3000
                 </span>
               </div>
@@ -692,7 +692,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
                 className={`w-full p-3.5 rounded-2xl border bg-white text-xs sm:text-sm text-[#795653] placeholder:text-[#795653]/45 leading-relaxed transition-all outline-hidden shadow-2xs resize-y min-h-[90px] ${
                   fieldErrors.extraNotes
                     ? 'border-rose-400 ring-2 ring-rose-200'
-                    : 'border-[#FFB3C6]/60 focus:border-[#FF8FAB] focus:ring-2 focus:ring-[#FF8FAB]/20'
+                    : 'border-[#FFD0A6]/60 focus:border-[#FF8E5B] focus:ring-2 focus:ring-[#FF8E5B]/20'
                 }`}
               />
 
@@ -712,7 +712,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
                   isButtonPressed ? 'btn-pressed' : ''
                 }`}
                 style={{
-                  color: '#D6336C',
+                  color: '#C84B1F',
                   textShadow: '0 1px 2px rgba(255, 255, 255, 0.95)',
                   fontFamily: "'Cal Sans', sans-serif",
                 }}
@@ -722,7 +722,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
 
                 {isSubmitting ? (
                   <span className="relative z-10 flex items-center justify-center gap-2 font-black">
-                    <Loader2 className="w-5 h-5 animate-spin text-[#D6336C]" />
+                    <Loader2 className="w-5 h-5 animate-spin text-[#C84B1F]" />
                     <span>ĐANG GỬI PHIẾU ĐẶT CÁ...</span>
                   </span>
                 ) : (
@@ -735,10 +735,10 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
           </form>
 
           {/* Bottom Stationery Stamp / Note */}
-          <div className="text-center pt-2 pb-1 border-t border-[#FFB3C6]/30">
+          <div className="text-center pt-2 pb-1 border-t border-[#FFD0A6]/30">
             <span
               className="text-[11px] italic"
-              style={{ color: '#E13F7C', fontFamily: "'Cal Sans', sans-serif" }}
+              style={{ color: '#DF5F26', fontFamily: "'Cal Sans', sans-serif" }}
             >
               Tiệm Mèo Mê Cá Khô cảm ơn quý khách đã ghé chơi và gửi gắm những ý tưởng dễ thương ⋆🐾°
             </span>
@@ -748,17 +748,17 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
 
       {/* ================= USER'S ORDER HISTORY ================= */}
       {user && (
-        <div className="mt-8 bg-white/80 rounded-3xl border border-[#FFB3C6]/60 p-4 sm:p-6 shadow-xs space-y-3">
+        <div className="mt-8 bg-white/80 rounded-3xl border border-[#FFD0A6]/60 p-4 sm:p-6 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <button
               type="button"
               onClick={() => setShowHistory(!showHistory)}
               className="flex items-center gap-2 text-left cursor-pointer group"
             >
-              <Ticket className="w-4 h-4 text-[#E13F7C]" />
+              <Ticket className="w-4 h-4 text-[#DF5F26]" />
               <span
                 className="text-sm font-bold uppercase transition-colors"
-                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#e13f7c' }}
+                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}
               >
                 LỊCH SỬ ĐẶT PHIẾU ({myOrders.length})
               </span>
@@ -773,7 +773,7 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
               type="button"
               onClick={fetchMyOrders}
               disabled={isLoadingHistory}
-              className="p-1.5 rounded-lg hover:bg-[#FFE5EC] text-[#795653]/70 hover:text-[#E13F7C] transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-[#FFF0DE] text-[#795653]/70 hover:text-[#DF5F26] transition-colors cursor-pointer"
               title="Làm mới lịch sử"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isLoadingHistory ? 'animate-spin' : ''}`} />
@@ -784,22 +784,22 @@ export const SpecialOrderSection: React.FC<SpecialOrderSectionProps> = ({
             <div className="space-y-3 pt-2">
               {isLoadingHistory ? (
                 <div className="p-6 text-center text-xs text-[#795653]/70">
-                  <Loader2 className="w-4 h-4 animate-spin mx-auto mb-1 text-[#E13F7C]" />
+                  <Loader2 className="w-4 h-4 animate-spin mx-auto mb-1 text-[#DF5F26]" />
                   Đang tải danh sách phiếu đặt...
                 </div>
               ) : myOrders.length === 0 ? (
-                <div className="p-6 text-center text-xs text-[#795653]/70 bg-[#FFF9F4] rounded-2xl border border-dashed border-[#FFB3C6]/60">
+                <div className="p-6 text-center text-xs text-[#795653]/70 bg-[#FFF9F0] rounded-2xl border border-dashed border-[#FFD0A6]/60">
                   Bà chưa gửi phiếu đặt cá nào. Hãy gửi ý tưởng đầu tiên ở trên nhé ♡
                 </div>
               ) : (
                 myOrders.map((ord) => (
                   <div
                     key={ord.id}
-                    className="p-4 rounded-2xl bg-[#FFF9F4] border border-[#FFB3C6]/60 text-xs space-y-2 shadow-2xs"
+                    className="p-4 rounded-2xl bg-[#FFF9F0] border border-[#FFD0A6]/60 text-xs space-y-2 shadow-2xs"
                   >
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-bold text-[#E13F7C]">
+                        <span className="font-mono font-bold text-[#DF5F26]">
                           {ord.requestId}
                         </span>
                         {ord.characterName && (

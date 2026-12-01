@@ -20,7 +20,7 @@ export const StoryModal: React.FC<StoryModalProps> = ({ character, isOpen, onClo
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg bg-[#FFF9F4] rounded-3xl border-2 border-[#795653]/30 shadow-2xl p-6 sm:p-7 text-[#795653] max-h-[90vh] overflow-y-auto flex flex-col animate-in fade-in zoom-in-95 duration-200 cursor-default"
+        className="relative w-full max-w-lg bg-[#FFF9F0] rounded-3xl border-2 border-[#795653]/30 shadow-2xl p-6 sm:p-7 text-[#795653] max-h-[90vh] overflow-y-auto flex flex-col animate-in fade-in zoom-in-95 duration-200 cursor-default"
       >
         {/* Close Button */}
         <button
@@ -59,7 +59,7 @@ export const StoryModal: React.FC<StoryModalProps> = ({ character, isOpen, onClo
             </div>
             <h3
               className="text-xl font-black tracking-tight mt-0.5"
-              style={{ fontFamily: "'Cal Sans', sans-serif", color: '#e13f7c' }}
+              style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}
             >
               {character.name}
             </h3>
@@ -73,10 +73,10 @@ export const StoryModal: React.FC<StoryModalProps> = ({ character, isOpen, onClo
             onClick={() => setActiveTab('backstory')}
             className={`flex-1 py-2 px-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
               activeTab === 'backstory'
-                ? 'bg-[#F6A6B8] shadow-xs'
+                ? 'bg-[#FFB884] shadow-xs'
                 : 'hover:opacity-90'
             }`}
-            style={{ fontFamily: "'Cal Sans', sans-serif", color: '#bc2e64', fontWeight: 'bold' }}
+            style={{ fontFamily: "'Cal Sans', sans-serif", color: '#C84B1F', fontWeight: 'bold' }}
           >
             <BookOpen className="w-3.5 h-3.5" />
             <span>Back-story (Cốt truyện)</span>
@@ -109,7 +109,7 @@ export const StoryModal: React.FC<StoryModalProps> = ({ character, isOpen, onClo
             </div>
           ) : (
             <div
-              className="p-4 rounded-2xl bg-[#FFF9F4] border-2 border-dashed space-y-3"
+              className="p-4 rounded-2xl bg-[#FFF9F0] border-2 border-dashed space-y-3"
               style={{ borderColor: '#3d81a8' }}
             >
               <div
@@ -134,7 +134,7 @@ export const StoryModal: React.FC<StoryModalProps> = ({ character, isOpen, onClo
             type="button"
             onClick={onClose}
             className="py-2 px-5 rounded-xl bg-[#795653]/10 hover:bg-[#795653]/15 font-bold text-xs transition-colors cursor-pointer"
-            style={{ fontFamily: "'Cal Sans', sans-serif", color: '#e13f7c' }}
+            style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}
           >
             Đóng
           </button>

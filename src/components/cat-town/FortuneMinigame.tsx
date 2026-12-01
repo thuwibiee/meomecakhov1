@@ -144,8 +144,8 @@ const CATEGORIES: FortuneCategoryOption[] = [
     id: 'love',
     name: 'Tình Duyên',
     icon: '💖',
-    badgeColor: 'bg-[#FF8FAB]',
-    borderColor: 'border-[#D6336C]',
+    badgeColor: 'bg-[#FF8E5B]',
+    borderColor: 'border-[#C84B1F]',
     description: 'Chuyện con tim, Crush, Red Flags & Duyên Nợ',
   },
   {
@@ -168,8 +168,8 @@ const CATEGORIES: FortuneCategoryOption[] = [
     id: 'cat_wisdom',
     name: 'Phù Thủy Mèo',
     icon: '🔮',
-    badgeColor: 'bg-[#C4A4DA]',
-    borderColor: 'border-[#7209B7]',
+    badgeColor: 'bg-[#FFE2B8]',
+    borderColor: 'border-[#C84B1F]',
     description: 'Lời Khuyên Trí Tuệ & Bí Kíp Phù Thủy Mèo',
   },
 ];
@@ -260,13 +260,13 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
       style={{ imageRendering: 'pixelated' }}
     >
       {/* Top Header Bar */}
-      <header className="w-full bg-[#FFF9F4] border-4 border-[#795653] rounded-2xl p-2.5 sm:p-3 mb-3 flex items-center justify-between shadow-[4px_4px_0px_#795653] z-20">
+      <header className="w-full bg-[#FFF9F0] border-4 border-[#795653] rounded-2xl p-2.5 sm:p-3 mb-3 flex items-center justify-between shadow-[4px_4px_0px_#795653] z-20">
         <button
           onClick={() => {
             retroAudio.playBlip(360, 0.05);
             onBackToMap();
           }}
-          className="pixel-btn-press flex items-center gap-1.5 px-3 py-1.5 bg-[#FFFDF7] hover:bg-[#FFE5EC] text-[#795653] font-bold text-xs rounded-xl border-2 border-[#795653] shadow-[2px_2px_0px_#795653] cursor-pointer"
+          className="pixel-btn-press flex items-center gap-1.5 px-3 py-1.5 bg-[#FFFDF7] hover:bg-[#FFF0DE] text-[#795653] font-bold text-xs rounded-xl border-2 border-[#795653] shadow-[2px_2px_0px_#795653] cursor-pointer"
           style={{ fontFamily: "'Tiny5', monospace" }}
         >
           <span>←</span>
@@ -275,7 +275,7 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
 
         <div className="text-center">
           <h2
-            className="text-sm sm:text-base md:text-lg font-black text-[#7209B7] flex items-center gap-1.5"
+            className="text-sm sm:text-base md:text-lg font-black text-[#C84B1F] flex items-center gap-1.5"
             style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
           >
             <span>🔮</span>
@@ -286,7 +286,7 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
         <div className="flex items-center gap-1.5 px-3 py-1 bg-[#FFFDF7] border-2 border-[#795653] rounded-xl shadow-[2px_2px_0px_#795653]">
           <XuCaIcon className="w-4 h-4 object-contain inline-block shrink-0" />
           <span
-            className="text-xs font-black text-[#D6336C] tabular-nums"
+            className="text-xs font-black text-[#C84B1F] tabular-nums"
             style={{ fontFamily: "'Tiny5', monospace" }}
           >
             {userBalance.toLocaleString('vi-VN')}
@@ -296,9 +296,9 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
 
       {/* Error Toast */}
       {errorMessage && (
-        <div className="w-full mb-3 p-3 rounded-2xl bg-[#FFE5EC] border-2 border-[#D6336C] text-[#795653] font-bold text-xs flex items-center justify-between shadow-xs z-30">
+        <div className="w-full mb-3 p-3 rounded-2xl bg-[#FFF0DE] border-2 border-[#C84B1F] text-[#795653] font-bold text-xs flex items-center justify-between shadow-xs z-30">
           <span>⚠️ {errorMessage}</span>
-          <button onClick={() => setErrorMessage(null)} className="text-[#D6336C] font-black cursor-pointer">
+          <button onClick={() => setErrorMessage(null)} className="text-[#C84B1F] font-black cursor-pointer">
             ✕
           </button>
         </div>
@@ -308,7 +308,7 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
       <div
         className="w-full border-4 sm:border-5 border-[#795653] rounded-3xl p-3 sm:p-5 shadow-[8px_8px_0px_#795653] text-white relative overflow-hidden flex flex-col gap-4"
         style={{
-          backgroundImage: `linear-gradient(to bottom, rgba(18, 8, 31, 0.45), rgba(30, 16, 46, 0.65)), url('${FORTUNE_TENT_BG_URL}')`,
+          backgroundImage: `linear-gradient(to bottom, rgba(58, 24, 10, 0.48), rgba(46, 18, 8, 0.68)), url('${FORTUNE_TENT_BG_URL}')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center center',
           imageRendering: 'pixelated',
@@ -319,7 +319,7 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
           {Array.from({ length: 8 }).map((_, i) => (
             <div
               key={i}
-              className="w-20 h-7 bg-[#7209B7] rounded-b-full border-b-2 border-x border-[#FF8FAB]/50 shadow-xs"
+              className="w-20 h-7 bg-[#C84B1F] rounded-b-full border-b-2 border-x border-[#FF8E5B]/50 shadow-xs"
             />
           ))}
         </div>
@@ -328,8 +328,8 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
         <div className="absolute inset-0 pointer-events-none z-0 opacity-50">
           <div className="absolute top-10 left-10 text-xs animate-ping">✨</div>
           <div className="absolute top-16 right-20 text-sm animate-pulse">⭐</div>
-          <div className="absolute top-36 left-28 text-xs animate-star-twinkle text-purple-300">✨</div>
-          <div className="absolute bottom-24 right-12 text-sm animate-bounce text-pink-300">🌟</div>
+          <div className="absolute top-36 left-28 text-xs animate-star-twinkle text-amber-200">✨</div>
+          <div className="absolute bottom-24 right-12 text-sm animate-bounce text-amber-300">🌟</div>
           <div className="absolute bottom-12 left-16 text-xs animate-pulse text-amber-300">⭐</div>
         </div>
 
@@ -338,7 +338,7 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
         <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch pt-4">
           
           {/* ================= LEFT COLUMN: CATEGORY SELECTOR ================= */}
-          <div className="lg:col-span-3 bg-[#1D0C2E]/92 backdrop-blur-xs border-3 border-[#7209B7] rounded-2xl p-3 shadow-[4px_4px_0px_#12081F] flex flex-col justify-between">
+          <div className="lg:col-span-3 bg-[#441C0E]/92 backdrop-blur-xs border-3 border-[#C84B1F] rounded-2xl p-3 shadow-[4px_4px_0px_#2E1208] flex flex-col justify-between">
             <div>
               <div
                 className="text-xs font-black text-[#FFD166] mb-2.5 flex items-center gap-1.5 uppercase tracking-wider"
@@ -357,8 +357,8 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
                       onClick={() => handleSelectCategory(cat.id)}
                       className={`w-full p-2.5 rounded-xl border-2 transition-all flex items-center gap-2.5 text-left cursor-pointer ${
                         isSelected
-                          ? `${cat.badgeColor} ${cat.borderColor} text-[#795653] font-black shadow-[3px_3px_0px_#12081F] scale-[1.02]`
-                          : 'bg-[#12081F]/80 hover:bg-[#2B1745] border-[#7209B7]/60 text-white/90'
+                          ? `${cat.badgeColor} ${cat.borderColor} text-[#795653] font-black shadow-[3px_3px_0px_#2E1208] scale-[1.02]`
+                          : 'bg-[#2E1208]/80 hover:bg-[#5E2814] border-[#C84B1F]/60 text-white/90'
                       }`}
                       style={{ fontFamily: "'Tiny5', monospace" }}
                     >
@@ -369,7 +369,7 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
                         </div>
                         <div
                           className={`text-[10px] truncate ${
-                            isSelected ? 'text-[#795653]/90 font-bold' : 'text-purple-200/70'
+                            isSelected ? 'text-[#795653]/90 font-bold' : 'text-amber-200/75'
                           }`}
                         >
                           {cat.description}
@@ -389,12 +389,12 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
             {/* Top Random Speech Bubble */}
             <div
               onClick={handleNextQuote}
-              className="relative max-w-sm w-full bg-[#FFF9F4] text-[#795653] border-3 border-[#795653] rounded-2xl p-2.5 shadow-[4px_4px_0px_#12081F] text-center cursor-pointer transition-transform hover:scale-[1.02] active:scale-95 mb-2 z-20"
+              className="relative max-w-sm w-full bg-[#FFF9F0] text-[#795653] border-3 border-[#795653] rounded-2xl p-2.5 shadow-[4px_4px_0px_#2E1208] text-center cursor-pointer transition-transform hover:scale-[1.02] active:scale-95 mb-2 z-20"
               title="Bấm để đổi câu thoại ngẫu nhiên"
             >
               <div
                 className="text-xs font-black leading-snug"
-                style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace", color: '#D6336C' }}
+                style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace", color: '#C84B1F' }}
               >
                 "{WITCH_CAT_QUOTES[currentQuoteIndex]}"
               </div>
@@ -408,14 +408,14 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
             {/* Fixed Sliced Witch Cat Image Container */}
             <div className="relative flex flex-col items-center my-auto">
               <div
-                className="relative w-36 sm:w-44 h-36 sm:h-44 rounded-2xl overflow-hidden border-3 border-[#7209B7] bg-[#221038]/90 shadow-[0_0_25px_rgba(157,78,221,0.6)] flex items-center justify-center transition-all"
+                className="relative w-36 sm:w-44 h-36 sm:h-44 rounded-2xl overflow-hidden border-3 border-[#C84B1F] bg-[#4D2010]/90 shadow-[0_0_25px_rgba(255,142,91,0.55)] flex items-center justify-center transition-all"
                 title={`Mèo Phù Thủy Tiên Tri — ${currentPose.name}`}
               >
                 {/* 1 of 10 Clean Canvas Sliced Image */}
                 <WitchCatCanvasSprite poseIndex={fixedPoseIndex} className="animate-witch-cat" />
 
                 {/* Expression Badge Overlay */}
-                <div className="absolute top-1 right-1 bg-[#7209B7] text-[#FFD166] text-[9px] px-1.5 py-0.5 rounded-md font-bold border border-[#FFD166] shadow-xs">
+                <div className="absolute top-1 right-1 bg-[#C84B1F] text-[#FFD166] text-[9px] px-1.5 py-0.5 rounded-md font-bold border border-[#FFD166] shadow-xs">
                   🧹 {currentPose.name}
                 </div>
               </div>
@@ -432,7 +432,7 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
                 {/* Glowing Crystal Ball */}
                 <div
                   onClick={handleCastFortune}
-                  className={`relative w-20 sm:w-24 h-20 sm:h-24 rounded-full bg-gradient-to-br from-[#E0AAFF] via-[#9D4EDD] to-[#3C096C] border-3 border-[#FFD166] flex items-center justify-center cursor-pointer transition-all animate-crystal-pulse ${
+                  className={`relative w-20 sm:w-24 h-20 sm:h-24 rounded-full bg-gradient-to-br from-[#FFD6A6] via-[#FF8E5B] to-[#8C3214] border-3 border-[#FFD166] flex items-center justify-center cursor-pointer transition-all animate-crystal-pulse ${
                     isRevealing ? 'scale-110 rotate-180 duration-1000' : 'hover:scale-108'
                   }`}
                   title="Nhấn vào Quả Cầu Pha Lê để bói toán"
@@ -446,7 +446,7 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
                 <div className="w-12 sm:w-14 h-3 bg-[#FFD166] border-2 border-[#795653] rounded-t-md -mt-1 shadow-md" />
 
                 {/* Velvet Table */}
-                <div className="w-48 sm:w-56 h-7 bg-[#7209B7] border-3 border-[#795653] rounded-xl shadow-[4px_4px_0px_#12081F] -mt-1 flex items-center justify-center">
+                <div className="w-48 sm:w-56 h-7 bg-[#C84B1F] border-3 border-[#795653] rounded-xl shadow-[4px_4px_0px_#2E1208] -mt-1 flex items-center justify-center">
                   <span
                     className="text-[10px] sm:text-xs text-[#FFD166] font-black tracking-widest uppercase"
                     style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
@@ -462,7 +462,7 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
               <button
                 onClick={handleCastFortune}
                 disabled={isRevealing}
-                className="liquid-glass-btn relative w-full py-3.5 px-6 rounded-2xl bg-[#FF8FAB] hover:bg-[#FF7599] disabled:opacity-50 text-white font-black text-sm sm:text-base border-3 border-[#FFD166] shadow-[4px_4px_0px_#12081F] cursor-pointer flex items-center justify-center gap-2 overflow-hidden transition-transform active:scale-98"
+                className="liquid-glass-btn relative w-full py-3.5 px-6 rounded-2xl bg-[#FF8E5B] hover:bg-[#DF5F26] disabled:opacity-50 text-white font-black text-sm sm:text-base border-3 border-[#FFD166] shadow-[4px_4px_0px_#2E1208] cursor-pointer flex items-center justify-center gap-2 overflow-hidden transition-transform active:scale-98"
                 style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
               >
                 <span className="shimmer-liquid" />
@@ -476,7 +476,7 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
           </div>
 
           {/* ================= RIGHT COLUMN: DAILY STATUS & HISTORY ================= */}
-          <div className="lg:col-span-3 bg-[#1D0C2E]/92 backdrop-blur-xs border-3 border-[#7209B7] rounded-2xl p-3 shadow-[4px_4px_0px_#12081F] flex flex-col justify-between">
+          <div className="lg:col-span-3 bg-[#441C0E]/92 backdrop-blur-xs border-3 border-[#C84B1F] rounded-2xl p-3 shadow-[4px_4px_0px_#2E1208] flex flex-col justify-between">
             <div>
               <div
                 className="text-xs font-black text-[#FFD166] mb-2 flex items-center gap-1.5 uppercase tracking-wider"
@@ -487,14 +487,14 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
               </div>
 
               {/* Status Box */}
-              <div className="p-2.5 rounded-xl bg-[#12081F]/80 border-2 border-[#7209B7]/60 space-y-2">
+              <div className="p-2.5 rounded-xl bg-[#2E1208]/80 border-2 border-[#C84B1F]/60 space-y-2">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-purple-200/80 font-bold" style={{ fontFamily: 'Tiny5' }}>Thưởng đầu ngày:</span>
+                  <span className="text-amber-100/85 font-bold" style={{ fontFamily: 'Tiny5' }}>Thưởng đầu ngày:</span>
                   <span
                     className={`font-black px-2 py-0.5 rounded-md text-[10px] ${
                       hasClaimedToday
                         ? 'bg-emerald-900/60 text-emerald-300 border border-emerald-500/50'
-                        : 'bg-[#FF8FAB]/20 text-[#FF8FAB] border border-[#FF8FAB]/50 animate-pulse'
+                        : 'bg-[#FF8E5B]/20 text-[#FF8E5B] border border-[#FF8E5B]/50 animate-pulse'
                     }`}
                     style={{ fontFamily: 'Tiny5' }}
                   >
@@ -502,7 +502,7 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
                   </span>
                 </div>
 
-                <div className="text-[11px] text-purple-200/90 leading-relaxed" style={{ fontFamily: 'Tiny5' }}>
+                <div className="text-[11px] text-amber-100/90 leading-relaxed" style={{ fontFamily: 'Tiny5' }}>
                   {hasClaimedToday
                     ? 'Bạn đã nhận 10 Xu Cá quẻ đầu ngày! Bạn vẫn có thể tiếp tục xem bói thỏa thích.'
                     : 'Quẻ bói đầu tiên hôm nay sẽ tặng bạn +10 Xu Cá thưởng may mắn!'}
@@ -510,12 +510,12 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
               </div>
 
               {/* Category Spotlight info */}
-              <div className="mt-3 p-2.5 rounded-xl bg-[#2B1745] border border-[#FF8FAB]/40 space-y-1">
-                <div className="text-xs font-black text-[#FF8FAB] flex items-center gap-1" style={{ fontFamily: 'Tiny5' }}>
+              <div className="mt-3 p-2.5 rounded-xl bg-[#5E2814] border border-[#FF8E5B]/40 space-y-1">
+                <div className="text-xs font-black text-[#FF8E5B] flex items-center gap-1" style={{ fontFamily: 'Tiny5' }}>
                   <span>{activeCategoryObj.icon}</span>
                   <span>Đang chọn: {activeCategoryObj.name}</span>
                 </div>
-                <p className="text-[10px] text-purple-100/80 leading-normal" style={{ fontFamily: 'Tiny5' }}>
+                <p className="text-[10px] text-amber-50/85 leading-normal" style={{ fontFamily: 'Tiny5' }}>
                   {activeCategoryObj.description}
                 </p>
               </div>
@@ -530,11 +530,11 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
       {revealedFortune && (
         <div
           onClick={() => setRevealedFortune(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#12081F]/80 backdrop-blur-xs animate-in fade-in select-none overflow-y-auto cursor-pointer"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#2E1208]/80 backdrop-blur-xs animate-in fade-in select-none overflow-y-auto cursor-pointer"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md bg-[#FFF9F4] rounded-3xl border-4 sm:border-5 border-[#795653] p-5 sm:p-6 text-center shadow-[8px_8px_0px_#12081F] animate-in zoom-in-95 overflow-y-auto max-h-[90vh] cursor-default"
+            className="relative w-full max-w-md bg-[#FFF9F0] rounded-3xl border-4 sm:border-5 border-[#795653] p-5 sm:p-6 text-center shadow-[8px_8px_0px_#2E1208] animate-in zoom-in-95 overflow-y-auto max-h-[90vh] cursor-default"
           >
             {/* Top Decorative Sparkles */}
             <div className="absolute top-2 left-4 text-sm animate-bounce">✨</div>
@@ -543,7 +543,7 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
             <div className="text-4xl mb-1 animate-pulse">🔮</div>
 
             <div
-              className="inline-block px-3.5 py-0.5 rounded-full bg-[#7209B7] text-[#FFD166] font-black text-xs mb-2 uppercase border border-[#FFD166]"
+              className="inline-block px-3.5 py-0.5 rounded-full bg-[#C84B1F] text-[#FFD166] font-black text-xs mb-2 uppercase border border-[#FFD166]"
               style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
             >
               {revealedFortune.category === 'love'
@@ -556,14 +556,14 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
             </div>
 
             <h3
-              className="text-base sm:text-lg font-black text-[#D6336C] mb-3 tracking-wide"
+              className="text-base sm:text-lg font-black text-[#C84B1F] mb-3 tracking-wide"
               style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
             >
               {revealedFortune.title}
             </h3>
 
             {/* Witch Cat Personal Comment */}
-            <div className="mb-3 p-2 bg-[#FFE5EC] border-2 border-[#FF8FAB] rounded-xl text-xs font-bold text-[#D6336C] flex items-center gap-2">
+            <div className="mb-3 p-2 bg-[#FFF0DE] border-2 border-[#FF8E5B] rounded-xl text-xs font-bold text-[#C84B1F] flex items-center gap-2">
               <span className="text-base shrink-0">🧙‍♀️</span>
               <span className="text-left text-[11px] leading-tight" style={{ fontFamily: 'Tiny5' }}>
                 "{WITCH_CAT_QUOTES[currentQuoteIndex]}"
@@ -575,12 +575,12 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
               className="p-4 rounded-2xl bg-white border-2 border-[#795653] mb-4 text-left space-y-2.5 shadow-inner"
               style={{ fontFamily: "'Cal Sans', sans-serif" }}
             >
-              <p className="text-xs sm:text-sm leading-relaxed font-semibold text-[#E13F7C]">
+              <p className="text-xs sm:text-sm leading-relaxed font-semibold text-[#DF5F26]">
                 "{revealedFortune.prophecy}"
               </p>
 
               <div className="border-t border-b border-[#795653]/15 py-2 flex items-center justify-between text-xs font-bold text-[#795653]">
-                <span>Con số cát tường: <strong className="text-[#D6336C]">{revealedFortune.luckyNumber}</strong></span>
+                <span>Con số cát tường: <strong className="text-[#C84B1F]">{revealedFortune.luckyNumber}</strong></span>
                 <span>Màu may mắn: <strong className="text-[#0A5EB0]">{revealedFortune.luckyColor}</strong></span>
               </div>
 
@@ -606,7 +606,7 @@ export const FortuneMinigame: React.FC<FortuneMinigameProps> = ({
               style={{
                 fontFamily: "'Tiny5 Duo', 'Tiny5', monospace",
                 color: '#ffffff',
-                backgroundColor: '#FF8FAB',
+                backgroundColor: '#FF8E5B',
               }}
             >
               CẢM ƠN PHÙ THỦY MÈO! 🐾

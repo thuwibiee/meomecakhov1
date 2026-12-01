@@ -60,7 +60,7 @@ export const PixelGameTitle: React.FC<PixelGameTitleProps> = ({
       {/* ================= 1. OPENING / IDLE PIXEL STARS & SPARKLES ================= */}
       {/* Top Left Star */}
       <span
-        className={`absolute -top-3 sm:-top-5 -left-4 sm:-left-8 text-xs sm:text-sm text-[#FF8FAB] pointer-events-none transition-all duration-300 ${
+        className={`absolute -top-3 sm:-top-5 -left-4 sm:-left-8 text-xs sm:text-sm text-[#FF8E5B] pointer-events-none transition-all duration-300 ${
           isOpening ? 'animate-particle-pop' : 'animate-star-twinkle'
         }`}
         style={{ animationDelay: '0.1s' }}
@@ -80,7 +80,7 @@ export const PixelGameTitle: React.FC<PixelGameTitleProps> = ({
 
       {/* Far Right Twinkle Star */}
       <span
-        className={`absolute -top-1 sm:-top-2 -right-4 sm:-right-8 text-xs sm:text-sm text-[#FF8FAB] pointer-events-none transition-all duration-300 ${
+        className={`absolute -top-1 sm:-top-2 -right-4 sm:-right-8 text-xs sm:text-sm text-[#FF8E5B] pointer-events-none transition-all duration-300 ${
           isOpening ? 'animate-particle-pop' : 'animate-star-twinkle'
         }`}
         style={{ animationDelay: '0.2s' }}
@@ -100,7 +100,7 @@ export const PixelGameTitle: React.FC<PixelGameTitleProps> = ({
 
       {/* Bottom Right Star */}
       <span
-        className={`absolute -bottom-2 -right-3 text-[10px] sm:text-xs text-[#FF8FAB] pointer-events-none transition-all duration-300 ${
+        className={`absolute -bottom-2 -right-3 text-[10px] sm:text-xs text-[#FF8E5B] pointer-events-none transition-all duration-300 ${
           isOpening ? 'animate-particle-pop' : 'animate-star-twinkle'
         }`}
         style={{ animationDelay: '0.65s' }}
@@ -112,7 +112,7 @@ export const PixelGameTitle: React.FC<PixelGameTitleProps> = ({
       {isHovered && (
         <div key={burstKey} className="absolute inset-0 pointer-events-none z-30">
           <span
-            className="absolute top-1/4 left-1/4 text-xs text-[#FF8FAB] animate-sparkle-burst"
+            className="absolute top-1/4 left-1/4 text-xs text-[#FF8E5B] animate-sparkle-burst"
             style={{ '--burst-offset': 'translate(-18px, -18px)' } as any}
           >
             ✦
@@ -124,19 +124,19 @@ export const PixelGameTitle: React.FC<PixelGameTitleProps> = ({
             ★
           </span>
           <span
-            className="absolute bottom-1/4 left-1/3 text-xs text-[#D6336C] animate-sparkle-burst"
+            className="absolute bottom-1/4 left-1/3 text-xs text-[#C84B1F] animate-sparkle-burst"
             style={{ '--burst-offset': 'translate(-16px, 16px)' } as any}
           >
             ✧
           </span>
           <span
-            className="absolute bottom-1/3 right-1/3 text-xs text-[#FF8FAB] animate-sparkle-burst"
+            className="absolute bottom-1/3 right-1/3 text-xs text-[#FF8E5B] animate-sparkle-burst"
             style={{ '--burst-offset': 'translate(18px, 18px)' } as any}
           >
             ✦
           </span>
           <span
-            className="absolute -top-1 left-1/2 text-xs text-[#FFF9F4] animate-sparkle-burst"
+            className="absolute -top-1 left-1/2 text-xs text-[#FFF9F0] animate-sparkle-burst"
             style={{ '--burst-offset': 'translate(0px, -22px)' } as any}
           >
             ★
@@ -154,7 +154,7 @@ export const PixelGameTitle: React.FC<PixelGameTitleProps> = ({
         {/* The Text Itself */}
         <h1
           className={`relative z-10 font-black tracking-wider leading-[97px] sm:leading-none -mr-[12px] sm:-mr-[24px] select-none transition-all duration-300 text-[72px] sm:text-[94px] ${
-            isOpening ? 'text-[#FF8FAB]' : 'text-[#FF8FAB] animate-title-neon'
+            isOpening ? 'text-[#FF8E5B]' : 'text-[#FF8E5B] animate-title-neon'
           }`}
           style={{
             fontFamily: "'Tiny5', monospace",
@@ -162,8 +162,8 @@ export const PixelGameTitle: React.FC<PixelGameTitleProps> = ({
             paddingRight: '-19px',
             // Crisp pixel drop shadow + soft pastel glow
             textShadow: isHovered
-              ? '0 0 16px rgba(255, 143, 171, 0.95), 0 0 28px rgba(255, 182, 193, 0.7), 3px 3px 0px #795653'
-              : '3px 3px 0px #795653, 0 0 12px rgba(255, 143, 171, 0.4)',
+              ? '0 0 16px rgba(255, 142, 91, 0.95), 0 0 28px rgba(255, 196, 128, 0.75), 3px 3px 0px #795653'
+              : '3px 3px 0px #795653, 0 0 12px rgba(255, 142, 91, 0.45)',
           }}
         >
           THỊ TRẤN CÁ MÈO

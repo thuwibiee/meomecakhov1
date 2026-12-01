@@ -132,7 +132,7 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
   const formatTransactionType = (type: string) => {
     switch (type) {
       case 'BUY_CHARACTER':
-        return { label: 'Rước Cá Khô', color: 'text-rose-600 bg-rose-50 border-rose-200' };
+        return { label: 'Rước Cá Khô', color: 'text-orange-700 bg-orange-50 border-orange-200' };
       case 'REDEEM_CODE':
         return { label: 'Đổi Mã Giftcode', color: 'text-emerald-600 bg-emerald-50 border-emerald-200' };
       case 'DAILY_QUEST':
@@ -158,7 +158,7 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
   return (
     <div className="space-y-6">
       {/* Wallet Balance Hero Card */}
-      <div className="bg-[#FFF9F4] p-6 sm:p-8 rounded-3xl border-2 border-[#795653]/25 shadow-kawaii relative overflow-hidden">
+      <div className="bg-[#FFF9F0] p-6 sm:p-8 rounded-3xl border-2 border-[#795653]/25 shadow-kawaii relative overflow-hidden">
         {/* Subtle decorative watermark */}
         <div className="absolute -right-6 -bottom-6 opacity-15 select-none pointer-events-none">
           <XuCaIcon className="w-32 h-32 object-contain" />
@@ -168,15 +168,15 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
           <div>
             <h2
               className="text-[#795653]"
-              style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal', color: '#F075AE', fontSize: '15px' }}
+              style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal', color: '#E6763A', fontSize: '15px' }}
             >
-              Tài khoản: <span className="font-black" style={{ color: '#d81c63' }}>{username}</span>
+              Tài khoản: <span className="font-black" style={{ color: '#C84B1F' }}>{username}</span>
             </h2>
             <div className="mt-2 flex items-center gap-2.5">
               <XuCaIcon className="w-9 h-9 sm:w-11 sm:h-11 object-contain shrink-0" />
               <span
                 className="text-4xl sm:text-5xl font-black tracking-tight tabular-nums"
-                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#d22065' }}
+                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#C84B1F' }}
               >
                 {balance}
               </span>
@@ -187,31 +187,31 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
             <button
               onClick={loadHistory}
               className="py-3 px-5 rounded-2xl text-[#795653] font-bold text-xs sm:text-sm border border-[#795653]/25 shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
-              style={{ backgroundColor: '#ffeded' }}
+              style={{ backgroundColor: '#FFF0DE' }}
             >
               <History className="w-4 h-4 text-[#795653]" />
-              <span style={{ fontFamily: "'Cal Sans', sans-serif", color: '#E13F7C' }}>lịch sử giao dịch xu cá</span>
+              <span style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}>lịch sử giao dịch xu cá</span>
             </button>
 
             <button
               onClick={scrollToVouchers}
               className="py-3 px-5 rounded-2xl text-[#795653] font-bold text-xs sm:text-sm border border-[#F7DDA0] shadow-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
-              style={{ backgroundColor: '#ffeded' }}
+              style={{ backgroundColor: '#FFF0DE' }}
             >
               <Ticket className="w-4 h-4 text-[#795653]" />
-              <span style={{ fontFamily: "'Cal Sans', sans-serif", color: '#E13F7C' }}>kho voucher ({vouchers.filter((v) => v.status === 'available').length})</span>
+              <span style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}>kho voucher ({vouchers.filter((v) => v.status === 'available').length})</span>
             </button>
           </div>
         </div>
       </div>
 
       {/* Giftcode Redeem Module */}
-      <div className="bg-[#FFF9F4] p-6 sm:p-7 rounded-3xl border-2 border-[#795653]/25 shadow-kawaii">
+      <div className="bg-[#FFF9F0] p-6 sm:p-7 rounded-3xl border-2 border-[#795653]/25 shadow-kawaii">
         <div className="flex items-center gap-2.5 mb-3">
-          <Gift className="w-5 h-5 text-[#A6536A]" />
+          <Gift className="w-5 h-5 text-[#B85D3B]" />
           <h3
             className="lowercase"
-            style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#d81c63', fontSize: '16px' }}
+            style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#C84B1F', fontSize: '16px' }}
           >
             nhập mã đổi xu cá (giftcode)
           </h3>
@@ -240,7 +240,7 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             placeholder="nhập mã"
-            className="flex-1 px-4 py-3 rounded-2xl border border-[#795653]/30 bg-white text-sm font-bold tracking-wider placeholder:font-normal uppercase text-[#795653] focus:outline-hidden focus:ring-2 focus:ring-[#F6A6B8]"
+            className="flex-1 px-4 py-3 rounded-2xl border border-[#795653]/30 bg-white text-sm font-bold tracking-wider placeholder:font-normal uppercase text-[#795653] focus:outline-hidden focus:ring-2 focus:ring-[#FFB884]"
           />
           <button
             type="submit"
@@ -259,12 +259,12 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
       </div>
 
       {/* KHO VOUCHER SECTION (Moved from Quests to Wallet) */}
-      <div id="kho-voucher-section" className="bg-[#FFF9F4] p-6 sm:p-7 rounded-3xl border-2 border-[#795653]/25 shadow-kawaii space-y-4">
+      <div id="kho-voucher-section" className="bg-[#FFF9F0] p-6 sm:p-7 rounded-3xl border-2 border-[#795653]/25 shadow-kawaii space-y-4">
         <div className="flex items-center justify-between border-b border-[#795653]/15 pb-3">
           <div className="flex items-center gap-2.5">
-            <Ticket className="w-5 h-5 text-[#A6536A]" />
+            <Ticket className="w-5 h-5 text-[#B85D3B]" />
             <h3
-              style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#d81c63', fontSize: '16px' }}
+              style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#C84B1F', fontSize: '16px' }}
             >
               kho voucher
             </h3>
@@ -288,7 +288,7 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
           <div className="py-10 px-4 text-center bg-white/60 rounded-2xl border border-dashed border-[#795653]/20">
             <div className="text-3xl mb-2">🎟️</div>
             <h4
-              style={{ color: '#F075AE', fontFamily: "'Cal Sans', sans-serif", fontSize: '20px', fontWeight: 'normal' }}
+              style={{ color: '#E6763A', fontFamily: "'Cal Sans', sans-serif", fontSize: '20px', fontWeight: 'normal' }}
             >
               kho voucher đang trống
             </h4>
@@ -309,10 +309,10 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#FFF9F4] border border-[#795653]/15 text-[#526C91]">
+                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#FFF9F0] border border-[#795653]/15 text-[#526C91]">
                         {v.code}
                       </span>
-                      <span className="text-xs font-black text-[#A6536A]">
+                      <span className="text-xs font-black text-[#B85D3B]">
                         +{v.coinValue} Xu
                       </span>
                     </div>
@@ -357,7 +357,7 @@ export const WalletSection: React.FC<WalletSectionProps> = ({
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#795653]/45 backdrop-blur-xs transition-opacity duration-200 overflow-y-auto cursor-pointer"
         >
           <div 
-            className="relative w-full max-w-2xl bg-[#FFF9F4] rounded-3xl border-2 border-[#795653]/30 shadow-2xl p-6 sm:p-7 text-[#795653] max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95 duration-200 cursor-default"
+            className="relative w-full max-w-2xl bg-[#FFF9F0] rounded-3xl border-2 border-[#795653]/30 shadow-2xl p-6 sm:p-7 text-[#795653] max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95 duration-200 cursor-default"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-4 border-b border-[#795653]/20">

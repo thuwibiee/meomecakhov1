@@ -79,11 +79,11 @@ export const TownFurnitureShopModal: React.FC<TownFurnitureShopModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#795653]/60 backdrop-blur-xs select-none">
       <div
-        className="relative w-full max-w-4xl bg-[#FFF9F4] rounded-none border-4 sm:border-6 border-[#795653] shadow-[8px_8px_0px_#795653] flex flex-col max-h-[90vh] overflow-hidden"
+        className="relative w-full max-w-4xl bg-[#FFF9F0] rounded-none border-4 sm:border-6 border-[#795653] shadow-[8px_8px_0px_#795653] flex flex-col max-h-[90vh] overflow-hidden"
         style={{ imageRendering: 'pixelated' }}
       >
         {/* Top Header */}
-        <div className="flex items-center justify-between p-3 sm:p-4 bg-[#FFE5EC] border-b-4 border-[#795653]">
+        <div className="flex items-center justify-between p-3 sm:p-4 bg-[#FFF0DE] border-b-4 border-[#795653]">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl sm:text-3xl">🛍️</span>
             <div>
@@ -115,7 +115,7 @@ export const TownFurnitureShopModal: React.FC<TownFurnitureShopModalProps> = ({
             <button
               onClick={onClose}
               aria-label="Đóng tiệm nội thất"
-              className="w-8 h-8 rounded-none bg-white hover:bg-[#FF8FAB] text-[#795653] hover:text-white border-3 border-[#795653] font-black text-sm flex items-center justify-center cursor-pointer shadow-[2px_2px_0px_#795653] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
+              className="w-8 h-8 rounded-none bg-white hover:bg-[#FF8E5B] text-[#795653] hover:text-white border-3 border-[#795653] font-black text-sm flex items-center justify-center cursor-pointer shadow-[2px_2px_0px_#795653] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
             >
               ✕
             </button>
@@ -132,8 +132,8 @@ export const TownFurnitureShopModal: React.FC<TownFurnitureShopModalProps> = ({
                 onClick={() => setActiveCategory(cat.id)}
                 className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs font-black cursor-pointer rounded-none border-3 transition-all shrink-0 ${
                   isActive
-                    ? 'bg-[#FF8FAB] text-white border-[#795653] shadow-[3px_3px_0px_#795653] -translate-y-0.5'
-                    : 'bg-white text-[#795653] border-[#795653]/60 hover:border-[#795653] hover:bg-[#FFE5EC] shadow-[1px_1px_0px_#795653]'
+                    ? 'bg-[#FF8E5B] text-white border-[#795653] shadow-[3px_3px_0px_#795653] -translate-y-0.5'
+                    : 'bg-white text-[#795653] border-[#795653]/60 hover:border-[#795653] hover:bg-[#FFF0DE] shadow-[1px_1px_0px_#795653]'
                 }`}
                 style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
               >
@@ -182,7 +182,7 @@ export const TownFurnitureShopModal: React.FC<TownFurnitureShopModalProps> = ({
               >
                 <div>
                   {/* Item Image Showcase */}
-                  <div className="w-full h-24 sm:h-28 bg-[#FFF9F4] border-2 border-[#795653] rounded-none flex items-center justify-center p-2 mb-2 relative overflow-hidden group">
+                  <div className="w-full h-24 sm:h-28 bg-[#FFF9F0] border-2 border-[#795653] rounded-none flex items-center justify-center p-2 mb-2 relative overflow-hidden group">
                     {/* Price Rank Badge */}
                     <span
                       className="absolute top-1 left-1 text-[9px] font-black px-1.5 py-0.5 bg-white/90 border border-[#795653] rounded-none shadow-[1px_1px_0px_#795653] text-[#795653]"
@@ -236,7 +236,7 @@ export const TownFurnitureShopModal: React.FC<TownFurnitureShopModalProps> = ({
                   <div className="flex items-center gap-1">
                     <XuCaIcon className="w-3.5 h-3.5 object-contain inline-block" />
                     <span
-                      className="text-xs font-black text-[#D6336C] tabular-nums"
+                      className="text-xs font-black text-[#C84B1F] tabular-nums"
                       style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
                     >
                       {item.price}
@@ -248,7 +248,7 @@ export const TownFurnitureShopModal: React.FC<TownFurnitureShopModalProps> = ({
                     disabled={isProcessing || !canAfford}
                     className={`px-2.5 sm:px-3 py-1.5 rounded-none text-[10px] sm:text-[11px] font-black border-2 border-[#795653] shadow-[2px_2px_0px_#795653] cursor-pointer active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all ${
                       canAfford
-                        ? 'bg-[#FF8FAB] hover:bg-[#f37898] text-white'
+                        ? 'bg-[#FF8E5B] hover:bg-[#DF5F26] text-white'
                         : 'bg-neutral-200 text-neutral-500 cursor-not-allowed opacity-60'
                     }`}
                     style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
@@ -264,12 +264,12 @@ export const TownFurnitureShopModal: React.FC<TownFurnitureShopModalProps> = ({
         {/* Shop Footer */}
         <div className="p-3 bg-[#FFF3E0] border-t-4 border-[#795653] flex flex-col sm:flex-row items-center justify-between gap-2">
           <span className="text-[11px] font-bold text-[#795653]/80">
-            💡 Sau khi mua, mở mục <span className="font-black text-[#D6336C]">"🏡 CĂN NHÀ NHỎ"</span> để trang trí hoặc dán tường / lát sàn ngay lập tức!
+            💡 Sau khi mua, mở mục <span className="font-black text-[#C84B1F]">"🏡 CĂN NHÀ NHỎ"</span> để trang trí hoặc dán tường / lát sàn ngay lập tức!
           </span>
 
           <button
             onClick={onClose}
-            className="px-5 py-2 bg-white hover:bg-[#FFE5EC] border-3 border-[#795653] rounded-none text-xs font-black text-[#795653] shadow-[3px_3px_0px_#795653] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer"
+            className="px-5 py-2 bg-white hover:bg-[#FFF0DE] border-3 border-[#795653] rounded-none text-xs font-black text-[#795653] shadow-[3px_3px_0px_#795653] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none cursor-pointer"
             style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
           >
             ĐÓNG TIỆM SHOP

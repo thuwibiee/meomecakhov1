@@ -279,7 +279,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
             retroAudio.playBlip(420, 0.05);
             onBackToMap();
           }}
-          className="retro-pixel-btn px-4 py-2 bg-[#FFF9F4] text-[#795653] font-black text-xs cursor-pointer flex items-center gap-1.5"
+          className="retro-pixel-btn px-4 py-2 bg-[#FFF9F0] text-[#795653] font-black text-xs cursor-pointer flex items-center gap-1.5"
           style={{ fontFamily: "'Tiny5', 'Press Start 2P', monospace" }}
         >
           <span>◄</span>
@@ -294,7 +294,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
               retroAudio.playBlip(560, 0.05);
               setIsCompendiumOpen(true);
             }}
-            className="retro-pixel-btn px-3 py-2 bg-[#FFF9F4] hover:bg-[#FFE5EC] text-[#795653] font-black text-xs cursor-pointer flex items-center gap-1.5"
+            className="retro-pixel-btn px-3 py-2 bg-[#FFF9F0] hover:bg-[#FFF0DE] text-[#795653] font-black text-xs cursor-pointer flex items-center gap-1.5"
             style={{ fontFamily: "'Tiny5', 'Press Start 2P', monospace" }}
           >
             <span>🐟</span>
@@ -308,7 +308,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
                 retroAudio.playBlip(600, 0.05);
                 setIsAdminAssetModalOpen(true);
               }}
-              className="retro-pixel-btn px-3 py-2 bg-[#FF8FAB] text-white font-black text-xs cursor-pointer flex items-center gap-1.5"
+              className="retro-pixel-btn px-3 py-2 bg-[#FF8E5B] text-white font-black text-xs cursor-pointer flex items-center gap-1.5"
               style={{ fontFamily: "'Tiny5', 'Press Start 2P', monospace" }}
             >
               <span>⚙️</span>
@@ -318,18 +318,18 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
 
           {/* Badge Lượt câu hôm nay (Hồng dâu & Kem sữa) */}
           <div
-            className="px-3.5 py-2 bg-[#FFF9F4] border-3 border-[#795653] rounded-none text-xs font-black text-[#795653] shadow-[3px_3px_0px_#795653] flex items-center gap-2"
+            className="px-3.5 py-2 bg-[#FFF9F0] border-3 border-[#795653] rounded-none text-xs font-black text-[#795653] shadow-[3px_3px_0px_#795653] flex items-center gap-2"
             style={{ fontFamily: "'Tiny5', 'Press Start 2P', monospace" }}
           >
             <span>🎣 LƯỢT:</span>
-            <span className="text-[#D6336C]">
+            <span className="text-[#C84B1F]">
               {turnsRemaining} / {dailyLimit}
             </span>
           </div>
 
           {/* Badge Số dư Xu Cá */}
           <div
-            className="px-3.5 py-2 bg-[#FFF9F4] border-3 border-[#795653] rounded-none text-xs font-black text-[#795653] shadow-[3px_3px_0px_#795653] flex items-center gap-1.5"
+            className="px-3.5 py-2 bg-[#FFF9F0] border-3 border-[#795653] rounded-none text-xs font-black text-[#795653] shadow-[3px_3px_0px_#795653] flex items-center gap-1.5"
             style={{ fontFamily: "'Tiny5', 'Press Start 2P', monospace" }}
           >
             <XuCaIcon className="w-4 h-4 object-contain inline-block" />
@@ -340,11 +340,11 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
 
       {/* Error / Alert banner */}
       {errorMessage && (
-        <div className="w-full bg-[#FFE5EC] border-3 border-[#D6336C] rounded-none p-2.5 mb-3 text-xs text-[#795653] font-black flex items-center justify-between shadow-[3px_3px_0px_#D6336C]">
+        <div className="w-full bg-[#FFF0DE] border-3 border-[#C84B1F] rounded-none p-2.5 mb-3 text-xs text-[#795653] font-black flex items-center justify-between shadow-[3px_3px_0px_#C84B1F]">
           <span style={{ fontFamily: "'Tiny5', monospace" }}>⚠️ {errorMessage}</span>
           <button
             onClick={() => setErrorMessage(null)}
-            className="text-[#D6336C] font-black cursor-pointer px-2"
+            className="text-[#C84B1F] font-black cursor-pointer px-2"
             style={{ fontFamily: "'Tiny5', monospace" }}
           >
             ✕
@@ -429,7 +429,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
         {/* Top Status Banner (Bố trí gọn gàng trên bờ cỏ xanh) */}
         <div className="relative z-30 flex items-center justify-between w-full p-2 pt-1.5 pointer-events-none">
           <div
-            className="px-3 py-1 bg-[#FFF9F4] border-2 border-[#795653] rounded-none text-[11px] sm:text-xs font-black text-[#795653] shadow-[2px_2px_0px_#795653] flex items-center gap-1.5"
+            className="px-3 py-1 bg-[#FFF9F0] border-2 border-[#795653] rounded-none text-[11px] sm:text-xs font-black text-[#795653] shadow-[2px_2px_0px_#795653] flex items-center gap-1.5"
             style={{ fontFamily: "'Tiny5', 'Press Start 2P', monospace" }}
           >
             <span>🏷️</span>
@@ -462,7 +462,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
         <div className="absolute top-[160px] sm:top-[180px] md:top-[195px] left-1/2 -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none select-none">
           {/* Tag tên chú mèo của người chơi */}
           <div
-            className="px-2 py-0.5 mb-1 bg-[#FFF9F4] border border-[#795653] rounded-md text-[10px] font-black text-[#D6336C] shadow-[1px_1px_0px_#795653] whitespace-nowrap"
+            className="px-2 py-0.5 mb-1 bg-[#FFF9F0] border border-[#795653] rounded-md text-[10px] font-black text-[#C84B1F] shadow-[1px_1px_0px_#795653] whitespace-nowrap"
             style={{ fontFamily: "'Tiny5', monospace" }}
           >
             🐾 {profile?.cat?.name || 'Cần Thủ Mèo'}
@@ -490,7 +490,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
           >
             {/* 2D Pixel Float Bobber */}
             <div
-              className="w-3.5 h-5 bg-[#FF4D6D] border-2 border-[#795653] shadow-[1px_1px_0px_#795653] rounded-none relative"
+              className="w-3.5 h-5 bg-[#DF5F26] border-2 border-[#795653] shadow-[1px_1px_0px_#795653] rounded-none relative"
               style={{ imageRendering: 'pixelated' }}
             >
               <div className="absolute bottom-0 w-full h-2.5 bg-white" />
@@ -508,9 +508,9 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
         <div className="relative z-20 w-full flex flex-col items-center">
           {/* Reeling Timing Mini-Gauge */}
           {gameState === 'reeling' && (
-            <div className="w-full max-w-md bg-[#FFF9F4] border-4 border-[#795653] rounded-none p-3 shadow-[4px_4px_0px_#795653] mb-3">
+            <div className="w-full max-w-md bg-[#FFF9F0] border-4 border-[#795653] rounded-none p-3 shadow-[4px_4px_0px_#795653] mb-3">
               <div
-                className="text-center text-xs font-black text-[#D6336C] mb-2"
+                className="text-center text-xs font-black text-[#C84B1F] mb-2"
                 style={{ fontFamily: "'Tiny5', 'Press Start 2P', monospace" }}
               >
                 ⚡ NHẤP "GIẬT CẦN" KHI KIM VÀO VÙNG TRÚNG! ⚡
@@ -520,7 +520,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
               <div className="relative w-full h-8 bg-[#FFFDF7] border-3 border-[#795653] rounded-none overflow-hidden">
                 {/* Target Sweet Spot Zone (Hồng Pastel) */}
                 <div
-                  className="absolute top-0 bottom-0 bg-[#FF8FAB] border-x-2 border-[#795653] flex items-center justify-center text-[10px] font-black text-[#795653]"
+                  className="absolute top-0 bottom-0 bg-[#FF8E5B] border-x-2 border-[#795653] flex items-center justify-center text-[10px] font-black text-[#795653]"
                   style={{
                     left: `${targetZone.start}%`,
                     width: `${targetZone.end - targetZone.start}%`,
@@ -532,16 +532,16 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
 
                 {/* Moving Indicator Cursor */}
                 <div
-                  className="absolute top-0 bottom-0 w-3 bg-[#D6336C] border-x-2 border-[#795653] -ml-1.5"
+                  className="absolute top-0 bottom-0 w-3 bg-[#C84B1F] border-x-2 border-[#795653] -ml-1.5"
                   style={{ left: `${gaugePosition}%` }}
                 />
               </div>
 
-              {/* Nút Giật Cần: Màu Hồng Dâu #FF8FAB, không dùng xanh lá */}
+              {/* Nút Giật Cần: Màu Hồng Dâu #FF8E5B, không dùng xanh lá */}
               <button
                 onClick={handleReelIn}
                 disabled={isApiLoading}
-                className="retro-pixel-btn w-full mt-2.5 py-3 bg-[#FF8FAB] hover:bg-[#ff7599] text-white font-black text-sm cursor-pointer flex items-center justify-center gap-1.5"
+                className="retro-pixel-btn w-full mt-2.5 py-3 bg-[#FF8E5B] hover:bg-[#DF5F26] text-white font-black text-sm cursor-pointer flex items-center justify-center gap-1.5"
                 style={{
                   fontFamily: "'Tiny5', 'Press Start 2P', monospace",
                   textShadow: '1px 1px 0px #795653',
@@ -553,13 +553,13 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
             </div>
           )}
 
-          {/* Idle / Lost Action Buttons (NÚT BẤM MÀU HỒNG DÂU #FF8FAB / KEM SỮA #FFF9F4) */}
+          {/* Idle / Lost Action Buttons (NÚT BẤM MÀU HỒNG DÂU #FF8E5B / KEM SỮA #FFF9F0) */}
           {(gameState === 'idle' || gameState === 'lost') && (
             <div className="flex gap-3">
               <button
                 onClick={handleStartCast}
                 disabled={turnsRemaining <= 0}
-                className="retro-pixel-btn px-8 py-3.5 bg-[#FF8FAB] hover:bg-[#ff7599] disabled:bg-[#CCCCCC] disabled:cursor-not-allowed text-white font-black text-sm cursor-pointer flex items-center gap-2"
+                className="retro-pixel-btn px-8 py-3.5 bg-[#FF8E5B] hover:bg-[#DF5F26] disabled:bg-[#CCCCCC] disabled:cursor-not-allowed text-white font-black text-sm cursor-pointer flex items-center gap-2"
                 style={{
                   fontFamily: "'Tiny5', 'Press Start 2P', monospace",
                   textShadow: '1px 1px 0px #795653',
@@ -574,7 +574,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
           {/* Waiting animation message */}
           {gameState === 'waiting' && (
             <div
-              className="py-2.5 px-6 bg-[#FFF9F4] border-3 border-[#795653] rounded-none text-xs font-black text-[#795653] shadow-[3px_3px_0px_#795653] animate-pulse"
+              className="py-2.5 px-6 bg-[#FFF9F0] border-3 border-[#795653] rounded-none text-xs font-black text-[#795653] shadow-[3px_3px_0px_#795653] animate-pulse"
               style={{ fontFamily: "'Tiny5', monospace" }}
             >
               🐾 Suỵt... Giữ im lặng để cá bơi đến gần phao...
@@ -591,12 +591,12 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-sm bg-[#FFF9F4] border-4 border-[#795653] p-5 sm:p-6 text-center shadow-[6px_6px_0px_#795653] rounded-none animate-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto cursor-default"
+            className="relative w-full max-w-sm bg-[#FFF9F0] border-4 border-[#795653] p-5 sm:p-6 text-center shadow-[6px_6px_0px_#795653] rounded-none animate-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto cursor-default"
           >
             {/* Header banner */}
             <div className="text-3xl mb-1 animate-bounce">🎉</div>
             <h3
-              className="text-lg sm:text-xl font-black text-[#D6336C] tracking-wide mb-1"
+              className="text-lg sm:text-xl font-black text-[#C84B1F] tracking-wide mb-1"
               style={{
                 fontFamily: "'Tiny5', 'Press Start 2P', monospace",
                 textShadow: '2px 2px 0px #FFF',
@@ -616,7 +616,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
               const rarityCfg = getRarityConfig(caughtFishData.fish.rarity);
               return (
                 <div
-                  className="p-3.5 bg-[#FFF0F5] border-3 border-[#795653] rounded-none mb-4 flex flex-col items-center shadow-[3px_3px_0px_#795653]"
+                  className="p-3.5 bg-[#FFF0DE] border-3 border-[#795653] rounded-none mb-4 flex flex-col items-center shadow-[3px_3px_0px_#795653]"
                   style={{
                     boxShadow: `3px 3px 0px #795653, 0 0 16px ${rarityCfg.borderColor}50`,
                   }}
@@ -705,7 +705,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
                   retroAudio.playBlip(620, 0.05);
                   setGameState('idle');
                 }}
-                className="retro-pixel-btn flex-1 py-3 bg-[#FF8FAB] hover:bg-[#ff7599] text-white font-black text-xs cursor-pointer flex items-center justify-center gap-1"
+                className="retro-pixel-btn flex-1 py-3 bg-[#FF8E5B] hover:bg-[#DF5F26] text-white font-black text-xs cursor-pointer flex items-center justify-center gap-1"
                 style={{
                   fontFamily: "'Tiny5', 'Press Start 2P', monospace",
                   textShadow: '1px 1px 0px #795653',
@@ -719,7 +719,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
                   retroAudio.playBlip(400, 0.05);
                   onBackToMap();
                 }}
-                className="retro-pixel-btn flex-1 py-3 bg-[#FFF9F4] hover:bg-[#FFE5EC] text-[#795653] font-black text-xs cursor-pointer flex items-center justify-center gap-1"
+                className="retro-pixel-btn flex-1 py-3 bg-[#FFF9F0] hover:bg-[#FFF0DE] text-[#795653] font-black text-xs cursor-pointer flex items-center justify-center gap-1"
                 style={{ fontFamily: "'Tiny5', 'Press Start 2P', monospace" }}
               >
                 <span>VỀ BẢN ĐỒ</span>
@@ -738,11 +738,11 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl bg-[#FFF9F4] border-4 border-[#795653] p-4 sm:p-5 shadow-[6px_6px_0px_#795653] rounded-none max-h-[90vh] flex flex-col cursor-default"
+            className="relative w-full max-w-2xl bg-[#FFF9F0] border-4 border-[#795653] p-4 sm:p-5 shadow-[6px_6px_0px_#795653] rounded-none max-h-[90vh] flex flex-col cursor-default"
           >
             <div className="flex items-center justify-between border-b-2 border-[#795653] pb-2 mb-3">
               <h3
-                className="text-sm font-black text-[#D6336C] flex items-center gap-1.5"
+                className="text-sm font-black text-[#C84B1F] flex items-center gap-1.5"
                 style={{ fontFamily: "'Tiny5', 'Press Start 2P', monospace" }}
               >
                 <span>🐟</span>
@@ -750,7 +750,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
               </h3>
               <button
                 onClick={() => setIsCompendiumOpen(false)}
-                className="retro-pixel-btn px-2.5 py-0.5 bg-[#FFE5EC] text-[#795653] font-black text-xs cursor-pointer"
+                className="retro-pixel-btn px-2.5 py-0.5 bg-[#FFF0DE] text-[#795653] font-black text-xs cursor-pointer"
                 style={{ fontFamily: "'Tiny5', monospace" }}
               >
                 ✕
@@ -774,7 +774,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
                     className="p-2.5 bg-white border-2 border-[#795653] rounded-none flex items-center gap-3 shadow-[2px_2px_0px_#795653]"
                   >
                     {/* Fish Image */}
-                    <div className="w-16 h-16 bg-[#FFF0F5] border border-[#795653] flex items-center justify-center shrink-0">
+                    <div className="w-16 h-16 bg-[#FFF0DE] border border-[#795653] flex items-center justify-center shrink-0">
                       <img
                         src={fish.imageSrc}
                         alt={fish.name}
@@ -832,11 +832,11 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md bg-[#FFF9F4] border-4 border-[#795653] p-5 shadow-[6px_6px_0px_#795653] rounded-none max-h-[90vh] overflow-y-auto cursor-default"
+            className="relative w-full max-w-md bg-[#FFF9F0] border-4 border-[#795653] p-5 shadow-[6px_6px_0px_#795653] rounded-none max-h-[90vh] overflow-y-auto cursor-default"
           >
             <div className="flex items-center justify-between border-b-2 border-[#795653] pb-2 mb-3">
               <h3
-                className="text-sm font-black text-[#D6336C] flex items-center gap-1.5"
+                className="text-sm font-black text-[#C84B1F] flex items-center gap-1.5"
                 style={{ fontFamily: "'Tiny5', 'Press Start 2P', monospace" }}
               >
                 <span>⚙️</span>
@@ -844,7 +844,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
               </h3>
               <button
                 onClick={() => setIsAdminAssetModalOpen(false)}
-                className="retro-pixel-btn px-2 py-0.5 bg-[#FFE5EC] text-[#795653] font-black text-xs cursor-pointer"
+                className="retro-pixel-btn px-2 py-0.5 bg-[#FFF0DE] text-[#795653] font-black text-xs cursor-pointer"
                 style={{ fontFamily: "'Tiny5', monospace" }}
               >
                 ✕
@@ -872,7 +872,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
                   value={customCatUrl}
                   onChange={(e) => setCustomCatUrl(e.target.value)}
                   placeholder="https://.../pixel-cat.png (để trống để dùng mặc định)"
-                  className="w-full px-2.5 py-1.5 bg-white border-2 border-[#795653] text-xs font-mono rounded-none text-[#795653] focus:outline-none focus:border-[#D6336C]"
+                  className="w-full px-2.5 py-1.5 bg-white border-2 border-[#795653] text-xs font-mono rounded-none text-[#795653] focus:outline-none focus:border-[#C84B1F]"
                 />
               </div>
 
@@ -889,7 +889,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
                   value={customDockUrl}
                   onChange={(e) => setCustomDockUrl(e.target.value)}
                   placeholder="https://.../pixel-wooden-pier.png (để trống để dùng cầu gỗ mặc định)"
-                  className="w-full px-2.5 py-1.5 bg-white border-2 border-[#795653] text-xs font-mono rounded-none text-[#795653] focus:outline-none focus:border-[#D6336C]"
+                  className="w-full px-2.5 py-1.5 bg-white border-2 border-[#795653] text-xs font-mono rounded-none text-[#795653] focus:outline-none focus:border-[#C84B1F]"
                 />
               </div>
 
@@ -906,7 +906,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
                   value={customFishUrl}
                   onChange={(e) => setCustomFishUrl(e.target.value)}
                   placeholder="https://.../pixel-fish.png (để trống để dùng theo bể cá)"
-                  className="w-full px-2.5 py-1.5 bg-white border-2 border-[#795653] text-xs font-mono rounded-none text-[#795653] focus:outline-none focus:border-[#D6336C]"
+                  className="w-full px-2.5 py-1.5 bg-white border-2 border-[#795653] text-xs font-mono rounded-none text-[#795653] focus:outline-none focus:border-[#C84B1F]"
                 />
               </div>
             </div>
@@ -915,7 +915,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
               <div
                 className={`mt-3 p-2 text-xs font-black rounded-none border-2 ${
                   adminSaveMessage.includes('Lỗi')
-                    ? 'bg-[#FFE5EC] border-[#D6336C] text-[#D6336C]'
+                    ? 'bg-[#FFF0DE] border-[#C84B1F] text-[#C84B1F]'
                     : 'bg-[#E8F5E9] border-[#2E7D32] text-[#2E7D32]'
                 }`}
                 style={{ fontFamily: "'Tiny5', monospace" }}
@@ -929,7 +929,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
               <button
                 onClick={handleSaveAdminAssets}
                 disabled={isSavingAssets}
-                className="retro-pixel-btn flex-1 py-2.5 bg-[#FF8FAB] hover:bg-[#ff7599] text-white font-black text-xs cursor-pointer flex items-center justify-center gap-1.5"
+                className="retro-pixel-btn flex-1 py-2.5 bg-[#FF8E5B] hover:bg-[#DF5F26] text-white font-black text-xs cursor-pointer flex items-center justify-center gap-1.5"
                 style={{
                   fontFamily: "'Tiny5', 'Press Start 2P', monospace",
                   textShadow: '1px 1px 0px #795653',
@@ -940,7 +940,7 @@ export const FishingMinigame: React.FC<FishingMinigameProps> = ({
               </button>
               <button
                 onClick={() => setIsAdminAssetModalOpen(false)}
-                className="retro-pixel-btn px-4 py-2.5 bg-[#FFF9F4] hover:bg-[#FFE5EC] text-[#795653] font-black text-xs cursor-pointer"
+                className="retro-pixel-btn px-4 py-2.5 bg-[#FFF9F0] hover:bg-[#FFF0DE] text-[#795653] font-black text-xs cursor-pointer"
                 style={{ fontFamily: "'Tiny5', monospace" }}
               >
                 ĐÓNG

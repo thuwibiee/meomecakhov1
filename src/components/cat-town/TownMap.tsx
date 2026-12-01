@@ -78,7 +78,7 @@ export const TOWN_LOCATIONS: TownLocation[] = [
       height: '1000px',
       marginTop: '-56px',
       marginLeft: '-54px',
-      backgroundColor: '#C4A4DA',
+      backgroundColor: '#FFE2B8',
     },
     feeText: '10 Xu Cá (kèm cá nguyên liệu)',
     feeCoins: 10,
@@ -111,10 +111,10 @@ export const TOWN_LOCATIONS: TownLocation[] = [
     isFree: true,
     description:
       'Đầu tư bất động sản chưa chắc lời, đầu tư nuôi mèo chắc chắn hết tiền.',
-    themeColor: '#FF8FAB',
-    badgeBg: '#FFE5EC',
-    badgeBorder: '#D6336C',
-    badgeText: '#D6336C',
+    themeColor: '#FF8E5B',
+    badgeBg: '#FFF0DE',
+    badgeBorder: '#C84B1F',
+    badgeText: '#C84B1F',
     mascotBreed: 'Mèo Trắng',
     mascotTitle: 'Mèo Bé Ngoan',
     mascotQuote: 'Về nhà thôi sen ơi, phòng êm nệm ấm đang đợi sen vào decor nè!',
@@ -130,17 +130,17 @@ export const TOWN_LOCATIONS: TownLocation[] = [
     imageStyle: {
       height: '669px',
       marginTop: '-52px',
-      backgroundColor: '#C4A4DA',
+      backgroundColor: '#FFE2B8',
     },
     feeText: 'Miễn phí (1 lượt / ngày)',
     feeCoins: 0,
     isFree: true,
     description:
       'Bói tình duyên, bói tài lộc, tiện thể bói xem hôm nay có được ăn cá không.',
-    themeColor: '#E0AAFF',
-    badgeBg: '#C4A4DA',
-    badgeBorder: '#7209B7',
-    badgeText: '#7209B7',
+    themeColor: '#FFD6A6',
+    badgeBg: '#FFE2B8',
+    badgeBorder: '#C84B1F',
+    badgeText: '#C84B1F',
     mascotBreed: 'Mèo Tam Thể',
     mascotTitle: 'Tiên Tri Meo Meo',
     mascotQuote: 'Quả cầu pha lê báo hiệu hôm nay sen có vận đỏ như son đó!',
@@ -314,7 +314,7 @@ export const TownMap: React.FC<TownMapProps> = ({
       style={{ imageRendering: 'pixelated' }}
     >
       {/* ================= TOP HUD HEADER ================= */}
-      <header className="w-full bg-[#FFF9F4] border-4 border-[#795653] rounded-2xl p-2.5 sm:p-3 mb-3 flex items-center justify-between shadow-[4px_4px_0px_#795653] z-20">
+      <header className="w-full bg-[#FFF9F0] border-4 border-[#795653] rounded-2xl p-2.5 sm:p-3 mb-3 flex items-center justify-between shadow-[4px_4px_0px_#795653] z-20">
         {/* Left: Exit button & Cat Profile */}
         <div className="flex items-center gap-2">
           <button
@@ -322,7 +322,7 @@ export const TownMap: React.FC<TownMapProps> = ({
               retroAudio.playBlip(360, 0.06);
               onExit();
             }}
-            className="pixel-btn-press flex items-center gap-1.5 px-3 py-1.5 bg-[#FFE5EC] hover:bg-[#FFB3C6] text-[#795653] font-bold text-xs rounded-xl border-2 border-[#795653] cursor-pointer"
+            className="pixel-btn-press flex items-center gap-1.5 px-3 py-1.5 bg-[#FFF0DE] hover:bg-[#FFD6A6] text-[#795653] font-bold text-xs rounded-xl border-2 border-[#795653] cursor-pointer"
             style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
           >
             <span>←</span>
@@ -333,7 +333,7 @@ export const TownMap: React.FC<TownMapProps> = ({
             <button
               onClick={() => onOpenCatSelection && onOpenCatSelection()}
               title="Bấm để đổi bé mèo hoặc đổi tên mèo"
-              className="pixel-btn-press hidden sm:flex items-center gap-2 px-3 py-1 bg-[#FFFDF7] hover:bg-[#FFE5EC] border-2 border-[#795653] rounded-xl text-xs font-bold text-[#795653] cursor-pointer shadow-[2px_2px_0px_#795653]"
+              className="pixel-btn-press hidden sm:flex items-center gap-2 px-3 py-1 bg-[#FFFDF7] hover:bg-[#FFF0DE] border-2 border-[#795653] rounded-xl text-xs font-bold text-[#795653] cursor-pointer shadow-[2px_2px_0px_#795653]"
             >
               <img
                 src={profile.cat.avatarUrl || '/assets/cats/cat_02.png'}
@@ -342,7 +342,7 @@ export const TownMap: React.FC<TownMapProps> = ({
                 style={{ imageRendering: 'pixelated' }}
               />
               <span
-                className="text-[#D6336C] font-black"
+                className="text-[#C84B1F] font-black"
                 style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
               >
                 {profile.cat.name}
@@ -386,7 +386,7 @@ export const TownMap: React.FC<TownMapProps> = ({
               onOpenShop();
             }}
             title="Cửa Hàng Nội Thất Thị Trấn"
-            className="pixel-btn-press px-2.5 py-1.5 bg-[#FF8FAB] hover:bg-[#f87898] text-white font-bold text-xs rounded-xl border-2 border-[#795653] flex items-center gap-1 cursor-pointer"
+            className="pixel-btn-press px-2.5 py-1.5 bg-[#FF8E5B] hover:bg-[#DF5F26] text-white font-bold text-xs rounded-xl border-2 border-[#795653] flex items-center gap-1 cursor-pointer"
             style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
           >
             <span>🪑</span>
@@ -436,7 +436,7 @@ export const TownMap: React.FC<TownMapProps> = ({
             <div className="flex flex-col items-center text-center my-auto py-4">
               {/* "WELCOME TO" - updated with focused styles */}
               <div
-                className="font-black text-[#795653] tracking-[0.3em] uppercase bg-[#FFF9F4]/90 px-5 rounded-xl border-2 border-[#795653] shadow-[2px_2px_0px_#795653] flex items-center justify-center"
+                className="font-black text-[#795653] tracking-[0.3em] uppercase bg-[#FFF9F0]/90 px-5 rounded-xl border-2 border-[#795653] shadow-[2px_2px_0px_#795653] flex items-center justify-center"
                 style={{
                   fontFamily: "'Tiny5 Duo', 'Tiny5', monospace",
                   marginTop: '5px',
@@ -464,7 +464,7 @@ export const TownMap: React.FC<TownMapProps> = ({
             <div className="flex flex-col items-center gap-2 mb-6">
               <button
                 onClick={handleStartGame}
-                className="pixel-btn-press-lg px-8 sm:px-12 py-3.5 sm:py-4 bg-[#FF8FAB] hover:bg-[#ff7599] text-white font-black text-base sm:text-xl rounded-2xl border-4 border-[#795653] cursor-pointer flex items-center gap-2 select-none"
+                className="pixel-btn-press-lg px-8 sm:px-12 py-3.5 sm:py-4 bg-[#FF8E5B] hover:bg-[#DF5F26] text-white font-black text-base sm:text-xl rounded-2xl border-4 border-[#795653] cursor-pointer flex items-center gap-2 select-none"
                 style={{
                   fontFamily: "'Tiny5', monospace",
                 }}
@@ -474,7 +474,7 @@ export const TownMap: React.FC<TownMapProps> = ({
               </button>
 
               <span
-                className="text-[10px] sm:text-xs font-bold text-[#795653]/90 bg-[#FFF9F4]/90 px-3 py-1 rounded-lg border border-[#795653]/30 shadow-2xs"
+                className="text-[10px] sm:text-xs font-bold text-[#795653]/90 bg-[#FFF9F0]/90 px-3 py-1 rounded-lg border border-[#795653]/30 shadow-2xs"
                 style={{
                   fontFamily: "'Tiny5', monospace",
                   marginTop: '28px',
@@ -491,7 +491,7 @@ export const TownMap: React.FC<TownMapProps> = ({
         {/* SCREEN 2: LEVEL SELECTOR ARCADE (CHỌN KHU VỰC CHƠI)           */}
         {/* ------------------------------------------------------------- */}
         {currentScreen === 'selector' && (
-          <div className="relative w-full min-h-[580px] sm:min-h-[620px] bg-[#FFF9F4]/85 backdrop-blur-xs flex flex-col items-center justify-between px-1.5 py-3 sm:p-5 select-none z-10">
+          <div className="relative w-full min-h-[580px] sm:min-h-[620px] bg-[#FFF9F0]/85 backdrop-blur-xs flex flex-col items-center justify-between px-1.5 py-3 sm:p-5 select-none z-10">
             {/* Top Row: Back to Start Screen & Arcade Stage Indicator */}
             <div className="w-full flex items-center justify-between mb-2 px-1 sm:px-0">
               <button
@@ -499,7 +499,7 @@ export const TownMap: React.FC<TownMapProps> = ({
                   retroAudio.playBlip(340, 0.06);
                   setCurrentScreen('start');
                 }}
-                className="pixel-btn-press px-2.5 sm:px-3 py-1.5 bg-[#FFFDF7] hover:bg-[#FFE5EC] text-[#795653] font-bold text-[11px] sm:text-xs rounded-xl border-2 border-[#795653] flex items-center gap-1 cursor-pointer shrink-0"
+                className="pixel-btn-press px-2.5 sm:px-3 py-1.5 bg-[#FFFDF7] hover:bg-[#FFF0DE] text-[#795653] font-bold text-[11px] sm:text-xs rounded-xl border-2 border-[#795653] flex items-center gap-1 cursor-pointer shrink-0"
                 style={{ fontFamily: "'Tiny5', monospace" }}
               >
                 <span>◀</span>
@@ -510,7 +510,7 @@ export const TownMap: React.FC<TownMapProps> = ({
               <div className="flex items-center gap-1.5 bg-[#FFFDF7] px-2.5 sm:px-3 py-1 rounded-xl border-2 border-[#795653] shadow-[2px_2px_0px_#795653] shrink-0">
                 <span className="text-xs">🚩</span>
                 <span
-                  className="text-xs font-black text-[#D6336C]"
+                  className="text-xs font-black text-[#C84B1F]"
                   style={{ fontFamily: "'Tiny5', monospace" }}
                 >
                   STAGE {currentIndex + 1} / 4
@@ -608,13 +608,13 @@ export const TownMap: React.FC<TownMapProps> = ({
                   {activeLocation.id === 'house' && (
                     <div className="absolute inset-0 pointer-events-none overflow-hidden z-10">
                       {/* Floating Hearts & Sleep Zzz */}
-                      <div className="absolute top-4 left-6 text-sm animate-pixel-bob text-pink-500">
+                      <div className="absolute top-4 left-6 text-sm animate-pixel-bob text-[#DF5F26]">
                         💖
                       </div>
-                      <div className="absolute top-6 right-10 text-xs animate-pixel-bob text-pink-400" style={{ animationDelay: '0.8s' }}>
+                      <div className="absolute top-6 right-10 text-xs animate-pixel-bob text-[#FF8E5B]" style={{ animationDelay: '0.8s' }}>
                         💤
                       </div>
-                      <div className="absolute bottom-3 left-3 text-[10px] px-2 py-0.5 bg-[#D6336C]/80 text-white rounded-md font-bold" style={{ fontFamily: "'Tiny5', monospace" }}>
+                      <div className="absolute bottom-3 left-3 text-[10px] px-2 py-0.5 bg-[#C84B1F]/80 text-white rounded-md font-bold" style={{ fontFamily: "'Tiny5', monospace" }}>
                         🛋️ Tổ ấm hạnh phúc
                       </div>
                     </div>
@@ -623,13 +623,13 @@ export const TownMap: React.FC<TownMapProps> = ({
                   {activeLocation.id === 'fortune' && (
                     <div className="absolute inset-0 pointer-events-none overflow-hidden z-10">
                       {/* Mystic Twinkling Stars */}
-                      <div className="absolute top-5 left-10 text-xs animate-star-twinkle text-purple-600">
+                      <div className="absolute top-5 left-10 text-xs animate-star-twinkle text-[#C84B1F]">
                         ✨
                       </div>
                       <div className="absolute top-8 right-12 text-sm animate-star-twinkle text-amber-400" style={{ animationDelay: '0.9s' }}>
                         ⭐
                       </div>
-                      <div className="absolute bottom-4 left-6 text-xs animate-star-twinkle text-pink-400" style={{ animationDelay: '1.4s' }}>
+                      <div className="absolute bottom-4 left-6 text-xs animate-star-twinkle text-[#FF8E5B]" style={{ animationDelay: '1.4s' }}>
                         🔮
                       </div>
                     </div>
@@ -639,7 +639,7 @@ export const TownMap: React.FC<TownMapProps> = ({
                   <div
                     className="w-full h-full flex items-center justify-center overflow-hidden"
                     style={{
-                      backgroundColor: activeLocation.id === 'fortune' ? '#C4A4DA' : undefined,
+                      backgroundColor: activeLocation.id === 'fortune' ? '#FFE2B8' : undefined,
                     }}
                   >
                     {/* 1. KHU VỰC 1: HỒ BONG BÓNG (Câu cá) */}
@@ -683,7 +683,7 @@ export const TownMap: React.FC<TownMapProps> = ({
                           height: '1000px',
                           marginTop: '-56px',
                           marginLeft: '-54px',
-                          backgroundColor: '#C4A4DA',
+                          backgroundColor: '#FFE2B8',
                           imageRendering: 'pixelated',
                           transformOrigin: 'center center',
                           ...activeLocation.imageStyle,
@@ -730,7 +730,7 @@ export const TownMap: React.FC<TownMapProps> = ({
                         style={{
                           height: '669px',
                           marginTop: '-52px',
-                          backgroundColor: '#C4A4DA',
+                          backgroundColor: '#FFE2B8',
                           imageRendering: 'pixelated',
                           transformOrigin: 'center center',
                           ...activeLocation.imageStyle,
@@ -745,7 +745,7 @@ export const TownMap: React.FC<TownMapProps> = ({
 
                   {/* Floating Tag Badge top-right with active stage tag */}
                   <div
-                    className="absolute top-2.5 right-2.5 px-2.5 py-1 bg-[#FFF9F4]/95 border-2 border-[#795653] rounded-lg text-[10px] sm:text-xs font-black shadow-[2px_2px_0px_#795653] z-20 flex items-center gap-1"
+                    className="absolute top-2.5 right-2.5 px-2.5 py-1 bg-[#FFF9F0]/95 border-2 border-[#795653] rounded-lg text-[10px] sm:text-xs font-black shadow-[2px_2px_0px_#795653] z-20 flex items-center gap-1"
                     style={{
                       fontFamily: "'Tiny5', monospace",
                       color: activeLocation.badgeBorder,
@@ -768,8 +768,8 @@ export const TownMap: React.FC<TownMapProps> = ({
                       onClick={() => handleSelectStageIndex(idx)}
                       className={`transition-all duration-300 rounded-full cursor-pointer flex items-center justify-center ${
                         currentIndex === idx
-                          ? 'w-7 h-2.5 bg-[#FF8FAB] border-2 border-[#795653] shadow-[1px_1px_0px_#795653]'
-                          : 'w-2.5 h-2.5 bg-white/90 hover:bg-[#FFE5EC] border-2 border-[#795653]/50'
+                          ? 'w-7 h-2.5 bg-[#FF8E5B] border-2 border-[#795653] shadow-[1px_1px_0px_#795653]'
+                          : 'w-2.5 h-2.5 bg-white/90 hover:bg-[#FFF0DE] border-2 border-[#795653]/50'
                       }`}
                       title={`${loc.icon} ${loc.name}`}
                       aria-label={`Chuyển đến ${loc.name}`}
@@ -785,10 +785,10 @@ export const TownMap: React.FC<TownMapProps> = ({
                 </div>
 
                 {/* 3. Bảng Thông Tin (Info Panel - Arcade Style) */}
-                <div className="w-full mt-1.5 sm:mt-2 bg-[#FFF9F4] border-3 sm:border-4 border-[#795653] rounded-2xl shadow-[4px_4px_0px_#795653] sm:shadow-[5px_5px_0px_#795653] p-2.5 sm:p-4 flex flex-col items-center text-center">
+                <div className="w-full mt-1.5 sm:mt-2 bg-[#FFF9F0] border-3 sm:border-4 border-[#795653] rounded-2xl shadow-[4px_4px_0px_#795653] sm:shadow-[5px_5px_0px_#795653] p-2.5 sm:p-4 flex flex-col items-center text-center">
                   {/* Tên Khu Vực */}
                   <h2
-                    className="text-base sm:text-xl font-black text-[#D6336C] tracking-wide flex items-center justify-center gap-1.5"
+                    className="text-base sm:text-xl font-black text-[#C84B1F] tracking-wide flex items-center justify-center gap-1.5"
                     style={{ fontFamily: "'Tiny5', monospace" }}
                   >
                     <span>{activeLocation.icon}</span>
@@ -825,7 +825,7 @@ export const TownMap: React.FC<TownMapProps> = ({
                   {/* Nút Xác Nhận Chơi (Action Button with Retro Button Press) */}
                   <button
                     onClick={handleEnterLocation}
-                    className="pixel-btn-press mt-2.5 sm:mt-3 w-full sm:w-auto px-6 sm:px-12 py-2 sm:py-3 bg-[#FF8FAB] hover:bg-[#ff7599] text-white font-black text-xs sm:text-base rounded-xl border-3 sm:border-4 border-[#795653] cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 select-none"
+                    className="pixel-btn-press mt-2.5 sm:mt-3 w-full sm:w-auto px-6 sm:px-12 py-2 sm:py-3 bg-[#FF8E5B] hover:bg-[#DF5F26] text-white font-black text-xs sm:text-base rounded-xl border-3 sm:border-4 border-[#795653] cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 select-none"
                     style={{
                       fontFamily: "'Tiny5 Duo', 'Tiny5', monospace",
                     }}
@@ -851,7 +851,7 @@ export const TownMap: React.FC<TownMapProps> = ({
             </div>
 
             {/* Bottom Keyboard & Touch Tip */}
-            <footer className="mt-2 text-center text-[10px] sm:text-xs text-[#795653]/80 font-bold bg-[#FFF9F4] px-3 py-1 rounded-lg border border-[#795653]/30 max-w-full" style={{ fontFamily: "'Tiny5', monospace" }}>
+            <footer className="mt-2 text-center text-[10px] sm:text-xs text-[#795653]/80 font-bold bg-[#FFF9F0] px-3 py-1 rounded-lg border border-[#795653]/30 max-w-full" style={{ fontFamily: "'Tiny5', monospace" }}>
               <span className="lg:hidden">💡 Lướt trái / phải để chọn game muốn chơi · Chạm nút để vào chơi</span>
               <span className="hidden lg:inline">💡 Phím tắt: [ ◀ / ▶ ] hoặc [ A / D ] chuyển khu · [ ENTER ] vào chơi · [ ESC ] màn hình chính</span>
             </footer>

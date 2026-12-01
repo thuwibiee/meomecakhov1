@@ -108,7 +108,7 @@ export const FitBachModal: React.FC<FitBachModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg bg-[#FFF9F4] rounded-3xl border-2 border-[#795653]/30 shadow-2xl p-6 sm:p-7 text-[#795653] overflow-hidden max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
+        className="relative w-full max-w-lg bg-[#FFF9F0] rounded-3xl border-2 border-[#795653]/30 shadow-2xl p-6 sm:p-7 text-[#795653] overflow-hidden max-h-[90vh] flex flex-col animate-in fade-in zoom-in-95 duration-200"
       >
         {/* Close Button */}
         <button
@@ -137,7 +137,7 @@ export const FitBachModal: React.FC<FitBachModalProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <span
-                className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F6A6B8]/30 text-[#A6536A] border border-[#F6A6B8]/40"
+                className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FFB884]/30 text-[#B85D3B] border border-[#FFB884]/40"
                 style={{ fontFamily: "'Cal Sans', sans-serif" }}
               >
                 FÍT BÁCH & REVIEW
@@ -151,11 +151,11 @@ export const FitBachModal: React.FC<FitBachModalProps> = ({
             </div>
             <h3
               className="text-xl font-black tracking-tight mt-0.5"
-              style={{ fontFamily: "'Cal Sans', sans-serif", color: '#e13f7c' }}
+              style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}
             >
               {character.name}
             </h3>
-            <div className="flex items-center gap-1.5 text-xs text-[#A6536A] font-bold mt-0.5">
+            <div className="flex items-center gap-1.5 text-xs text-[#B85D3B] font-bold mt-0.5">
               <div className="flex text-amber-400">
                 {'★'.repeat(Math.round(Number(avgRating)))}
               </div>
@@ -176,8 +176,8 @@ export const FitBachModal: React.FC<FitBachModalProps> = ({
               className="py-10 text-center bg-white/50 rounded-2xl border border-dashed border-[#795653]/20 px-4"
               style={{ fontFamily: "'Cal Sans', sans-serif", color: '#599bc2' }}
             >
-              <MessageSquareHeart className="w-9 h-9 text-[#F6A6B8] mx-auto mb-2 opacity-80" />
-              <p className="text-xs font-bold" style={{ color: '#e13f7c' }}>Chưa có fít bách nào cho chàng!</p>
+              <MessageSquareHeart className="w-9 h-9 text-[#FFB884] mx-auto mb-2 opacity-80" />
+              <p className="text-xs font-bold" style={{ color: '#DF5F26' }}>Chưa có fít bách nào cho chàng!</p>
             </div>
           ) : (
             feedbacks.map((fb) => (
@@ -188,7 +188,7 @@ export const FitBachModal: React.FC<FitBachModalProps> = ({
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full bg-[#F6A6B8]/30 flex items-center justify-center text-xs font-bold text-[#A6536A]">
+                    <div className="w-6 h-6 rounded-full bg-[#FFB884]/30 flex items-center justify-center text-xs font-bold text-[#B85D3B]">
                       🐾
                     </div>
                     <span className="font-extrabold text-xs text-[#795653]">{fb.username}</span>
@@ -221,7 +221,7 @@ export const FitBachModal: React.FC<FitBachModalProps> = ({
               className="flex items-center justify-between"
               style={{ fontFamily: "'Cal Sans', sans-serif" }}
             >
-              <span className="text-xs font-bold" style={{ color: '#e13f7c' }}>Đánh giá độ mê em cá:</span>
+              <span className="text-xs font-bold" style={{ color: '#DF5F26' }}>Đánh giá độ mê em cá:</span>
               <div className="flex items-center gap-1">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
@@ -239,7 +239,7 @@ export const FitBachModal: React.FC<FitBachModalProps> = ({
                     />
                   </button>
                 ))}
-                <span className="text-xs font-bold ml-1" style={{ color: '#e13f7c' }}>{rating} sao</span>
+                <span className="text-xs font-bold ml-1" style={{ color: '#DF5F26' }}>{rating} sao</span>
               </div>
             </div>
 
@@ -254,14 +254,14 @@ export const FitBachModal: React.FC<FitBachModalProps> = ({
                     : 'Đăng nhập để gửi fít bách nhé bà...'
                 }
                 disabled={isSubmitting}
-                className="flex-1 px-3.5 py-2 rounded-xl border border-[#795653]/30 bg-white text-xs text-[#795653] focus:outline-hidden focus:ring-2 focus:ring-[#F6A6B8]"
+                className="flex-1 px-3.5 py-2 rounded-xl border border-[#795653]/30 bg-white text-xs text-[#795653] focus:outline-hidden focus:ring-2 focus:ring-[#FFB884]"
                 style={{ fontFamily: "'Cal Sans', sans-serif" }}
               />
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-4 py-2 rounded-xl bg-[#F6A6B8] hover:bg-[#f391a6] font-black text-xs border border-[#A6536A]/30 flex items-center justify-center gap-1.5 shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer disabled:opacity-50 shrink-0"
-                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#bc2e64' }}
+                className="px-4 py-2 rounded-xl bg-[#FFB884] hover:bg-[#FF9D64] font-black text-xs border border-[#B85D3B]/30 flex items-center justify-center gap-1.5 shadow-2xs hover:shadow-xs transition-all active:scale-95 cursor-pointer disabled:opacity-50 shrink-0"
+                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#C84B1F' }}
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>{isSubmitting ? 'GỬI...' : 'GỬI FÍT BÁCH'}</span>

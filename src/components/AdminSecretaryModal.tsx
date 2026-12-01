@@ -159,7 +159,7 @@ export const AdminSecretaryModal: React.FC<AdminSecretaryModalProps> = ({
     >
       {/* Clipboard Frame Wrapper */}
       <div
-        className="relative w-full max-w-lg bg-[#FFF9F4] rounded-3xl border-4 border-[#795653] shadow-2xl p-5 sm:p-6 overflow-hidden max-h-[92vh] flex flex-col cursor-default animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-lg bg-[#FFF9F0] rounded-3xl border-4 border-[#795653] shadow-2xl p-5 sm:p-6 overflow-hidden max-h-[92vh] flex flex-col cursor-default animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
         style={{
           boxShadow: '0 20px 40px rgba(121, 86, 83, 0.35), 6px 6px 0px #795653',
@@ -174,7 +174,7 @@ export const AdminSecretaryModal: React.FC<AdminSecretaryModalProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/80 hover:bg-rose-100 border-2 border-[#795653] flex items-center justify-center text-[#795653] cursor-pointer transition-colors z-20"
+          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/80 hover:bg-orange-100 border-2 border-[#795653] flex items-center justify-center text-[#795653] cursor-pointer transition-colors z-20"
           title="Đóng báo cáo"
         >
           <X className="w-4 h-4" />
@@ -182,7 +182,7 @@ export const AdminSecretaryModal: React.FC<AdminSecretaryModalProps> = ({
 
         {/* Header with Secretary Cat Avatar & Title */}
         <div className="pt-2 text-center pb-3 border-b-2 border-dashed border-[#795653]/25 shrink-0">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#FFE5EC] border-3 border-[#795653] shadow-[3px_3px_0px_#795653] mb-2 text-3xl select-none animate-bounce">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#FFF0DE] border-3 border-[#795653] shadow-[3px_3px_0px_#795653] mb-2 text-3xl select-none animate-bounce">
             🐱
           </div>
           <h2
@@ -192,9 +192,9 @@ export const AdminSecretaryModal: React.FC<AdminSecretaryModalProps> = ({
             BÁO CÁO CỦA THƯ KÝ MÈO 🐾
           </h2>
           <div className="flex items-center justify-center gap-1.5 text-xs text-[#795653]/80 font-bold mt-1">
-            <Clock className="w-3.5 h-3.5 text-[#E13F7C]" />
+            <Clock className="w-3.5 h-3.5 text-[#DF5F26]" />
             <span style={{ fontFamily: "'Cal Sans', sans-serif" }}>
-              Kể từ lần trước: <strong className="text-[#E13F7C]">{formatTimeStr(stats?.previousLoginAt || previousLoginAt || adminUser.previousLoginAt)}</strong>
+              Kể từ lần trước: <strong className="text-[#DF5F26]">{formatTimeStr(stats?.previousLoginAt || previousLoginAt || adminUser.previousLoginAt)}</strong>
             </span>
           </div>
         </div>
@@ -206,20 +206,20 @@ export const AdminSecretaryModal: React.FC<AdminSecretaryModalProps> = ({
             className="bg-white/85 rounded-2xl border-2 border-[#795653]/25 p-3.5 sm:p-4 shadow-xs space-y-2.5"
             style={{ fontFamily: "'Cal Sans', sans-serif" }}
           >
-            <div className="text-[11px] font-black uppercase tracking-wider text-[#A6536A] flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#E13F7C]" />
+            <div className="text-[11px] font-black uppercase tracking-wider text-[#B85D3B] flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-[#DF5F26]" />
               <span>Biến động tại Tiệm Mèo Mê Cá Khô</span>
             </div>
 
             {isLoadingStats ? (
               <div className="py-6 flex flex-col items-center justify-center gap-2 text-xs font-bold text-[#795653]/70">
-                <Loader2 className="w-6 h-6 animate-spin text-[#FF8FAB]" />
+                <Loader2 className="w-6 h-6 animate-spin text-[#FF8E5B]" />
                 <span>Thư ký mèo đang tra cứu sổ sách...</span>
               </div>
             ) : (
               <div className="space-y-2 font-bold text-xs sm:text-sm text-[#795653]">
                 {/* 1. New users */}
-                <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#FFF9F4] border border-[#795653]/15 hover:border-[#FF8FAB] transition-colors">
+                <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#FFF9F0] border border-[#795653]/15 hover:border-[#FF8E5B] transition-colors">
                   <div className="flex items-center gap-2">
                     <span className="text-base">👤</span>
                     <span>Khách hàng mới đăng ký tài khoản</span>
@@ -230,14 +230,14 @@ export const AdminSecretaryModal: React.FC<AdminSecretaryModalProps> = ({
                 </div>
 
                 {/* 2. Chi tiết các đơn cá khô đã chốt */}
-                <div className="p-3 rounded-xl bg-[#FFF9F4] border border-[#795653]/15 hover:border-[#FF8FAB] transition-colors space-y-2">
+                <div className="p-3 rounded-xl bg-[#FFF9F0] border border-[#795653]/15 hover:border-[#FF8E5B] transition-colors space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className="text-base">🐟</span>
                       <span className="font-bold text-xs sm:text-sm">Tiệm vừa chốt được các đơn cá khô sau:</span>
                     </div>
                     {stats && stats.fishSoldCount > 0 && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#FFE5EC] text-[#D81C63] border border-[#FF8FAB]/40 font-black text-xs tabular-nums">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#FFF0DE] text-[#C84B1F] border border-[#FF8E5B]/40 font-black text-xs tabular-nums">
                         +{stats.fishSoldCount} bé cá
                       </span>
                     )}
@@ -248,8 +248,8 @@ export const AdminSecretaryModal: React.FC<AdminSecretaryModalProps> = ({
                       {stats.fishSoldDetails.map((item, idx) => (
                         <li key={idx} className="flex items-center justify-between font-bold text-[#795653]">
                           <span className="flex items-center gap-1.5">
-                            <span className="text-[#E13F7C] font-black">▪</span>
-                            <span className="text-[#E13F7C] font-extrabold">{item.count}x</span>
+                            <span className="text-[#DF5F26] font-black">▪</span>
+                            <span className="text-[#DF5F26] font-extrabold">{item.count}x</span>
                             <span>{item.characterName}</span>
                           </span>
                           <span className="text-[10px] font-bold text-[#795653]/60 bg-white/80 px-2 py-0.5 rounded-md border border-[#795653]/10">
@@ -266,7 +266,7 @@ export const AdminSecretaryModal: React.FC<AdminSecretaryModalProps> = ({
                 </div>
 
                 {/* 3. New requests */}
-                <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#FFF9F4] border border-[#795653]/15 hover:border-[#FF8FAB] transition-colors">
+                <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#FFF9F0] border border-[#795653]/15 hover:border-[#FF8E5B] transition-colors">
                   <div className="flex items-center gap-2">
                     <span className="text-base">💌</span>
                     <span>Thư & Phiếu yêu cầu mới đang chờ duyệt</span>
@@ -289,7 +289,7 @@ export const AdminSecretaryModal: React.FC<AdminSecretaryModalProps> = ({
                 <span>📝</span>
                 <span>Ghi chú công việc Admin (To-Do List)</span>
               </div>
-              <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#F6A6B8]/20 text-[#A6536A] border border-[#F6A6B8]/40">
+              <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#FFB884]/20 text-[#B85D3B] border border-[#FFB884]/40">
                 {pendingTodosCount} việc chưa làm
               </span>
             </div>
@@ -297,7 +297,7 @@ export const AdminSecretaryModal: React.FC<AdminSecretaryModalProps> = ({
             {/* Todo items */}
             <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
               {todos.length === 0 ? (
-                <div className="py-4 text-center text-xs text-[#795653]/60 italic bg-[#FFF9F4] rounded-xl border border-dashed border-[#795653]/20">
+                <div className="py-4 text-center text-xs text-[#795653]/60 italic bg-[#FFF9F0] rounded-xl border border-dashed border-[#795653]/20">
                   🎉 Chưa có công việc nào! Hãy nhập việc cần làm bên dưới nha bà chủ.
                 </div>
               ) : (
@@ -307,14 +307,14 @@ export const AdminSecretaryModal: React.FC<AdminSecretaryModalProps> = ({
                     onClick={() => handleToggleTodo(todo)}
                     className={`group flex items-center justify-between p-2 rounded-xl border transition-all cursor-pointer ${
                       todo.isCompleted
-                        ? 'bg-[#FFF9F4]/60 border-[#795653]/10 text-[#795653]/50 line-through'
-                        : 'bg-[#FFF9F4] border-[#795653]/20 text-[#795653] hover:border-[#FF8FAB]'
+                        ? 'bg-[#FFF9F0]/60 border-[#795653]/10 text-[#795653]/50 line-through'
+                        : 'bg-[#FFF9F0] border-[#795653]/20 text-[#795653] hover:border-[#FF8E5B]'
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0 pr-2">
                       <button
                         type="button"
-                        className="shrink-0 text-[#E13F7C] focus:outline-hidden"
+                        className="shrink-0 text-[#DF5F26] focus:outline-hidden"
                       >
                         {todo.isCompleted ? (
                           <CheckSquare className="w-4 h-4 text-emerald-600" />
@@ -347,7 +347,7 @@ export const AdminSecretaryModal: React.FC<AdminSecretaryModalProps> = ({
                 placeholder="+ Thêm việc cần làm cho hôm nay..."
                 value={newTodoInput}
                 onChange={(e) => setNewTodoInput(e.target.value)}
-                className="flex-1 px-3 py-1.5 rounded-xl border-2 border-[#795653]/25 bg-white text-xs font-semibold text-[#795653] placeholder:text-[#795653]/50 focus:outline-hidden focus:border-[#FF8FAB]"
+                className="flex-1 px-3 py-1.5 rounded-xl border-2 border-[#795653]/25 bg-white text-xs font-semibold text-[#795653] placeholder:text-[#795653]/50 focus:outline-hidden focus:border-[#FF8E5B]"
               />
               <button
                 type="submit"
@@ -373,7 +373,7 @@ export const AdminSecretaryModal: React.FC<AdminSecretaryModalProps> = ({
                 onClose();
                 onOpenAdminPanel();
               }}
-              className="flex-1 px-4 py-2.5 rounded-2xl bg-white hover:bg-[#FFE5EC] border-2 border-[#795653] text-[#795653] font-black text-xs cursor-pointer transition-all active:scale-95 text-center whitespace-nowrap shadow-xs"
+              className="flex-1 px-4 py-2.5 rounded-2xl bg-white hover:bg-[#FFF0DE] border-2 border-[#795653] text-[#795653] font-black text-xs cursor-pointer transition-all active:scale-95 text-center whitespace-nowrap shadow-xs"
             >
               🛠️ Mở Trang Quản Trị
             </button>
@@ -382,7 +382,7 @@ export const AdminSecretaryModal: React.FC<AdminSecretaryModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 px-4 py-2.5 rounded-2xl bg-[#FF8FAB] hover:bg-[#ff7aa0] active:scale-95 text-white font-black text-xs uppercase tracking-wider border-2 border-[#795653] cursor-pointer transition-all flex items-center justify-center gap-1.5 select-none whitespace-nowrap"
+            className="flex-1 px-4 py-2.5 rounded-2xl bg-[#FF8E5B] hover:bg-[#FF8E5B] active:scale-95 text-white font-black text-xs uppercase tracking-wider border-2 border-[#795653] cursor-pointer transition-all flex items-center justify-center gap-1.5 select-none whitespace-nowrap"
             style={{
               textShadow: '1px 1px 0px rgba(121, 86, 83, 0.4)',
               boxShadow: '2px 2px 0px #795653',

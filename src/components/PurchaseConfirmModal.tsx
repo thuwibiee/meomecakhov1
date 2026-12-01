@@ -34,7 +34,7 @@ export const PurchaseConfirmModal: React.FC<PurchaseConfirmModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-sm bg-[#FFF9F4] rounded-3xl border-2 border-[#795653]/30 shadow-2xl p-6 text-[#795653] max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200 cursor-default"
+        className="relative w-full max-w-sm bg-[#FFF9F0] rounded-3xl border-2 border-[#795653]/30 shadow-2xl p-6 text-[#795653] max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200 cursor-default"
       >
         {/* Close Button */}
         <button
@@ -49,12 +49,12 @@ export const PurchaseConfirmModal: React.FC<PurchaseConfirmModalProps> = ({
 
         {/* Modal Header */}
         <div className="text-center mb-4" style={{ fontFamily: "'Cal Sans', sans-serif" }}>
-          <div className="w-12 h-12 mx-auto rounded-2xl bg-[#F6A6B8]/30 border border-[#A6536A]/20 flex items-center justify-center p-2 mb-2.5 shadow-2xs">
+          <div className="w-12 h-12 mx-auto rounded-2xl bg-[#FFB884]/30 border border-[#B85D3B]/20 flex items-center justify-center p-2 mb-2.5 shadow-2xs">
             <XuCaIcon className="w-8 h-8 object-contain" />
           </div>
           <h3
             className="text-lg font-black tracking-tight uppercase"
-            style={{ color: '#e13f7c' }}
+            style={{ color: '#DF5F26' }}
           >
             𑣲⋆ XÁC NHẬN THANH TOÁN 𑣲⋆
           </h3>
@@ -76,7 +76,7 @@ export const PurchaseConfirmModal: React.FC<PurchaseConfirmModalProps> = ({
           <div className="flex-1 min-w-0">
             <h4
               className="font-extrabold text-sm truncate"
-              style={{ color: '#e13f7c' }}
+              style={{ color: '#DF5F26' }}
             >
               {character.name}
             </h4>
@@ -85,7 +85,7 @@ export const PurchaseConfirmModal: React.FC<PurchaseConfirmModalProps> = ({
             </div>
             <div
               className="text-xs font-black mt-1 flex items-center gap-1"
-              style={{ color: '#e13f7c' }}
+              style={{ color: '#DF5F26' }}
             >
               <span>Giá:</span>
               <span className="tabular-nums font-black">{character.price}</span>
@@ -97,9 +97,9 @@ export const PurchaseConfirmModal: React.FC<PurchaseConfirmModalProps> = ({
         {/* Question Text */}
         <p
           className="text-xs text-center mb-4 leading-relaxed px-1"
-          style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal', color: '#F075AE' }}
+          style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal', color: '#E6763A' }}
         >
-          Quý khách chắc chắn muốn dùng <strong className="font-black" style={{ color: '#F075AE', fontStyle: 'normal' }}>{character.price} Xu Cá</strong> để rước em cá <strong className="font-black" style={{ color: '#F075AE' }}>{character.name}</strong> về giỏ không?
+          Quý khách chắc chắn muốn dùng <strong className="font-black" style={{ color: '#E6763A', fontStyle: 'normal' }}>{character.price} Xu Cá</strong> để rước em cá <strong className="font-black" style={{ color: '#E6763A' }}>{character.name}</strong> về giỏ không?
         </p>
 
         {/* Balance warning if not enough */}
@@ -131,7 +131,7 @@ export const PurchaseConfirmModal: React.FC<PurchaseConfirmModalProps> = ({
               {isProcessing ? (
                 <span className="animate-pulse">ĐANG XỬ LÝ...</span>
               ) : (
-                <span style={{ color: '#e13f7c' }}>ĐỒNG Ý</span>
+                <span style={{ color: '#DF5F26' }}>ĐỒNG Ý</span>
               )}
             </span>
           </button>

@@ -34,7 +34,7 @@ export const CharacterCard: React.FC<CharacterCardProps> = ({
             const parent = e.currentTarget.parentElement;
             if (parent) {
               const fallback = document.createElement('div');
-              fallback.className = 'w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#FFF9F4] to-[#F6A6B8]/30 p-4 text-center';
+              fallback.className = 'w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#FFF9F0] to-[#FFB884]/30 p-4 text-center';
               fallback.innerHTML = `
                 <div class="text-4xl mb-2">✨</div>
                 <div class="font-bold text-[#795653]">${character.name}</div>
@@ -45,10 +45,10 @@ export const CharacterCard: React.FC<CharacterCardProps> = ({
           }}
         />
 
-        {/* Huy hiệu BEST SELLER thủ công (Admin tự quyết, nền gradient hồng dâu đậm, viền trắng, drop shadow) */}
+        {/* Huy hiệu BEST SELLER thủ công (Admin tự quyết, nền gradient vàng cam - cam đào, viền trắng, drop shadow) */}
         {character.isBestSeller && (
           <div
-            className="absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#FF4D6D] via-[#FF5C8A] to-[#FF758F] text-white border-2 border-white/95 shadow-[0_4px_12px_rgba(255,77,109,0.45)] select-none"
+            className="absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#FF7A45] via-[#FF8E53] to-[#FFA94D] text-white border-2 border-white/95 shadow-[0_4px_12px_rgba(235,108,52,0.45)] select-none"
             style={{ fontFamily: "'Cal Sans', sans-serif" }}
           >
             <span className="text-xs leading-none">👑</span>
@@ -87,16 +87,16 @@ export const CharacterCard: React.FC<CharacterCardProps> = ({
 
       {/* (2) Họ và tên nhân vật */}
       <h3
-        className="relative z-10 font-extrabold tracking-tight group-hover:text-[#A6536A] transition-colors line-clamp-1"
-        style={{ fontFamily: "'Cal Sans', sans-serif", color: '#E13F7C', fontSize: '22px' }}
+        className="relative z-10 font-extrabold tracking-tight group-hover:text-[#B85D3B] transition-colors line-clamp-1"
+        style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26', fontSize: '22px' }}
       >
         {character.name}
       </h3>
 
       {/* (3) Tuổi & (4) Danh mục / Thể loại (Category tag) */}
       <div className="relative z-10 flex items-center gap-2 text-xs font-semibold text-[#795653]/85 mt-1 mb-1.5">
-        <span style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal', color: '#ff6fb2' }}>{character.age} tuổi</span>
-        <span aria-hidden="true" className="text-[#F6A6B8] font-bold">·</span>
+        <span style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal', color: '#E6763A' }}>{character.age} tuổi</span>
+        <span aria-hidden="true" className="text-[#FFB884] font-bold">·</span>
         <span style={{ fontFamily: "'Cal Sans', sans-serif", color: '#599bc2' }}>{character.category}</span>
       </div>
 
@@ -106,7 +106,7 @@ export const CharacterCard: React.FC<CharacterCardProps> = ({
           character.tags.map((tag, idx) => (
             <span
               key={idx}
-              className="px-2 py-0.5 rounded-full bg-[#FFF5F8]/90 text-[#E13F7C] text-[10px] font-normal border border-[#F6A6B8]/40 shadow-2xs backdrop-blur-xs"
+              className="px-2 py-0.5 rounded-full bg-[#FFF0DE]/90 text-[#DF5F26] text-[10px] font-normal border border-[#FFB884]/40 shadow-2xs backdrop-blur-xs"
               style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal' }}
             >
               #{tag.replace(/^#/, '')}
@@ -114,7 +114,7 @@ export const CharacterCard: React.FC<CharacterCardProps> = ({
           ))
         ) : (
           <span
-            className="px-2 py-0.5 rounded-full bg-[#FFF5F8]/90 text-[#E13F7C] text-[10px] font-normal border border-[#F6A6B8]/40 shadow-2xs"
+            className="px-2 py-0.5 rounded-full bg-[#FFF0DE]/90 text-[#DF5F26] text-[10px] font-normal border border-[#FFB884]/40 shadow-2xs"
             style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal' }}
           >
             #{character.category || 'CáKhô'}
@@ -132,9 +132,9 @@ export const CharacterCard: React.FC<CharacterCardProps> = ({
 
       {/* (6) Giá bán bằng Xu Cá (kèm icon xu cá) */}
       <div className="relative z-10 flex items-center justify-between mt-auto pt-2 border-t border-dashed border-white/80">
-        <span style={{ fontFamily: "'Cal Sans', sans-serif", fontSize: '16px', fontWeight: 'bold', color: '#E13F7C' }}>Giá:</span>
+        <span style={{ fontFamily: "'Cal Sans', sans-serif", fontSize: '16px', fontWeight: 'bold', color: '#DF5F26' }}>Giá:</span>
         <div className="flex items-center gap-1.5 font-black text-base text-[#526C91]">
-          <span className="tabular-nums" style={{ color: '#E13F7C' }}>{character.price}</span>
+          <span className="tabular-nums" style={{ color: '#DF5F26' }}>{character.price}</span>
           <XuCaIcon
             className="w-6.5 h-6.5 object-contain shrink-0"
             style={{ width: '26px', height: '26px', marginLeft: '-3px', marginTop: '-2px' }}

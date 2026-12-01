@@ -64,13 +64,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#795653]/45 backdrop-blur-xs transition-opacity duration-200 overflow-y-auto cursor-pointer"
     >
       <div 
-        className="relative w-full max-w-md bg-[#FFF9F4] rounded-3xl border-2 border-[#795653]/30 shadow-2xl p-6 sm:p-7 text-[#795653] max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200 cursor-default"
+        className="relative w-full max-w-md bg-[#FFF9F0] rounded-3xl border-2 border-[#795653]/30 shadow-2xl p-6 sm:p-7 text-[#795653] max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200 cursor-default"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-full bg-[#FFF9F4] border border-[#795653]/20 hover:bg-[#F6A6B8]/20 transition-colors cursor-pointer"
+          className="absolute top-4 right-4 p-2 rounded-full bg-[#FFF9F0] border border-[#795653]/20 hover:bg-[#FFB884]/20 transition-colors cursor-pointer"
           title="Đóng"
         >
           <X className="w-5 h-5 text-[#795653]" />
@@ -78,12 +78,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
         {/* Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#F6A6B8]/20 text-2xl mb-2 border border-[#F6A6B8]/40">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#FFB884]/20 text-2xl mb-2 border border-[#FFB884]/40">
             🐾
           </div>
           <h3
             className="text-2xl font-black tracking-tight"
-            style={{ color: '#E13F7C', fontFamily: "'Cal Sans', sans-serif" }}
+            style={{ color: '#DF5F26', fontFamily: "'Cal Sans', sans-serif" }}
           >
             {mode === 'login' ? 'Đăng Nhập Tiệm Cá' : 'Gia Nhập Tiệm Cá Khô'}
           </h3>
@@ -105,7 +105,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             }}
             className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
               mode === 'login'
-                ? 'bg-[#FFF9F4] text-[#795653] shadow-xs'
+                ? 'bg-[#FFF9F0] text-[#795653] shadow-xs'
                 : 'text-[#795653]/70 hover:text-[#795653]'
             }`}
             style={{ fontFamily: "'Cal Sans', sans-serif" }}
@@ -120,7 +120,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             }}
             className={`flex-1 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
               mode === 'register'
-                ? 'bg-[#F6A6B8] text-[#795653] shadow-xs'
+                ? 'bg-[#FFB884] text-[#795653] shadow-xs'
                 : 'text-[#795653]/70 hover:text-[#795653]'
             }`}
             style={{ fontFamily: "'Cal Sans', sans-serif" }}
@@ -165,7 +165,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="VD: meomayman, tieuthu..."
-                className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-[#795653]/30 bg-white/70 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#F6A6B8] text-sm text-[#795653] font-medium"
+                className="w-full pl-10 pr-3 py-2.5 rounded-xl border border-[#795653]/30 bg-white/70 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#FFB884] text-sm text-[#795653] font-medium"
               />
             </div>
           </div>
@@ -190,7 +190,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Nhập mật khẩu an toàn..."
-                className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-[#795653]/30 bg-white/70 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#F6A6B8] text-sm text-[#795653] font-medium"
+                className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-[#795653]/30 bg-white/70 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#FFB884] text-sm text-[#795653] font-medium"
               />
               <button
                 type="button"
@@ -217,7 +217,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       checked={isAdminInput ? false : rememberMe}
                       disabled={isAdminInput}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="w-4 h-4 text-[#F6A6B8] border-[#795653]/40 rounded-sm focus:ring-[#F6A6B8] accent-[#F6A6B8] cursor-pointer disabled:opacity-40"
+                      className="w-4 h-4 text-[#FFB884] border-[#795653]/40 rounded-sm focus:ring-[#FFB884] accent-[#FFB884] cursor-pointer disabled:opacity-40"
                     />
                     <span
                       className="text-xs font-semibold text-[#795653]"
@@ -252,16 +252,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               {isLoading ? (
                 <span
                   className="animate-pulse"
-                  style={{ fontFamily: "'Alfa Slab One', cursive", color: '#E13F7C', fontWeight: 'normal' }}
+                  style={{ fontFamily: "'Alfa Slab One', cursive", color: '#DF5F26', fontWeight: 'normal' }}
                 >
                   ĐANG KẾT NỐI...
                 </span>
               ) : mode === 'login' ? (
-                <span style={{ fontFamily: "'Alfa Slab One', cursive", color: '#E13F7C', fontWeight: 'normal' }}>
+                <span style={{ fontFamily: "'Alfa Slab One', cursive", color: '#DF5F26', fontWeight: 'normal' }}>
                   ĐĂNG NHẬP NGAY
                 </span>
               ) : (
-                <span style={{ fontFamily: "'Alfa Slab One', cursive", color: '#E13F7C', fontWeight: 'normal' }}>
+                <span style={{ fontFamily: "'Alfa Slab One', cursive", color: '#DF5F26', fontWeight: 'normal' }}>
                   TẠO TÀI KHOẢN NGAY
                 </span>
               )}

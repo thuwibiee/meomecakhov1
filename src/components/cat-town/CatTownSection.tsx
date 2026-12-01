@@ -144,10 +144,10 @@ export const CatTownSection: React.FC<CatTownSectionProps> = ({
   if (isLoading) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center select-none">
-        <div className="w-16 h-16 rounded-3xl bg-[#FFE5EC] border-4 border-[#795653] flex items-center justify-center text-3xl shadow-[4px_4px_0px_#795653] animate-bounce mb-3">
+        <div className="w-16 h-16 rounded-3xl bg-[#FFF0DE] border-4 border-[#795653] flex items-center justify-center text-3xl shadow-[4px_4px_0px_#795653] animate-bounce mb-3">
           🚂
         </div>
-        <h3 className="text-base font-black text-[#D6336C]" style={{ fontFamily: "'Tiny5', monospace" }}>
+        <h3 className="text-base font-black text-[#C84B1F]" style={{ fontFamily: "'Tiny5', monospace" }}>
           ĐANG LÊN CHUYẾN TÀU ĐẾN THỊ TRẤN CÁ MÈO...
         </h3>
         <p className="text-xs text-[#795653]/70 font-semibold mt-1">
@@ -160,9 +160,9 @@ export const CatTownSection: React.FC<CatTownSectionProps> = ({
   return (
     <div className="w-full min-h-screen py-4 px-2 sm:px-4 flex flex-col items-center select-none">
       {errorMessage && (
-        <div className="w-full max-w-4xl mb-3 p-3 rounded-2xl bg-[#FFE5EC] border-2 border-[#FF8FAB] text-[#795653] font-bold text-xs flex items-center justify-between shadow-xs">
+        <div className="w-full max-w-4xl mb-3 p-3 rounded-2xl bg-[#FFF0DE] border-2 border-[#FF8E5B] text-[#795653] font-bold text-xs flex items-center justify-between shadow-xs">
           <span>⚠️ {errorMessage}</span>
-          <button onClick={() => setErrorMessage(null)} className="text-[#D6336C] font-black cursor-pointer">
+          <button onClick={() => setErrorMessage(null)} className="text-[#C84B1F] font-black cursor-pointer">
             ✕
           </button>
         </div>

@@ -9,11 +9,11 @@ export const DoodleFrameBackground: React.FC = () => {
         preserveAspectRatio="none"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        stroke="#FFAEC0"
+        stroke="#F6B47E"
         strokeWidth="3.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        style={{ filter: 'drop-shadow(0px 1px 1px rgba(255, 174, 192, 0.4))' }}
+        style={{ filter: 'drop-shadow(0px 1px 1px rgba(244, 176, 122, 0.4))' }}
       >
         {/* ================= TOP EDGE ================= */}
         {/* Top Center: Cute Cat Ears & Whiskers Outline */}
@@ -45,7 +45,7 @@ export const DoodleFrameBackground: React.FC = () => {
         {/* Top-Left: Sparkle cross */}
         <g transform="translate(60, 45)">
           <path d="M 15 5 L 15 25 M 5 15 L 25 15" strokeWidth="3" />
-          <circle cx="32" cy="12" r="1.5" fill="#FFAEC0" />
+          <circle cx="32" cy="12" r="1.5" fill="#F6B47E" />
         </g>
 
         {/* Top-Right: Cute 5-petal flower */}
@@ -61,7 +61,7 @@ export const DoodleFrameBackground: React.FC = () => {
         {/* Top-Right: Sparkle cross */}
         <g transform="translate(1030, 30)">
           <path d="M 15 5 L 15 25 M 5 15 L 25 15" strokeWidth="3" />
-          <circle cx="28" cy="10" r="1.5" fill="#FFAEC0" />
+          <circle cx="28" cy="10" r="1.5" fill="#F6B47E" />
         </g>
 
         {/* Top-Right: Swirl loop doodle */}
@@ -83,32 +83,32 @@ export const DoodleFrameBackground: React.FC = () => {
 
         {/* Sparkles */}
         <g transform="translate(45, 260)">
-          <path d="M 15 0 Q 15 15 0 15 Q 15 15 15 30 Q 15 15 30 15 Q 15 15 15 0 Z" fill="#FFAEC0" stroke="none" transform="scale(0.7)" />
-          <circle cx="40" cy="35" r="2.5" fill="#FFAEC0" />
+          <path d="M 15 0 Q 15 15 0 15 Q 15 15 15 30 Q 15 15 30 15 Q 15 15 15 0 Z" fill="#F6B47E" stroke="none" transform="scale(0.7)" />
+          <circle cx="40" cy="35" r="2.5" fill="#F6B47E" />
         </g>
 
         {/* Love Letter Envelope with Heart */}
         <g transform="translate(20, 360)">
           <rect x="0" y="0" width="75" height="52" rx="7" />
           <path d="M 0 0 L 37.5 30 L 75 0" />
-          <path d="M 37.5 25 C 34 20 28 22 28 27 C 28 32 37.5 38 37.5 40 C 37.5 38 47 32 47 27 C 47 22 41 20 37.5 25 Z" fill="#FFAEC0" stroke="none" />
+          <path d="M 37.5 25 C 34 20 28 22 28 27 C 28 32 37.5 38 37.5 40 C 37.5 38 47 32 47 27 C 47 22 41 20 37.5 25 Z" fill="#F6B47E" stroke="none" />
         </g>
 
         {/* Asterisk and Star dots */}
         <g transform="translate(35, 470)">
           <path d="M 12 0 L 12 24 M 0 12 L 24 12 M 4 4 L 20 20 M 4 20 L 20 4" strokeWidth="2.5" transform="scale(0.65)" />
-          <path d="M 38 12 Q 38 22 28 22 Q 38 22 38 32 Q 38 22 48 22 Q 38 22 38 12 Z" fill="#FFAEC0" stroke="none" transform="scale(0.7)" />
+          <path d="M 38 12 Q 38 22 28 22 Q 38 22 38 32 Q 38 22 48 22 Q 38 22 38 12 Z" fill="#F6B47E" stroke="none" transform="scale(0.7)" />
         </g>
 
         {/* Cat Paw Print */}
         <g transform="translate(32, 570)">
           {/* Main paw pad */}
-          <path d="M 22 35 C 10 35 5 48 15 62 C 22 72 38 72 45 62 C 55 48 50 35 38 35 C 34 35 30 38 30 38 C 30 38 26 35 22 35 Z" fill="#FFAEC0" stroke="#FFAEC0" strokeWidth="3" transform="scale(0.75)" />
+          <path d="M 22 35 C 10 35 5 48 15 62 C 22 72 38 72 45 62 C 55 48 50 35 38 35 C 34 35 30 38 30 38 C 30 38 26 35 22 35 Z" fill="#F6B47E" stroke="#F6B47E" strokeWidth="3" transform="scale(0.75)" />
           {/* 4 Toe beans */}
-          <ellipse cx="14" cy="22" rx="5" ry="6" fill="#FFAEC0" stroke="#FFAEC0" strokeWidth="2" />
-          <ellipse cx="26" cy="15" rx="5.5" ry="7" fill="#FFAEC0" stroke="#FFAEC0" strokeWidth="2" />
-          <ellipse cx="40" cy="17" rx="5.5" ry="7" fill="#FFAEC0" stroke="#FFAEC0" strokeWidth="2" />
-          <ellipse cx="50" cy="26" rx="5" ry="6" fill="#FFAEC0" stroke="#FFAEC0" strokeWidth="2" />
+          <ellipse cx="14" cy="22" rx="5" ry="6" fill="#F6B47E" stroke="#F6B47E" strokeWidth="2" />
+          <ellipse cx="26" cy="15" rx="5.5" ry="7" fill="#F6B47E" stroke="#F6B47E" strokeWidth="2" />
+          <ellipse cx="40" cy="17" rx="5.5" ry="7" fill="#F6B47E" stroke="#F6B47E" strokeWidth="2" />
+          <ellipse cx="50" cy="26" rx="5" ry="6" fill="#F6B47E" stroke="#F6B47E" strokeWidth="2" />
         </g>
 
         {/* Bottom Left Doodle Wave/Speech flourish */}
@@ -125,7 +125,7 @@ export const DoodleFrameBackground: React.FC = () => {
           {/* Right loop */}
           <path d="M 55 45 C 57 50 65 62 75 55 C 100 35 85 15 60 40" strokeWidth="4" />
           {/* Center knot */}
-          <circle cx="52" cy="43" r="6" fill="#FFAEC0" />
+          <circle cx="52" cy="43" r="6" fill="#F6B47E" />
           {/* Ribbons hanging down */}
           <path d="M 48 48 Q 40 70 30 85 Q 25 90 20 90 Q 25 80 44 52" strokeWidth="3.5" />
           <path d="M 56 48 Q 65 70 80 85 Q 85 90 90 90 Q 82 80 60 52" strokeWidth="3.5" />
@@ -133,9 +133,9 @@ export const DoodleFrameBackground: React.FC = () => {
 
         {/* Sparkles around bow */}
         <g transform="translate(320, 700)">
-          <path d="M 15 0 Q 15 15 0 15 Q 15 15 15 30 Q 15 15 30 15 Q 15 15 15 0 Z" fill="#FFAEC0" stroke="none" transform="scale(0.6)" />
-          <circle cx="35" cy="25" r="2" fill="#FFAEC0" />
-          <circle cx="48" cy="10" r="2.5" fill="#FFAEC0" />
+          <path d="M 15 0 Q 15 15 0 15 Q 15 15 15 30 Q 15 15 30 15 Q 15 15 15 0 Z" fill="#F6B47E" stroke="none" transform="scale(0.6)" />
+          <circle cx="35" cy="25" r="2" fill="#F6B47E" />
+          <circle cx="48" cy="10" r="2.5" fill="#F6B47E" />
         </g>
 
         {/* Center Bottom: Pair of Angel Wings */}
@@ -153,19 +153,19 @@ export const DoodleFrameBackground: React.FC = () => {
         </g>
 
         <g transform="translate(740, 710)">
-          <path d="M 18 0 Q 18 18 0 18 Q 18 18 18 36 Q 18 18 36 18 Q 18 18 18 0 Z" fill="#FFAEC0" stroke="none" transform="scale(0.7)" />
+          <path d="M 18 0 Q 18 18 0 18 Q 18 18 18 36 Q 18 18 36 18 Q 18 18 18 0 Z" fill="#F6B47E" stroke="none" transform="scale(0.7)" />
         </g>
 
         {/* Bottom Right: Music Notes */}
         <g transform="translate(840, 660)">
           {/* Single Note */}
           <path d="M 20 40 L 20 10 Q 30 15 35 12" strokeWidth="3.5" />
-          <ellipse cx="14" cy="42" rx="7" ry="5" fill="#FFAEC0" />
+          <ellipse cx="14" cy="42" rx="7" ry="5" fill="#F6B47E" />
 
           {/* Double Beam Note */}
           <g transform="translate(40, 20)">
-            <ellipse cx="12" cy="42" rx="7" ry="5" fill="#FFAEC0" />
-            <ellipse cx="42" cy="42" rx="7" ry="5" fill="#FFAEC0" />
+            <ellipse cx="12" cy="42" rx="7" ry="5" fill="#F6B47E" />
+            <ellipse cx="42" cy="42" rx="7" ry="5" fill="#F6B47E" />
             <path d="M 18 40 L 18 10 L 48 10 L 48 40" strokeWidth="3.5" />
             <path d="M 18 16 L 48 16" strokeWidth="2.5" />
           </g>
@@ -179,8 +179,8 @@ export const DoodleFrameBackground: React.FC = () => {
         {/* ================= RIGHT EDGE ================= */}
         {/* Sparkle 4-point Star */}
         <g transform="translate(1080, 260)">
-          <path d="M 20 0 Q 20 20 0 20 Q 20 20 20 40 Q 20 20 40 20 Q 20 20 20 0 Z" fill="#FFAEC0" stroke="none" transform="scale(0.8)" />
-          <circle cx="-15" cy="50" r="2.5" fill="#FFAEC0" />
+          <path d="M 20 0 Q 20 20 0 20 Q 20 20 20 40 Q 20 20 40 20 Q 20 20 20 0 Z" fill="#F6B47E" stroke="none" transform="scale(0.8)" />
+          <circle cx="-15" cy="50" r="2.5" fill="#F6B47E" />
         </g>
 
         {/* Japanese Kaomoji: ( ^ ▽ ^ ) */}
@@ -205,13 +205,13 @@ export const DoodleFrameBackground: React.FC = () => {
         {/* Sparkles on middle right */}
         <g transform="translate(1120, 560)">
           <path d="M 10 0 L 10 20 M 0 10 L 20 10" strokeWidth="3" />
-          <circle cx="15" cy="30" r="2" fill="#FFAEC0" />
+          <circle cx="15" cy="30" r="2" fill="#F6B47E" />
         </g>
 
         {/* Heart cluster on bottom right area */}
         <g transform="translate(950, 520)">
-          <path d="M 12 10 C 8 4 0 6 0 14 C 0 20 10 26 12 28 C 14 26 24 20 24 14 C 24 6 16 4 12 10 Z" fill="#FFAEC0" stroke="none" transform="scale(0.6)" />
-          <path d="M 30 18 C 27 14 20 15 20 21 C 20 25 27 30 28 32 C 29 30 36 25 36 21 C 36 15 31 14 30 18 Z" fill="#FFAEC0" stroke="none" transform="scale(0.5)" />
+          <path d="M 12 10 C 8 4 0 6 0 14 C 0 20 10 26 12 28 C 14 26 24 20 24 14 C 24 6 16 4 12 10 Z" fill="#F6B47E" stroke="none" transform="scale(0.6)" />
+          <path d="M 30 18 C 27 14 20 15 20 21 C 20 25 27 30 28 32 C 29 30 36 25 36 21 C 36 15 31 14 30 18 Z" fill="#F6B47E" stroke="none" transform="scale(0.5)" />
         </g>
       </svg>
     </div>

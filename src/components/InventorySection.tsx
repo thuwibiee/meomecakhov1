@@ -44,17 +44,17 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
   return (
     <div className="space-y-6">
       {/* Header Bar */}
-      <div className="bg-[#FFF9F4] p-5 sm:p-6 rounded-3xl border-2 border-[#795653]/25 shadow-kawaii flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#FFF9F0] p-5 sm:p-6 rounded-3xl border-2 border-[#795653]/25 shadow-kawaii flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2
             className="text-2xl font-black tracking-tight"
-            style={{ fontFamily: "'Cal Sans', sans-serif", marginLeft: '0px', color: '#E13F7C' }}
+            style={{ fontFamily: "'Cal Sans', sans-serif", marginLeft: '0px', color: '#DF5F26' }}
           >
             🧺 GIỎ CÁ
           </h2>
           <p
             className="text-xs sm:text-sm font-medium mt-1"
-            style={{ fontFamily: "'Cal Sans', sans-serif", color: '#F075AE' }}
+            style={{ fontFamily: "'Cal Sans', sans-serif", color: '#E6763A' }}
           >
             𖹭 nơi lưu trữ những bé cá khô quý khách đã mua
           </p>
@@ -69,7 +69,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
           >
             <span className="text-xs font-bold text-[#795653]">Tổng số cá đã mua:</span>
             <span
-              className="font-black text-[#D6336C] tabular-nums"
+              className="font-black text-[#C84B1F] tabular-nums"
               style={{ marginTop: '-3px', fontSize: '15px', marginRight: '0px', marginLeft: '-4px' }}
             >
               {items.length} em cá
@@ -80,13 +80,13 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
 
       {items.length === 0 ? (
         /* Empty State */
-        <div className="py-16 px-6 text-center bg-[#FFF9F4] rounded-3xl border-2 border-dashed border-[#795653]/25 shadow-xs max-w-lg mx-auto my-6">
-          <div className="w-20 h-20 mx-auto rounded-full bg-[#F6A6B8]/20 flex items-center justify-center text-4xl mb-4 border border-[#F6A6B8]/40">
+        <div className="py-16 px-6 text-center bg-[#FFF9F0] rounded-3xl border-2 border-dashed border-[#795653]/25 shadow-xs max-w-lg mx-auto my-6">
+          <div className="w-20 h-20 mx-auto rounded-full bg-[#FFB884]/20 flex items-center justify-center text-4xl mb-4 border border-[#FFB884]/40">
             🧺
           </div>
           <h3
             className="font-black"
-            style={{ color: '#E13F7C', fontFamily: "'Cal Sans', sans-serif", fontSize: '17px' }}
+            style={{ color: '#DF5F26', fontFamily: "'Cal Sans', sans-serif", fontSize: '17px' }}
           >
             giỏ cá hiện đang trống, hãy ghé quầy cá để chọn cá nhé -`♡´-
           </h3>
@@ -94,7 +94,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
       ) : (
         <>
           {/* Filters */}
-          <div className="bg-[#FFF9F4] p-4 rounded-2xl border border-[#795653]/20 shadow-xs flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <div className="bg-[#FFF9F0] p-4 rounded-2xl border border-[#795653]/20 shadow-xs flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
             <div className="relative flex-1">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#795653]/50" />
               <input
@@ -102,7 +102,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Tìm trong giỏ cá..."
-                className="w-full pl-10 pr-4 py-2 rounded-xl border border-[#795653]/25 bg-white/70 focus:bg-white text-xs sm:text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-[#F6A6B8]"
+                className="w-full pl-10 pr-4 py-2 rounded-xl border border-[#795653]/25 bg-white/70 focus:bg-white text-xs sm:text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-[#FFB884]"
               />
             </div>
 
@@ -111,7 +111,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                 onClick={() => setSelectedCategory('all')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                   selectedCategory === 'all'
-                    ? 'bg-[#F6A6B8] text-[#795653] shadow-xs'
+                    ? 'bg-[#FFB884] text-[#795653] shadow-xs'
                     : 'bg-white/80 text-[#795653]/70 hover:bg-white border border-[#795653]/15'
                 }`}
               >
@@ -123,7 +123,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                     selectedCategory === cat
-                      ? 'bg-[#F6A6B8] text-[#795653] shadow-xs'
+                      ? 'bg-[#FFB884] text-[#795653] shadow-xs'
                       : 'bg-white/80 text-[#795653]/70 hover:bg-white border border-[#795653]/15'
                   }`}
                 >
@@ -153,23 +153,23 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute top-2.5 right-2.5 bg-[#F6A6B8]/95 backdrop-blur-xs text-[#795653] px-2.5 py-1 rounded-full text-xs font-black shadow-xs border border-white/80">
+                    <div className="absolute top-2.5 right-2.5 bg-[#FFB884]/95 backdrop-blur-xs text-[#795653] px-2.5 py-1 rounded-full text-xs font-black shadow-xs border border-white/80">
                       ★ ĐÃ SỞ HỮU
                     </div>
                   </div>
 
                   {/* Name */}
                   <h3
-                    className="relative z-10 text-lg font-extrabold tracking-tight group-hover:text-[#A6536A] transition-colors line-clamp-1"
-                    style={{ fontFamily: "'Cal Sans', sans-serif", color: '#E13F7C' }}
+                    className="relative z-10 text-lg font-extrabold tracking-tight group-hover:text-[#B85D3B] transition-colors line-clamp-1"
+                    style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}
                   >
                     {char.name}
                   </h3>
 
                   {/* Metadata */}
                   <div className="relative z-10 flex items-center gap-2 text-xs font-semibold text-[#795653]/85 mt-1 mb-2.5">
-                    <span style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal', color: '#ff6fb2' }}>{char.age} tuổi</span>
-                    <span aria-hidden="true" className="text-[#F6A6B8] font-bold">·</span>
+                    <span style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal', color: '#E6763A' }}>{char.age} tuổi</span>
+                    <span aria-hidden="true" className="text-[#FFB884] font-bold">·</span>
                     <span style={{ fontFamily: "'Cal Sans', sans-serif", color: '#599bc2' }}>{char.category}</span>
                   </div>
 
@@ -184,7 +184,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                   {/* Purchased Info */}
                   <div className="relative z-10 pt-2 border-t border-dashed border-white/80 mb-2.5 flex items-center justify-between text-[11px] text-[#795653]/85 font-medium">
                     <span>Ngày rước:</span>
-                    <span className="font-semibold text-[#E13F7C]">
+                    <span className="font-semibold text-[#DF5F26]">
                       {new Date(item.purchasedAt).toLocaleDateString('vi-VN')}
                     </span>
                   </div>
@@ -233,10 +233,10 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                         e.stopPropagation();
                         onOpenFitBach?.(char);
                       }}
-                      className="glass-pill-btn w-full h-9 px-2 rounded-full text-[#A6536A] font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer whitespace-nowrap"
+                      className="glass-pill-btn w-full h-9 px-2 rounded-full text-[#B85D3B] font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer whitespace-nowrap"
                       title="Đánh giá & Bình luận (FÍT BÁCH)"
                     >
-                      <MessageSquareHeart className="w-3.5 h-3.5 text-[#A6536A] shrink-0" />
+                      <MessageSquareHeart className="w-3.5 h-3.5 text-[#B85D3B] shrink-0" />
                       <span style={{ fontFamily: "'Quicksand', sans-serif", fontSize: '13px' }}>FÍT BÁCH</span>
                     </button>
 
@@ -252,7 +252,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                       <span className="shimmer-liquid" />
                       <span className="relative z-10 flex items-center gap-1">
                         <span style={{ fontFamily: "'Quicksand', sans-serif", fontSize: '13px' }}>NHẬN CÁ 𓆜</span>
-                        <ExternalLink className="w-3 h-3 text-[#A6536A]" />
+                        <ExternalLink className="w-3 h-3 text-[#B85D3B]" />
                       </span>
                     </a>
                   </div>
@@ -270,7 +270,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#795653]/45 backdrop-blur-xs overflow-y-auto transition-opacity duration-200 cursor-pointer"
         >
           <div 
-            className="relative w-full max-w-lg my-8 bg-[#FFF9F4] rounded-3xl border-2 border-[#795653]/30 shadow-2xl p-6 sm:p-7 text-[#795653] max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200 cursor-default"
+            className="relative w-full max-w-lg my-8 bg-[#FFF9F0] rounded-3xl border-2 border-[#795653]/30 shadow-2xl p-6 sm:p-7 text-[#795653] max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200 cursor-default"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
@@ -283,7 +283,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
             </button>
 
             <div className="flex flex-col sm:flex-row gap-5 items-start mb-5">
-              <div className="w-full sm:w-44 shrink-0 aspect-[3/4] rounded-2xl overflow-hidden border border-[#795653]/20 bg-[#F6A6B8]/10 shadow-xs">
+              <div className="w-full sm:w-44 shrink-0 aspect-[3/4] rounded-2xl overflow-hidden border border-[#795653]/20 bg-[#FFB884]/10 shadow-xs">
                 <img
                   src={selectedItem.character.avatarUrl}
                   alt={selectedItem.character.name}
@@ -317,7 +317,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#795653]/70">Giá đã thanh toán:</span>
-                    <span className="font-bold text-[#A6536A]">{selectedItem.pricePaid} Xu Cá</span>
+                    <span className="font-bold text-[#B85D3B]">{selectedItem.pricePaid} Xu Cá</span>
                   </div>
                 </div>
               </div>
@@ -353,7 +353,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                   onOpenFitBach?.(selectedItem.character!);
                   setSelectedItem(null);
                 }}
-                className="py-2 px-2 rounded-xl bg-white hover:bg-[#F6A6B8]/30 text-[#A6536A] font-black text-xs border border-[#F6A6B8]/60 transition-all flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
+                className="py-2 px-2 rounded-xl bg-white hover:bg-[#FFB884]/30 text-[#B85D3B] font-black text-xs border border-[#FFB884]/60 transition-all flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
               >
                 <MessageSquareHeart className="w-3.5 h-3.5" />
                 <span>FÍT BÁCH</span>
@@ -362,7 +362,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
 
             {/* Backstory */}
             <div className="mb-6">
-              <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#A6536A] mb-1.5">
+              <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#B85D3B] mb-1.5">
                 Cốt truyện & Ký ức cùng chàng:
               </h4>
               <p className="text-xs leading-relaxed text-[#795653]/90 bg-white/40 p-3 rounded-xl border border-[#795653]/10 max-h-36 overflow-y-auto font-medium whitespace-pre-line">
@@ -390,7 +390,7 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                   onOpenReceipt(receiptData);
                   setSelectedItem(null);
                 }}
-                className="flex-1 py-3 px-4 rounded-2xl bg-[#FFF9F4] hover:bg-white text-[#795653] font-bold text-xs sm:text-sm border border-[#795653]/30 flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
+                className="flex-1 py-3 px-4 rounded-2xl bg-[#FFF9F0] hover:bg-white text-[#795653] font-bold text-xs sm:text-sm border border-[#795653]/30 flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
               >
                 <ReceiptText className="w-4 h-4 text-[#795653]" />
                 <span>Xem lại Receipt (Hóa đơn)</span>
@@ -400,10 +400,10 @@ export const InventorySection: React.FC<InventorySectionProps> = ({
                 href={selectedItem.character.studioUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-3 px-4 rounded-2xl bg-[#F6A6B8] hover:bg-[#f391a6] text-[#795653] font-black text-xs sm:text-sm border border-[#A6536A]/30 flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer"
+                className="flex-1 py-3 px-4 rounded-2xl bg-[#FFB884] hover:bg-[#FF9D64] text-[#795653] font-black text-xs sm:text-sm border border-[#B85D3B]/30 flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all cursor-pointer"
               >
                 <span>Nhận Cá (AI Studio)</span>
-                <ExternalLink className="w-4 h-4 text-[#A6536A]" />
+                <ExternalLink className="w-4 h-4 text-[#B85D3B]" />
               </a>
             </div>
 

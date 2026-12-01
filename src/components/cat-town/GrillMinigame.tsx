@@ -166,10 +166,10 @@ export const GrillMinigame: React.FC<GrillMinigameProps> = ({
       style={{ imageRendering: 'pixelated' }}
     >
       {/* Top Header Controls */}
-      <div className="w-full bg-[#FFF9F4] border-4 border-[#795653] rounded-2xl p-3 mb-4 flex items-center justify-between shadow-[4px_4px_0px_#795653]">
+      <div className="w-full bg-[#FFF9F0] border-4 border-[#795653] rounded-2xl p-3 mb-4 flex items-center justify-between shadow-[4px_4px_0px_#795653]">
         <button
           onClick={onBackToMap}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#FFE5EC] text-[#795653] font-black text-xs rounded-xl border-2 border-[#795653] shadow-[2px_2px_0px_#795653] cursor-pointer active:translate-y-0.5"
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#FFF0DE] text-[#795653] font-black text-xs rounded-xl border-2 border-[#795653] shadow-[2px_2px_0px_#795653] cursor-pointer active:translate-y-0.5"
           style={{ fontFamily: "'Tiny5', monospace" }}
         >
           <span>←</span>
@@ -185,7 +185,7 @@ export const GrillMinigame: React.FC<GrillMinigameProps> = ({
           </h2>
           <span className="text-[11px] font-bold text-[#795653]" style={{ fontFamily: "'Tiny5', monospace" }}>
             Lượt nướng hôm nay:{' '}
-            <strong className="text-[#D6336C]">{turnsRemaining}/{dailyLimit}</strong>
+            <strong className="text-[#C84B1F]">{turnsRemaining}/{dailyLimit}</strong>
           </span>
         </div>
 
@@ -198,9 +198,9 @@ export const GrillMinigame: React.FC<GrillMinigameProps> = ({
       </div>
 
       {errorMessage && (
-        <div className="w-full mb-3 p-3 rounded-2xl bg-[#FFE5EC] border-2 border-[#FF8FAB] text-[#795653] font-bold text-xs flex items-center justify-between shadow-xs">
+        <div className="w-full mb-3 p-3 rounded-2xl bg-[#FFF0DE] border-2 border-[#FF8E5B] text-[#795653] font-bold text-xs flex items-center justify-between shadow-xs">
           <span>⚠️ {errorMessage}</span>
-          <button onClick={() => setErrorMessage(null)} className="text-[#D6336C] font-black cursor-pointer">
+          <button onClick={() => setErrorMessage(null)} className="text-[#C84B1F] font-black cursor-pointer">
             ✕
           </button>
         </div>
@@ -209,7 +209,7 @@ export const GrillMinigame: React.FC<GrillMinigameProps> = ({
       {/* Main Kitchen / Grill Screen */}
       <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Left Column: Pick fish from inventory */}
-        <div className="bg-[#FFF9F4] border-4 border-[#795653] rounded-3xl p-4 shadow-[4px_4px_0px_#795653] flex flex-col">
+        <div className="bg-[#FFF9F0] border-4 border-[#795653] rounded-3xl p-4 shadow-[4px_4px_0px_#795653] flex flex-col">
           <h3 className="text-xs font-black text-[#795653] uppercase mb-2 flex items-center gap-1.5" style={{ fontFamily: "'Tiny5', monospace" }}>
             <span>🎒</span>
             <span>Chọn Cá Để Nướng ({fishInventory.length})</span>
@@ -236,8 +236,8 @@ export const GrillMinigame: React.FC<GrillMinigameProps> = ({
                   }}
                   className={`p-2.5 rounded-2xl border-2 flex items-center justify-between cursor-pointer transition-all ${
                     selectedFish?.id === item.id
-                      ? 'bg-[#FFCCD5] border-[#D6336C] shadow-[2px_2px_0px_#D6336C] scale-[1.02]'
-                      : 'bg-white hover:bg-[#FFE5EC] border-[#795653]/30 shadow-2xs'
+                      ? 'bg-[#FFD6A6] border-[#C84B1F] shadow-[2px_2px_0px_#C84B1F] scale-[1.02]'
+                      : 'bg-white hover:bg-[#FFF0DE] border-[#795653]/30 shadow-2xs'
                   }`}
                 >
                   <div className="flex items-center gap-2" style={{ fontFamily: "'Tiny5', monospace" }}>
@@ -251,7 +251,7 @@ export const GrillMinigame: React.FC<GrillMinigameProps> = ({
                       </span>
                     </div>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-white border border-[#795653]/20 text-xs font-black text-[#D6336C]">
+                  <span className="px-2 py-0.5 rounded-full bg-white border border-[#795653]/20 text-xs font-black text-[#C84B1F]">
                     x{item.quantity}
                   </span>
                 </div>
@@ -263,7 +263,7 @@ export const GrillMinigame: React.FC<GrillMinigameProps> = ({
         {/* Center / Right: The Charcoal BBQ Grill */}
         <div className="md:col-span-2 bg-[#FEE440]/10 border-4 border-[#795653] rounded-3xl p-5 shadow-[4px_4px_0px_#795653] flex flex-col items-center justify-between relative overflow-hidden">
           {/* Chef Cat Spotlight & Dialogue */}
-          <div className="flex items-center gap-3 w-full max-w-md bg-[#FFF9F4] border-2 border-[#795653] p-2.5 rounded-2xl shadow-[2px_2px_0px_#795653] mb-2">
+          <div className="flex items-center gap-3 w-full max-w-md bg-[#FFF9F0] border-2 border-[#795653] p-2.5 rounded-2xl shadow-[2px_2px_0px_#795653] mb-2">
             <div className="relative shrink-0">
               <img
                 src={profile?.cat?.avatarUrl || '/assets/cats/cat_02.png'}
@@ -274,7 +274,7 @@ export const GrillMinigame: React.FC<GrillMinigameProps> = ({
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] font-black text-[#D6336C]" style={{ fontFamily: "'Tiny5', monospace" }}>
+                <span className="text-[11px] font-black text-[#C84B1F]" style={{ fontFamily: "'Tiny5', monospace" }}>
                   Bếp Trưởng: {profile?.cat?.name || 'Bé Mèo'}
                 </span>
                 <span className="text-[9px] px-1.5 py-0.2 bg-[#F7DDA0] border border-[#795653] rounded text-[#795653] font-bold">
@@ -388,7 +388,7 @@ export const GrillMinigame: React.FC<GrillMinigameProps> = ({
               <button
                 onClick={handleStartGrilling}
                 disabled={!selectedFish || turnsRemaining <= 0}
-                className="w-full py-3 bg-[#FF8FAB] hover:bg-[#f37898] disabled:opacity-50 active:translate-y-0.5 text-white font-black text-sm rounded-2xl border-3 border-[#795653] shadow-[3px_3px_0px_#795653] cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3 bg-[#FF8E5B] hover:bg-[#DF5F26] disabled:opacity-50 active:translate-y-0.5 text-white font-black text-sm rounded-2xl border-3 border-[#795653] shadow-[3px_3px_0px_#795653] cursor-pointer flex items-center justify-center gap-2"
                 style={{ fontFamily: "'Tiny5', monospace" }}
               >
                 <span>🔥</span>
@@ -420,12 +420,12 @@ export const GrillMinigame: React.FC<GrillMinigameProps> = ({
       {/* Result Modal */}
       {result && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#795653]/50 backdrop-blur-xs animate-in fade-in">
-          <div className="relative w-full max-w-sm bg-[#FFF9F4] rounded-3xl border-4 border-[#795653] p-6 text-center shadow-[6px_6px_0px_#795653] animate-in zoom-in-95">
+          <div className="relative w-full max-w-sm bg-[#FFF9F0] rounded-3xl border-4 border-[#795653] p-6 text-center shadow-[6px_6px_0px_#795653] animate-in zoom-in-95">
             <div className="text-3xl mb-2">
               {result.doneness === 'perfect' ? '🌟' : result.doneness === 'burnt' ? '💨' : '🐟'}
             </div>
             <h3
-              className="text-base font-black text-[#D6336C] tracking-wide mb-1"
+              className="text-base font-black text-[#C84B1F] tracking-wide mb-1"
               style={{ fontFamily: "'Tiny5', monospace" }}
             >
               {result.doneness === 'perfect'
@@ -442,12 +442,12 @@ export const GrillMinigame: React.FC<GrillMinigameProps> = ({
             </p>
 
             {/* Reward */}
-            <div className="p-3 rounded-2xl bg-[#FFE5EC] border-2 border-[#795653] mb-4 flex items-center justify-center gap-2">
+            <div className="p-3 rounded-2xl bg-[#FFF0DE] border-2 border-[#795653] mb-4 flex items-center justify-center gap-2">
               <XuCaIcon className="w-4 h-4 object-contain inline-block" />
               <span
                 className="text-xs font-black"
                 style={{
-                  color: '#D6336C',
+                  color: '#C84B1F',
                   fontFamily: "'Tiny5', monospace",
                 }}
               >
@@ -460,7 +460,7 @@ export const GrillMinigame: React.FC<GrillMinigameProps> = ({
               className="w-full py-2.5 font-black text-xs rounded-xl border-2 border-[#795653] shadow-[2px_2px_0px_#795653] cursor-pointer"
               style={{
                 fontFamily: "'Tiny5', monospace",
-                backgroundColor: '#FF8FB7',
+                backgroundColor: '#FF8E5B',
                 color: '#ffffff',
               }}
             >

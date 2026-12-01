@@ -19,7 +19,7 @@ export const CatPawIcon: React.FC<{ className?: string; isStamped?: boolean }> =
   <svg
     viewBox="0 0 100 100"
     className={`${className} transition-transform duration-300`}
-    fill={isStamped ? '#D81C63' : 'currentColor'}
+    fill={isStamped ? '#C84B1F' : 'currentColor'}
     xmlns="http://www.w3.org/2000/svg"
   >
     <path
@@ -41,8 +41,8 @@ const StampMocGraphic: React.FC<{ className?: string }> = ({ className = 'w-7 h-
     <path d="M 27 15 C 27 22 24 28 22 35 L 42 35 C 40 28 37 22 37 15 Z" fill="#B07D62" />
     <rect x="20" y="35" width="24" height="5" rx="1.5" fill="#F7DDA0" stroke="#D4A373" strokeWidth="0.8" />
     <path d="M 16 40 L 48 40 L 52 50 L 12 50 Z" fill="#8C5042" />
-    <rect x="12" y="50" width="40" height="4" rx="1" fill="#FF8FAB" />
-    <circle cx="32" cy="52" r="1.5" fill="#FFF9F4" />
+    <rect x="12" y="50" width="40" height="4" rx="1" fill="#FF8E5B" />
+    <circle cx="32" cy="52" r="1.5" fill="#FFF9F0" />
   </svg>
 );
 
@@ -112,7 +112,15 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
       if (onOpenAuth) onOpenAuth();
       return;
     }
-    if (loyaltyData?.card.hasCheckedInToday || isCheckingIn) return;
+    if (
+      loyaltyData?.card.hasCompletedCard ||
+      (loyaltyData?.card.totalCyclesCompleted || 0) >= 1 ||
+      (loyaltyData?.card.accumulatedDays || 0) >= 7 ||
+      loyaltyData?.card.hasCheckedInToday ||
+      isCheckingIn
+    ) {
+      return;
+    }
 
     setIsCheckingIn(true);
     setStampingDay(targetDay);
@@ -162,17 +170,30 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
     }
   };
 
-  const accumulatedDays = loyaltyData?.card.accumulatedDays || 0;
+  const rawAccumulatedDays = loyaltyData?.card.accumulatedDays || 0;
   const hasCheckedInToday = !!loyaltyData?.card.hasCheckedInToday;
+  const hasCompletedCard = Boolean(
+    loyaltyData?.card.hasCompletedCard ||
+    (loyaltyData?.card.totalCyclesCompleted || 0) >= 1 ||
+    rawAccumulatedDays >= 7
+  );
+  const accumulatedDays = hasCompletedCard ? 7 : rawAccumulatedDays;
   const rewardCoins = loyaltyData?.config.rewardCoins || 50;
   const dailyRewardCoins = loyaltyData?.config.dailyRewardCoins ?? 5;
-  const isCompleteToday = accumulatedDays >= 7 && hasCheckedInToday;
-  const nextTargetDay = accumulatedDays < 7 ? accumulatedDays + 1 : 1;
+  const isCompleteToday = hasCompletedCard && hasCheckedInToday;
+  const nextTargetDay = !hasCompletedCard && accumulatedDays < 7 ? accumulatedDays + 1 : 0;
 
   // Click handler on any cell
   const handleCellClick = (day: number) => {
     if (!authToken) {
       if (onOpenAuth) onOpenAuth();
+      return;
+    }
+
+    if (hasCompletedCard) {
+      setToastMessage(
+        'Quý khách đã hoàn thành đủ 7 dấu chân và nhận thưởng rồi! Mỗi tài khoản chỉ được tích xu & nhận thưởng 1 lần duy nhất ♡'
+      );
       return;
     }
 
@@ -200,7 +221,7 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
     <div className="w-full space-y-2.5">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="p-2.5 sm:p-3 rounded-2xl bg-[#FFE5EC] border-2 border-[#FF8FAB]/40 text-[#795653] text-xs font-bold flex items-center justify-between gap-2 shadow-xs animate-in fade-in duration-200">
+        <div className="p-2.5 sm:p-3 rounded-2xl bg-[#FFF0DE] border-2 border-[#FF8E5B]/40 text-[#795653] text-xs font-bold flex items-center justify-between gap-2 shadow-xs animate-in fade-in duration-200">
           <div className="flex items-center gap-2">
             <span className="text-sm">🐾</span>
             <span style={{ fontFamily: "'Cal Sans', sans-serif" }}>{toastMessage}</span>
@@ -216,42 +237,45 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
 
       {/* Main Loyalty Card - Beautiful Lace Heart & Ribbon Design (Matching Attached Reference Image) */}
       <div
-        className="relative w-full rounded-3xl border-2 border-[#FF8FAB]/60 pt-7 sm:pt-9 pb-7 sm:pb-9 px-3.5 sm:px-6 shadow-[4px_4px_0px_rgba(255,143,171,0.35)] overflow-hidden"
+        className="relative w-full rounded-3xl border-2 border-[#FF8E5B]/60 pt-7 sm:pt-9 pb-7 sm:pb-9 px-3.5 sm:px-6 shadow-[4px_4px_0px_rgba(255,152,92,0.35)] overflow-hidden"
         style={{
-          backgroundColor: '#FFFDFE',
-          backgroundImage: `url('/assets/loyalty/heart_pattern.png')`,
-          backgroundRepeat: 'repeat',
-          backgroundSize: '150px 100px',
+          backgroundColor: '#FFFBF4',
+          backgroundImage:
+            'radial-gradient(rgba(255, 168, 108, 0.28) 1.5px, transparent 1.5px), radial-gradient(rgba(253, 210, 130, 0.25) 1.5px, #FFFBF4 1.5px)',
+          backgroundPosition: '0 0, 14px 14px',
+          backgroundSize: '28px 28px',
         }}
       >
-        {/* ================= 1. TOP LACE HEART RIBBON WITH CORNER BOWS (ATTACHMENT STYLE) ================= */}
+        {/* ================= 1. TOP LACE RIBBON (GOLDEN-PEACH TINTED) ================= */}
         <div className="absolute top-0 inset-x-0 h-10 sm:h-12 pointer-events-none select-none z-0 overflow-hidden">
           <img
             src="/assets/loyalty/lace_top.png"
             alt="Lace top ribbon"
             className="w-full h-full object-fill drop-shadow-2xs"
+            style={{ filter: 'hue-rotate(38deg) saturate(1.18) brightness(1.04)' }}
           />
         </div>
 
-        {/* ================= 2. BOTTOM LACE HEART RIBBON WITH CORNER BOWS (ATTACHMENT STYLE) ================= */}
+        {/* ================= 2. BOTTOM LACE RIBBON (GOLDEN-PEACH TINTED) ================= */}
         <div className="absolute bottom-0 inset-x-0 h-10 sm:h-12 pointer-events-none select-none z-0 overflow-hidden">
           <img
             src="/assets/loyalty/lace_bottom.png"
             alt="Lace bottom ribbon"
             className="w-full h-full object-fill drop-shadow-2xs"
+            style={{ filter: 'hue-rotate(38deg) saturate(1.18) brightness(1.04)' }}
           />
         </div>
 
         {/* Floating subtle sparkles for extra charm */}
-        <div className="absolute top-12 right-14 text-[#FF8FAB]/60 text-xs pointer-events-none select-none animate-pulse">
+        <div className="absolute top-12 right-14 text-[#FF8E5B]/60 text-xs pointer-events-none select-none animate-pulse">
           ✦
         </div>
-        <div className="absolute bottom-12 left-16 text-[#FF8FAB]/50 text-xs pointer-events-none select-none">
+        <div className="absolute bottom-12 left-16 text-[#FF8E5B]/50 text-xs pointer-events-none select-none">
           ✧
         </div>
 
         {/* ================= 3. HEADER & STATS BAR (PRESERVING COLORS & FONTS) ================= */}
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[#FF8FAB]/25 pb-3 mb-3 bg-white/70 backdrop-blur-xs px-3.5 py-2 rounded-2xl shadow-2xs border border-white/80">
+        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[#FF8E5B]/25 pb-3 mb-3 bg-white/70 backdrop-blur-xs px-3.5 py-2 rounded-2xl shadow-2xs border border-white/80">
           {/* Title & Subtitle */}
           <div>
             <div
@@ -262,25 +286,25 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
                 fontSize: '22px',
               }}
             >
-              <span className="text-[#FF8FAB] text-xs">୨ৎ</span>
+              <span className="text-[#FF8E5B] text-xs">୨ৎ</span>
               <h2
                 className="font-black tracking-wide drop-shadow-2xs"
                 style={{
                   fontFamily: "'Cal Sans', sans-serif",
                   fontSize: '30px',
-                  color: '#D81C63',
+                  color: '#C84B1F',
                   letterSpacing: '0.4px',
                 }}
               >
                 𑣲⋆ THẺ TÍCH XU ⋆𑣲
               </h2>
-              <span className="text-[#FF8FAB] text-xs">୨ৎ</span>
+              <span className="text-[#FF8E5B] text-xs">୨ৎ</span>
             </div>
             <p
               className="uppercase font-extrabold tracking-widest"
               style={{
                 fontFamily: "'Cal Sans', sans-serif",
-                color: '#f075ae',
+                color: '#E6763A',
                 marginTop: '3px',
                 marginLeft: '13px',
                 fontSize: '12px',
@@ -293,20 +317,20 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
           {/* Quick Stats: Progress Counter + Reward Pill */}
           <div className="flex items-center gap-2 self-start sm:self-auto">
             {/* Progress Badge */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs border border-[#FF8FAB]/60 text-xs font-black shadow-2xs">
-              <span className="text-[#D81C63]">🐾</span>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs border border-[#FF8E5B]/60 text-xs font-black shadow-2xs">
+              <span className="text-[#C84B1F]">🐾</span>
               <span
                 className="text-xs font-black"
                 style={{
                   fontFamily: "'Cal Sans', sans-serif",
-                  color: accumulatedDays >= 7 ? '#10B981' : '#D81C63',
+                  color: accumulatedDays >= 7 ? '#10B981' : '#C84B1F',
                 }}
               >
                 {accumulatedDays} / 7
               </span>
               <span
                 className="text-[10px] font-bold"
-                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#f075ae' }}
+                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#E6763A' }}
               >
                 dấu
               </span>
@@ -316,9 +340,9 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
             <div
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-black shadow-2xs"
               style={{
-                backgroundColor: '#c6e6ff',
-                color: '#1e6698',
-                borderColor: '#1e6698',
+                backgroundColor: '#FFD6A6',
+                color: '#f97653',
+                borderColor: '#cb6631',
               }}
             >
               <XuCaIcon className="w-3.5 h-3.5 object-contain" />
@@ -342,7 +366,7 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
           {/* Cells 1 -> 7: Daily Paw Stamps (NO "N1", "N2" text labels) */}
           {[1, 2, 3, 4, 5, 6, 7].map((day) => {
             const isStamped = day <= accumulatedDays;
-            const isTodayTarget = !hasCheckedInToday && day === nextTargetDay;
+            const isTodayTarget = !hasCompletedCard && !hasCheckedInToday && day === nextTargetDay;
             const isCurrentlyStamping = stampingDay === day;
 
             return (
@@ -352,23 +376,27 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
                 role="button"
                 tabIndex={isTodayTarget ? 0 : -1}
                 title={
-                  isTodayTarget
-                    ? 'Chạm vào để đóng mộc nhận +10 Xu Cá ngay!'
+                  hasCompletedCard
+                    ? 'Thẻ đã hoàn thành 7/7 (Mỗi tài khoản chỉ nhận thưởng 1 lần)'
+                    : isTodayTarget
+                    ? 'Chạm vào để đóng mộc nhận Xu Cá ngay!'
                     : isStamped
                     ? 'Dấu chân mèo (Đã đóng)'
                     : 'Dấu chân mèo'
                 }
                 className={`relative aspect-square max-w-[76px] sm:max-w-[84px] w-full mx-auto rounded-2xl p-1.5 sm:p-2 flex flex-col items-center justify-center border-2 transition-all duration-200 select-none overflow-hidden ${
                   isTodayTarget
-                    ? 'bg-white border-[#D81C63] ring-2 ring-[#FF8FAB]/80 ring-offset-1 shadow-[0_2px_10px_rgba(216,28,99,0.25)] cursor-pointer hover:scale-105 active:scale-95'
+                    ? 'bg-white border-[#C84B1F] ring-2 ring-[#FF8E5B]/80 ring-offset-1 shadow-[0_2px_10px_rgba(200,75,31,0.25)] cursor-pointer hover:scale-105 active:scale-95'
                     : isStamped
-                    ? 'bg-white/90 border-[#FFB6C1] shadow-[2px_2px_0px_rgba(255,143,171,0.35)] cursor-pointer hover:scale-105'
-                    : 'bg-white/60 border-dashed border-[#FF8FAB]/45 opacity-65 cursor-pointer hover:opacity-85'
+                    ? hasCompletedCard
+                      ? 'bg-white/90 border-[#FFD0A6] shadow-[2px_2px_0px_rgba(255,152,92,0.35)] cursor-default'
+                      : 'bg-white/90 border-[#FFD0A6] shadow-[2px_2px_0px_rgba(255,152,92,0.35)] cursor-pointer hover:scale-105'
+                    : 'bg-white/60 border-dashed border-[#FF8E5B]/45 opacity-65 cursor-pointer hover:opacity-85'
                 }`}
               >
                 {/* Ink Ripple Ring Animation on Stamp Hit */}
                 {isCurrentlyStamping && (
-                  <span className="absolute inset-0 rounded-2xl border-4 border-[#D81C63] animate-ink-ripple pointer-events-none" />
+                  <span className="absolute inset-0 rounded-2xl border-4 border-[#C84B1F] animate-ink-ripple pointer-events-none" />
                 )}
 
                 {/* Stamped Paw Logo with Shimmer & Gentle Hover */}
@@ -397,7 +425,7 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
                   <div className="flex flex-col items-center justify-center animate-stamp-bob group py-0.5">
                     <StampMocGraphic className="w-6 h-6 sm:w-7 sm:h-7 drop-shadow-xs" />
                     <span
-                      className="text-[7.5px] sm:text-[8px] font-black text-[#D81C63] uppercase tracking-tighter leading-none mt-1"
+                      className="text-[7.5px] sm:text-[8px] font-black text-[#C84B1F] uppercase tracking-tighter leading-none mt-1"
                       style={{ fontFamily: "'Cal Sans', sans-serif" }}
                     >
                       ĐÓNG DẤU
@@ -406,7 +434,7 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
                 ) : (
                   /* Unstamped Placeholder (Cute soft watermark paw) */
                   <div className="flex items-center justify-center opacity-40">
-                    <CatPawIcon className="w-6 h-6 sm:w-7 sm:h-7 text-[#FF8FAB]" isStamped={false} />
+                    <CatPawIcon className="w-6 h-6 sm:w-7 sm:h-7 text-[#FF8E5B]" isStamped={false} />
                   </div>
                 )}
               </div>
@@ -415,17 +443,23 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
 
           {/* Cell 8: Phần Thưởng (Cropped Cat Ear Gift Box Image, NO "7D" text label) */}
           <div
-            className={`relative aspect-square max-w-[76px] sm:max-w-[84px] w-full mx-auto rounded-2xl p-1.5 sm:p-2 flex flex-col items-center justify-between border-2 transition-all duration-300 shadow-xs cursor-pointer group ${
-              isCompleteToday ? 'scale-102 ring-2 ring-amber-400' : 'hover:scale-105'
+            className={`relative aspect-square max-w-[76px] sm:max-w-[84px] w-full mx-auto rounded-2xl p-1.5 sm:p-2 flex flex-col items-center justify-between border-2 transition-all duration-300 shadow-xs group ${
+              hasCompletedCard
+                ? 'ring-2 ring-emerald-400/80 opacity-95 cursor-default'
+                : 'hover:scale-105 cursor-pointer'
             }`}
             style={{
-              backgroundColor: '#c6e6ff',
-              color: '#1e6698',
-              borderColor: '#1e6698',
+              backgroundColor: '#ffd6a6',
+              color: hasCompletedCard ? '#047857' : '#1e6698',
+              borderColor: '#cb6631',
             }}
-            title="Phần thưởng hoàn thành thẻ 7 ngày"
+            title={
+              hasCompletedCard
+                ? 'Đã nhận phần thưởng hoàn thành thẻ 7 ngày (1 lần/tài khoản)'
+                : 'Phần thưởng hoàn thành thẻ 7 ngày (1 lần/tài khoản)'
+            }
           >
-            {/* Cropped Gift Box Image with Hover Bounce & Sparkles */}
+            {/* Cropped Gift Box Image */}
             <div
               className="flex-1 flex items-center justify-center relative w-full pt-0.5"
               style={{ fontSize: '18px' }}
@@ -433,35 +467,42 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
               <img
                 src="/assets/loyalty/gift_box.png"
                 alt="Hộp quà mèo phần thưởng"
-                className={`w-9 h-9 sm:w-11 sm:h-11 object-contain drop-shadow-xs transition-transform duration-300 group-hover:scale-110 ${
-                  isCompleteToday ? 'animate-bounce' : ''
+                className={`w-9 h-9 sm:w-11 sm:h-11 object-contain drop-shadow-xs transition-transform duration-300 ${
+                  isCompleteToday ? 'animate-bounce' : hasCompletedCard ? 'opacity-90' : 'group-hover:scale-110'
                 }`}
               />
-              {isCompleteToday && (
-                <Sparkles className="w-3 h-3 text-[#1e6698] absolute -top-0.5 -right-0.5 animate-pulse" />
+              {hasCompletedCard && (
+                <Sparkles className="w-3 h-3 text-emerald-600 absolute -top-0.5 -right-0.5" />
               )}
             </div>
 
-            {/* Label (No 7D, neat and clean) */}
+            {/* Label */}
             <span
               className="font-black leading-none uppercase tracking-tight text-center pb-0.5"
               style={{
                 fontFamily: "'Cal Sans', sans-serif",
-                color: '#1e6698',
+                color: '#f97653',
                 fontSize: '10px',
               }}
             >
-              {isCompleteToday ? 'ĐÃ NHẬN' : `+${rewardCoins} XU`}
+              {hasCompletedCard ? 'ĐÃ NHẬN' : `+${rewardCoins} XU`}
             </span>
           </div>
         </div>
 
-        {/* ================= 5. STATUS BANNER (PRESERVING EXACT TEXT & COLORS) ================= */}
+        {/* ================= 5. STATUS BANNER ================= */}
         <div className="relative z-10 w-full text-center mt-3 sm:mt-4">
-          {hasCheckedInToday ? (
-            <div className="inline-flex items-center justify-center gap-1.5 py-1.5 px-4 rounded-full bg-white/95 backdrop-blur-xs border border-[#FF8FAB]/50 text-xs font-bold shadow-2xs">
-              <Check className="w-3.5 h-3.5 text-[#D81C63] stroke-[3]" />
-              <span style={{ fontFamily: "'Cal Sans', sans-serif", color: '#bc2e64' }}>
+          {hasCompletedCard ? (
+            <div className="inline-flex items-center justify-center gap-1.5 py-1.5 px-4 rounded-full bg-emerald-50/95 backdrop-blur-xs border border-emerald-400/70 text-xs font-bold shadow-2xs">
+              <Check className="w-3.5 h-3.5 text-emerald-700 stroke-[3] shrink-0" />
+              <span style={{ fontFamily: "'Cal Sans', sans-serif", color: '#047857' }}>
+                Đã hoàn thành 7/7 dấu chân và nhận thưởng! Mỗi tài khoản chỉ nhận thưởng 1 lần duy nhất ♡
+              </span>
+            </div>
+          ) : hasCheckedInToday ? (
+            <div className="inline-flex items-center justify-center gap-1.5 py-1.5 px-4 rounded-full bg-white/95 backdrop-blur-xs border border-[#FF8E5B]/50 text-xs font-bold shadow-2xs">
+              <Check className="w-3.5 h-3.5 text-[#C84B1F] stroke-[3]" />
+              <span style={{ fontFamily: "'Cal Sans', sans-serif", color: '#C84B1F' }}>
                 Đã đóng mộc hôm nay! Hẹn gặp lại quý khách vào ngày mai ♡
               </span>
             </div>
@@ -470,11 +511,11 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
               type="button"
               onClick={() => handleCellClick(nextTargetDay)}
               disabled={isCheckingIn}
-              className="inline-flex items-center justify-center gap-1.5 py-1.5 px-4 rounded-full bg-white/95 hover:bg-[#FFE5EC] border-2 border-[#FF8FAB] text-xs font-black shadow-2xs transition-all cursor-pointer hover:scale-102 active:scale-98"
+              className="inline-flex items-center justify-center gap-1.5 py-1.5 px-4 rounded-full bg-white/95 hover:bg-[#FFF0DE] border-2 border-[#FF8E5B] text-xs font-black shadow-2xs transition-all cursor-pointer hover:scale-102 active:scale-98"
               style={{ fontFamily: "'Cal Sans', sans-serif" }}
             >
               <span className="text-sm">🐾</span>
-              <span style={{ color: '#bc2e64' }}>
+              <span style={{ color: '#C84B1F' }}>
                 {isCheckingIn
                   ? 'Đang đóng mộc...'
                   : 'Đóng dấu chân mèo tích điểm nhận ngay 10 xu cá ⪩ ⪨ ꠹'}
@@ -494,18 +535,18 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-sm rounded-3xl bg-[#FFF9F4] border-[3.5px] border-[#FF8FAB] shadow-[8px_8px_0px_#FF8FAB] p-5 sm:p-6 flex flex-col items-center text-center max-h-[90vh] overflow-y-auto animate-in zoom-in-95 duration-300 cursor-default"
+            className="relative w-full max-w-sm rounded-3xl bg-[#FFF9F0] border-[3.5px] border-[#FF8E5B] shadow-[8px_8px_0px_#FF8E5B] p-5 sm:p-6 flex flex-col items-center text-center max-h-[90vh] overflow-y-auto animate-in zoom-in-95 duration-300 cursor-default"
           >
             {/* Close button */}
             <button
               onClick={() => setCompletionModal(null)}
-              className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-white text-[#795653] border-2 border-[#FF8FAB] shadow-[2px_2px_0px_#FF8FAB] flex items-center justify-center cursor-pointer hover:bg-[#FFE5EC]"
+              className="absolute top-3.5 right-3.5 w-7 h-7 rounded-full bg-white text-[#795653] border-2 border-[#FF8E5B] shadow-[2px_2px_0px_#FF8E5B] flex items-center justify-center cursor-pointer hover:bg-[#FFF0DE]"
             >
               <X className="w-3.5 h-3.5" />
             </button>
 
             {/* Kawaii Ribbon Badge */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE5EC] border-2 border-[#FF8FAB] text-[#D81C63] text-xs font-black shadow-xs mb-2.5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF0DE] border-2 border-[#FF8E5B] text-[#C84B1F] text-xs font-black shadow-xs mb-2.5">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               <span>HOÀN THÀNH XUẤT SẮC</span>
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
@@ -522,7 +563,7 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
 
             {/* Congratulatory Text */}
             <h3
-              className="text-lg font-black text-[#D81C63] mt-1.5 mb-1"
+              className="text-lg font-black text-[#C84B1F] mt-1.5 mb-1"
               style={{ fontFamily: "'Calistoga', serif" }}
             >
               CHÚC MỪNG QUÝ KHÁCH ♡
@@ -532,14 +573,14 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
               style={{ fontFamily: "'Cal Sans', sans-serif" }}
             >
               Quý khách đã hoàn thành thẻ Dấu Chân Khách Quen và nhận được{' '}
-              <strong className="text-[#D81C63] font-black">+{completionModal.rewardCoins} XU CÁ</strong>!
+              <strong className="text-[#C84B1F] font-black">+{completionModal.rewardCoins} XU CÁ</strong>!
             </p>
 
             {/* Reward Card */}
-            <div className="w-full bg-[#FFE5EC] rounded-2xl border-2 border-dashed border-[#FF8FAB] p-2.5 mb-4 flex items-center justify-center gap-2">
+            <div className="w-full bg-[#FFF0DE] rounded-2xl border-2 border-dashed border-[#FF8E5B] p-2.5 mb-4 flex items-center justify-center gap-2">
               <XuCaIcon className="w-7 h-7 object-contain" />
               <span
-                className="text-xl font-black text-[#D81C63]"
+                className="text-xl font-black text-[#C84B1F]"
                 style={{ fontFamily: "'Calistoga', serif" }}
               >
                 +{completionModal.rewardCoins} Xu Cá
@@ -549,7 +590,7 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
             {/* Close Button */}
             <button
               onClick={() => setCompletionModal(null)}
-              className="w-full py-2.5 px-5 rounded-full bg-[#FF8FAB] hover:bg-[#ff7aa0] text-white font-black text-xs uppercase tracking-wider shadow-[3px_3px_0px_#D81C63] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer"
+              className="w-full py-2.5 px-5 rounded-full bg-[#FF8E5B] hover:bg-[#FF8E5B] text-white font-black text-xs uppercase tracking-wider shadow-[3px_3px_0px_#C84B1F] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer"
               style={{ fontFamily: "'Cal Sans', sans-serif" }}
             >
               TUYỆT VỜI, CẢMƠN TIỆM CÁ! ♡

@@ -22,7 +22,7 @@ const CAPSULE_TYPES: GachaCapsuleType[] = ['strawberry_milk', 'fish_blue', 'butt
 // 9 Pastel colors for capsule base requested by user
 export const GACHA_BASE_PALETTE = [
   '#B0CDE6',
-  '#F599C6',
+  '#E6763A',
   '#C7D3C0',
   '#F7E49B',
   '#B7B1F2',
@@ -339,7 +339,7 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
   const [currentReward, setCurrentReward] = useState<GachaDropRate | null>(null);
   const [currentVoucher, setCurrentVoucher] = useState<Voucher | null>(null);
   const [dispensedCapsuleType, setDispensedCapsuleType] = useState<GachaCapsuleType>('strawberry_milk');
-  const [dispensedBaseColor, setDispensedBaseColor] = useState<string>('#F599C6');
+  const [dispensedBaseColor, setDispensedBaseColor] = useState<string>('#E6763A');
   const [dispensedGlyph, setDispensedGlyph] = useState<string>('🐟');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -520,7 +520,7 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
 
       {/* Top Header Controls: User Balance (Sound toggle removed) */}
       <div className="w-full max-w-[420px] flex items-center justify-end px-2 mb-3">
-        <div className="px-3.5 py-1.5 rounded-full bg-[#FFF9F4]/90 backdrop-blur-xs border-2 border-[#795653]/30 text-[#795653] font-black text-xs flex items-center gap-1.5 shadow-xs">
+        <div className="px-3.5 py-1.5 rounded-full bg-[#FFF9F0]/90 backdrop-blur-xs border-2 border-[#795653]/30 text-[#795653] font-black text-xs flex items-center gap-1.5 shadow-xs">
           <span className="text-[11px] uppercase tracking-wider text-[#795653]/80">VÍ CÁ:</span>
           <XuCaIcon className="w-4 h-4 object-contain shrink-0" />
           <span className="text-[#0A5EB0] text-sm tabular-nums">{userBalance}</span>
@@ -539,20 +539,20 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
         >
           {/* Machine Shell (Flat 2D Vector Retro Poster Style) */}
           <div
-            className={`relative w-full flex flex-col items-center rounded-3xl p-0 m-0 bg-[#FFF9F4] border-[3.5px] border-[#795653] shadow-[6px_6px_0px_#795653] overflow-hidden ${
+            className={`relative w-full flex flex-col items-center rounded-3xl p-0 m-0 bg-[#FFF9F0] border-[3.5px] border-[#795653] shadow-[6px_6px_0px_#795653] overflow-hidden ${
               machineState === 'spinning' ? 'retro-machine-vibrate' : 'retro-machine-breathe'
             }`}
             style={{ padding: 0 }}
           >
             {/* ================= SECTION 1: TOP RETRO BLOCKY BANNER ================= */}
-            <div className="w-full m-0 bg-[#F6A6B8] border-b-[3.5px] border-[#795653] px-3.5 py-2.5 flex items-center justify-between relative overflow-hidden">
+            <div className="w-full m-0 bg-[#FFB884] border-b-[3.5px] border-[#795653] px-3.5 py-2.5 flex items-center justify-between relative overflow-hidden">
               {/* Retro blocky title */}
               <div className="flex flex-col">
                 <span
                   className="font-black text-lg sm:text-xl tracking-widest leading-none uppercase"
                   style={{
                     fontFamily: '"Alfa Slab One", cursive, sans-serif',
-                    color: '#ffdff2',
+                    color: '#FFF0DE',
                     letterSpacing: '1px',
                     textShadow: '2px 2px 0px #795653',
                   }}
@@ -563,7 +563,7 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
             </div>
 
             {/* ================= SECTION 2: DOME GLASS CHAMBER (55% OF HEIGHT) ================= */}
-            <div className="relative w-full m-0 h-[270px] sm:h-[295px] bg-[#FFF9F4] border-b-[3.5px] border-[#795653] overflow-hidden flex items-center justify-center">
+            <div className="relative w-full m-0 h-[270px] sm:h-[295px] bg-[#FFF9F0] border-b-[3.5px] border-[#795653] overflow-hidden flex items-center justify-center">
               {/* Flat Vector Chamber Outline Graphics (Beveled top corners & curved glass sides) */}
               <svg
                 className="absolute inset-0 w-full h-full pointer-events-none z-30"
@@ -629,8 +629,8 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
 
                 {/* Spinning Overlay when active */}
                 {machineState === 'spinning' && (
-                  <div className="absolute inset-0 bg-[#FFF9F4]/20 backdrop-blur-[0.5px] z-40 flex flex-col items-center justify-center">
-                    <div className="px-3.5 py-1.5 rounded-lg bg-[#FFF9F4] border-2 border-[#795653] shadow-[3px_3px_0px_#795653] flex items-center gap-1.5 animate-pulse">
+                  <div className="absolute inset-0 bg-[#FFF9F0]/20 backdrop-blur-[0.5px] z-40 flex flex-col items-center justify-center">
+                    <div className="px-3.5 py-1.5 rounded-lg bg-[#FFF9F0] border-2 border-[#795653] shadow-[3px_3px_0px_#795653] flex items-center gap-1.5 animate-pulse">
                       <span className="text-xs">⚡</span>
                       <span className="text-xs font-black text-[#795653] uppercase tracking-wider">
                         ĐANG XÁO TRỘN CAPSULE...
@@ -642,7 +642,7 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
             </div>
 
             {/* ================= SECTION 3: LOWER CONTROL PANEL (2-COLUMN LEFT - RIGHT LAYOUT) ================= */}
-            <div className="w-full m-0 bg-[#F6A6B8] p-4 sm:p-5 grid grid-cols-2 gap-4 items-stretch relative">
+            <div className="w-full m-0 bg-[#FFB884] p-4 sm:p-5 grid grid-cols-2 gap-4 items-stretch relative">
               {/* LEFT COLUMN: Coin Slot Circle Button (Top) + Dome-Shaped Dispense Chute (Bottom) */}
               <div className="flex flex-col items-center justify-between gap-3">
                 {/* Top: Circular Coin Slot Button (Shrunk down further) */}
@@ -651,7 +651,7 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
                     type="button"
                     disabled={machineState === 'spinning'}
                     onClick={handleStartSpin}
-                    className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#FF84BA] hover:bg-[#ff6fae] border-[3px] border-[#795653] shadow-[2.5px_2.5px_0px_#795653] flex items-center justify-center cursor-pointer active:scale-95 transition-all group"
+                    className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#E6763A] hover:bg-[#E6763A] border-[3px] border-[#795653] shadow-[2.5px_2.5px_0px_#795653] flex items-center justify-center cursor-pointer active:scale-95 transition-all group"
                     title="Nhấn để nhét xu cá quay gacha!"
                   >
                     {/* White inner circle */}
@@ -664,16 +664,16 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
 
                 {/* Bottom: Dome-Shaped Dispense Chute (Elevated Height: h-32 sm:h-36) */}
                 <div className="w-full flex flex-col items-center relative">
-                  {/* Outer Dome Chute Frame: Full #FBEFEF background, elevated height */}
+                  {/* Outer Dome Chute Frame: Full #FFF0DE background, elevated height */}
                   <div
-                    className="w-full max-w-[175px] rounded-t-full rounded-b-2xl bg-[#FBEFEF] border-[3.5px] border-[#795653] shadow-[3px_3px_0px_#795653] flex flex-col items-center justify-center relative overflow-hidden p-2 text-center"
+                    className="w-full max-w-[175px] rounded-t-full rounded-b-2xl bg-[#FFF0DE] border-[3.5px] border-[#795653] shadow-[3px_3px_0px_#795653] flex flex-col items-center justify-center relative overflow-hidden p-2 text-center"
                     style={{ width: '170.06px', height: '159.991px' }}
                   >
                     {/* Decorative Stars & Tiny Fish around chute */}
-                    <span className="absolute top-2.5 left-2.5 text-[10px] text-[#F891BB] pointer-events-none">✨</span>
+                    <span className="absolute top-2.5 left-2.5 text-[10px] text-[#E6763A] pointer-events-none">✨</span>
                     <span className="absolute top-3.5 right-2.5 text-[10px] text-[#795653] pointer-events-none">𓆜</span>
                     <span className="absolute bottom-2.5 left-2.5 text-[10px] text-[#795653]/60 pointer-events-none">✦</span>
-                    <span className="absolute bottom-2.5 right-2.5 text-[10px] text-[#F891BB] pointer-events-none">🌸</span>
+                    <span className="absolute bottom-2.5 right-2.5 text-[10px] text-[#E6763A] pointer-events-none">🌸</span>
 
                     {/* Dispensed Capsule State vs Idle Dome Chute Text */}
                     {machineState === 'dispensed' || machineState === 'opened' ? (
@@ -683,7 +683,7 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
                           setIsModalOpen(true);
                           soundEngine.playChime(dispensedCapsuleType === 'pearl_rainbow');
                         }}
-                        className="cursor-pointer chute-capsule-anim flex flex-col items-center justify-center gap-1 px-2.5 py-1.5 bg-[#FFF9F4] rounded-xl border-2 border-[#795653] shadow-[2px_2px_0px_#795653] hover:scale-105 transition-transform z-10"
+                        className="cursor-pointer chute-capsule-anim flex flex-col items-center justify-center gap-1 px-2.5 py-1.5 bg-[#FFF9F0] rounded-xl border-2 border-[#795653] shadow-[2px_2px_0px_#795653] hover:scale-105 transition-transform z-10"
                         title="Nhấn để mở capsule nhận thưởng!"
                       >
                         <FlatVectorCapsule
@@ -692,7 +692,7 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
                           size={48}
                           glyph={dispensedGlyph}
                         />
-                        <span className="text-[10px] font-black text-[#A6536A] animate-pulse uppercase tracking-tight">
+                        <span className="text-[10px] font-black text-[#B85D3B] animate-pulse uppercase tracking-tight">
                           MỞ QUÀ ✨
                         </span>
                       </div>
@@ -702,7 +702,7 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
                           className="font-bold tracking-wide leading-tight"
                           style={{
                             fontFamily: "'Calistoga', serif",
-                            color: '#F891BB',
+                            color: '#E6763A',
                             fontWeight: 'bold',
                             fontStyle: 'normal',
                             fontSize: '16px',
@@ -719,21 +719,21 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
 
               {/* RIGHT COLUMN: Enlarged White Crank Knob (w-28 h-28 sm:w-34 sm:h-34) + Price Badge */}
               <div className="flex flex-col items-center justify-between gap-3">
-                {/* Top: Enlarged White Crank Knob with Pink Handle Bar (#FF84BA) */}
+                {/* Top: Enlarged White Crank Knob with Pink Handle Bar (#E6763A) */}
                 <div className="relative flex flex-col items-center justify-center my-auto">
                   {/* Large Knob Outer Socket */}
-                  <div className="relative w-28 h-28 sm:w-34 sm:h-34 rounded-full bg-[#FFF9F4] border-[3.5px] border-[#795653] shadow-[3.5px_3.5px_0px_#795653] flex items-center justify-center p-1.5">
+                  <div className="relative w-28 h-28 sm:w-34 sm:h-34 rounded-full bg-[#FFF9F0] border-[3.5px] border-[#795653] shadow-[3.5px_3.5px_0px_#795653] flex items-center justify-center p-1.5">
                     {/* Interactive White Turning Knob */}
                     <button
                       type="button"
                       disabled={machineState === 'spinning'}
                       onClick={handleStartSpin}
-                      className="relative w-full h-full rounded-full bg-white hover:bg-[#FFF9F4] border-[3px] border-[#795653] flex items-center justify-center cursor-pointer active:scale-95 transition-all group"
+                      className="relative w-full h-full rounded-full bg-white hover:bg-[#FFF9F0] border-[3px] border-[#795653] flex items-center justify-center cursor-pointer active:scale-95 transition-all group"
                       title="Nhấn hoặc xoay núm để nhận capsule!"
                     >
-                      {/* Central Handle Bar / Dải gạt chéo màu hồng #FF84BA */}
+                      {/* Central Handle Bar / Dải gạt chéo màu hồng #E6763A */}
                       <div
-                        className="w-18 sm:w-22 h-5.5 sm:h-6.5 rounded-full bg-[#FF84BA] border-2 border-[#795653] flex items-center justify-between px-2 transition-transform duration-700 shadow-xs"
+                        className="w-18 sm:w-22 h-5.5 sm:h-6.5 rounded-full bg-[#E6763A] border-2 border-[#795653] flex items-center justify-between px-2 transition-transform duration-700 shadow-xs"
                         style={{
                           transform: `rotate(${crankRotation}deg)`,
                           transition:
@@ -747,17 +747,17 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
                       </div>
 
                       {/* Center Pin */}
-                      <div className="absolute w-4.5 h-4.5 rounded-full bg-[#FF84BA] border-2 border-[#795653] pointer-events-none" />
+                      <div className="absolute w-4.5 h-4.5 rounded-full bg-[#E6763A] border-2 border-[#795653] pointer-events-none" />
                     </button>
                   </div>
                 </div>
 
                 {/* Bottom: Price Box "10 xu cá / lượt" */}
                 <div className="w-full flex justify-center">
-                  <div className="w-full max-w-[155px] sm:max-w-[175px] px-2 py-2 rounded-xl bg-[#FFF9F4] border-[3px] border-[#795653] shadow-[3px_3px_0px_#795653] flex items-center justify-center text-center">
+                  <div className="w-full max-w-[155px] sm:max-w-[175px] px-2 py-2 rounded-xl bg-[#FFF9F0] border-[3px] border-[#795653] shadow-[3px_3px_0px_#795653] flex items-center justify-center text-center">
                     <span
                       className="font-black leading-tight"
-                      style={{ fontFamily: "'Cal Sans', sans-serif", color: '#F891BB', fontSize: '16px' }}
+                      style={{ fontFamily: "'Cal Sans', sans-serif", color: '#E6763A', fontSize: '16px' }}
                     >
                       {spinPrice} xu cá / lượt
                     </span>
@@ -782,14 +782,14 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
         </div>
 
         {/* ================= VERTICAL CAPSULE SHOWCASE (RIGHT SIDE) ================= */}
-        <div className="w-full max-w-[380px] md:w-56 lg:w-60 bg-[#FFF9F4] rounded-2xl border-2 border-[#795653] p-4 shadow-[4px_4px_0px_#795653] flex flex-col gap-3">
+        <div className="w-full max-w-[380px] md:w-56 lg:w-60 bg-[#FFF9F0] rounded-2xl border-2 border-[#795653] p-4 shadow-[4px_4px_0px_#795653] flex flex-col gap-3">
           <div className="flex items-center gap-1.5 border-b-2 border-[#795653]/15 pb-2">
             <span className="text-sm">🎏</span>
             <span
               className="text-xs font-black tracking-widest uppercase"
               style={{
                 fontFamily: "'Cal Sans', sans-serif",
-                color: '#e3508a',
+                color: '#DF5F26',
               }}
             >
               CÁC LOẠI CAPSULE
@@ -799,10 +799,10 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
           <div className="flex flex-col gap-2.5">
             {/* Capsule 1: Strawberry Milk */}
             <div className="p-2.5 rounded-xl bg-white border-2 border-[#795653] shadow-[2px_2px_0px_#795653] flex items-center gap-3">
-              <FlatVectorCapsule type="strawberry_milk" baseColor="#F599C6" size={38} glyph="🐟" />
+              <FlatVectorCapsule type="strawberry_milk" baseColor="#E6763A" size={38} glyph="🐟" />
               <span
                 className="text-xs font-black leading-tight"
-                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#F891BB' }}
+                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#E6763A' }}
               >
                 Strawberry Milk
               </span>
@@ -858,7 +858,7 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
           {/* Modal Container */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-sm rounded-3xl bg-[#FFF9F4] border-[3.5px] border-[#795653] shadow-[8px_8px_0px_#795653] p-6 sm:p-7 flex flex-col items-center text-center max-h-[90vh] overflow-y-auto animate-in zoom-in-95 duration-300 cursor-default"
+            className="relative w-full max-w-sm rounded-3xl bg-[#FFF9F0] border-[3.5px] border-[#795653] shadow-[8px_8px_0px_#795653] p-6 sm:p-7 flex flex-col items-center text-center max-h-[90vh] overflow-y-auto animate-in zoom-in-95 duration-300 cursor-default"
           >
             {/* Close Button */}
             <button
@@ -902,7 +902,7 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
               <span className="font-mono font-black text-sm text-[#0A5EB0] tracking-wider my-0.5">
                 {currentVoucher.code}
               </span>
-              <span className="text-xs font-black text-[#A6536A]">
+              <span className="text-xs font-black text-[#B85D3B]">
                 +{currentReward.coins} Xu Cá
               </span>
             </div>
@@ -913,7 +913,7 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
                 type="button"
                 disabled={isClaimingVoucher || claimedSuccess}
                 onClick={handleClaimVoucherNow}
-                className="w-full py-3 px-4 rounded-xl bg-[#F6A6B8] hover:bg-[#f391a6] text-[#795653] font-black text-xs tracking-wider uppercase shadow-[3px_3px_0px_#795653] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#795653] border-2 border-[#795653] transition-all disabled:opacity-60 flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-3 px-4 rounded-xl bg-[#FFB884] hover:bg-[#FF9D64] text-[#795653] font-black text-xs tracking-wider uppercase shadow-[3px_3px_0px_#795653] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#795653] border-2 border-[#795653] transition-all disabled:opacity-60 flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 {claimedSuccess ? (
                   <>
@@ -936,7 +936,7 @@ export const GachaMachine: React.FC<GachaMachineProps> = ({
                   handleCloseModal();
                   if (onOpenVouchersTab) onOpenVouchersTab();
                 }}
-                className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#FFF9F4] text-[#795653] font-bold text-xs border-2 border-[#795653] shadow-[2px_2px_0px_#795653] active:translate-x-0.5 active:translate-y-0.5 transition-all flex items-center justify-center gap-1 cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#FFF9F0] text-[#795653] font-bold text-xs border-2 border-[#795653] shadow-[2px_2px_0px_#795653] active:translate-x-0.5 active:translate-y-0.5 transition-all flex items-center justify-center gap-1 cursor-pointer"
               >
                 <span>Xem trong Kho Voucher</span>
                 <ChevronRight className="w-3.5 h-3.5 text-[#795653]/60" />
@@ -982,11 +982,11 @@ const FlatVectorCapsule: React.FC<FlatVectorCapsuleProps> = ({
         seamFill: '#8EAFD4',
         textColor: '#0A5EB0',
       },
-      '#F599C6': {
-        botFill: '#F599C6',
-        topFill: '#FFF0F5',
-        seamFill: '#DE7AA9',
-        textColor: '#A62B68',
+      '#E6763A': {
+        botFill: '#E6763A',
+        topFill: '#FFF0DE',
+        seamFill: '#E6763A',
+        textColor: '#C84B1F',
       },
       '#C7D3C0': {
         botFill: '#C7D3C0',
@@ -1049,7 +1049,7 @@ const FlatVectorCapsule: React.FC<FlatVectorCapsuleProps> = ({
     // Default fallback by capsule type
     switch (type) {
       case 'strawberry_milk':
-        return PALETTE_THEMES['#F599C6'];
+        return PALETTE_THEMES['#E6763A'];
       case 'fish_blue':
         return PALETTE_THEMES['#B0CDE6'];
       case 'butter_cream':
@@ -1176,7 +1176,7 @@ const OpenedRetroCapsuleGraphic: React.FC<OpenedRetroCapsuleGraphicProps> = ({
 
       {/* Sparkles / glyph badges */}
       <span className="absolute -top-2 -left-2 text-sm text-[#F7DDA0]">✨</span>
-      <span className="absolute -bottom-1 -right-2 text-base text-[#F6A6B8]">💖</span>
+      <span className="absolute -bottom-1 -right-2 text-base text-[#FFB884]">💖</span>
       <span className="absolute top-2 -right-3 text-sm text-[#A9C5F2]">✦</span>
       <span className="absolute -bottom-2 -left-1 text-sm text-[#795653]">🐾</span>
     </div>

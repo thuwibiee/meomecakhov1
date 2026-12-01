@@ -81,7 +81,7 @@ export const ComplainModal: React.FC<ComplainModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md bg-[#FFF9F4] rounded-3xl border-2 border-[#795653]/30 shadow-2xl p-6 sm:p-7 text-[#795653] max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200 cursor-default"
+        className="relative w-full max-w-md bg-[#FFF9F0] rounded-3xl border-2 border-[#795653]/30 shadow-2xl p-6 sm:p-7 text-[#795653] max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200 cursor-default"
       >
         {/* Close Button */}
         <button
@@ -102,15 +102,15 @@ export const ComplainModal: React.FC<ComplainModalProps> = ({
           <div>
             <h3
               className="text-lg font-black"
-              style={{ fontFamily: "'Cal Sans', sans-serif", color: '#e13f7c' }}
+              style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}
             >
               Báo Lỗi / Complain Nhân Vật
             </h3>
             <p
               className="text-xs"
-              style={{ fontFamily: "'Cal Sans', sans-serif", color: '#e13f7c' }}
+              style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}
             >
-              Nhân vật: <strong className="text-[#A6536A]" style={{ fontFamily: "'Cal Sans', sans-serif" }}>{character.name}</strong>
+              Nhân vật: <strong className="text-[#B85D3B]" style={{ fontFamily: "'Cal Sans', sans-serif" }}>{character.name}</strong>
             </p>
           </div>
         </div>
@@ -136,15 +136,15 @@ export const ComplainModal: React.FC<ComplainModalProps> = ({
             <div>
               <label
                 className="block text-xs font-bold mb-1"
-                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#e13f7c' }}
+                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}
               >
                 Loại vấn đề gặp phải
               </label>
               <select
                 value={issueType}
                 onChange={(e) => setIssueType(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-[#795653]/30 bg-white text-xs focus:outline-hidden focus:ring-2 focus:ring-[#F6A6B8]"
-                style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal', color: '#d38ca4' }}
+                className="w-full px-3 py-2 rounded-xl border border-[#795653]/30 bg-white text-xs focus:outline-hidden focus:ring-2 focus:ring-[#FFB884]"
+                style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal', color: '#C98562' }}
               >
                 <option value="Lỗi link Google AI Studio">🔗 Lỗi link Google AI Studio (không mở được/hết hạn)</option>
                 <option value="Lỗi prompt / tính cách nhân vật">🎭 Lỗi prompt / tính cách nhân vật bị sai lệch</option>
@@ -157,7 +157,7 @@ export const ComplainModal: React.FC<ComplainModalProps> = ({
             <div>
               <label
                 className="block text-xs font-bold mb-1"
-                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#e13f7c' }}
+                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}
               >
                 Chi tiết nội dung cần hỗ trợ
               </label>
@@ -167,7 +167,7 @@ export const ComplainModal: React.FC<ComplainModalProps> = ({
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="VD: Link AI Studio báo lỗi 404, hoặc prompt trả lời không đúng bối cảnh hồ ly..."
-                className="w-full p-3 rounded-xl border border-[#795653]/30 bg-white text-xs text-[#795653] focus:outline-hidden focus:ring-2 focus:ring-[#F6A6B8] resize-none"
+                className="w-full p-3 rounded-xl border border-[#795653]/30 bg-white text-xs text-[#795653] focus:outline-hidden focus:ring-2 focus:ring-[#FFB884] resize-none"
                 style={{ fontFamily: "'Cal Sans', sans-serif" }}
               />
             </div>
@@ -178,15 +178,15 @@ export const ComplainModal: React.FC<ComplainModalProps> = ({
                 disabled={isSubmitting}
                 onClick={onClose}
                 className="flex-1 py-2.5 px-4 rounded-xl border border-[#795653]/30 hover:bg-[#795653]/10 text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
-                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#e13f7c' }}
+                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}
               >
                 Hủy
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-[#F6A6B8] hover:bg-[#f391a6] font-black text-xs shadow-sm hover:shadow-md transition-all border border-[#A6536A]/30 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
-                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#bc2e64' }}
+                className="flex-1 py-2.5 px-4 rounded-xl bg-[#FFB884] hover:bg-[#FF9D64] font-black text-xs shadow-sm hover:shadow-md transition-all border border-[#B85D3B]/30 flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#C84B1F' }}
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>{isSubmitting ? 'ĐANG GỬI...' : 'GỬI BÁO LỖI'}</span>

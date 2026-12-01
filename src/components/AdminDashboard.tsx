@@ -690,7 +690,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   return (
     <div className="space-y-6">
       {/* Top Banner */}
-      <div className="bg-[#FFF9F4] p-5 sm:p-6 rounded-3xl border-2 border-[#795653]/30 shadow-kawaii flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#FFF9F0] p-5 sm:p-6 rounded-3xl border-2 border-[#795653]/30 shadow-kawaii flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-[#F7DDA0] text-[#795653] flex items-center justify-center font-bold text-xl border border-[#795653]/20 shadow-xs">
             👑
@@ -710,7 +710,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <button
               type="button"
               onClick={onOpenSecretaryReport}
-              className="py-2 px-3.5 rounded-xl bg-[#FFE5EC] hover:bg-[#FFCCD5] border border-[#FF8FAB]/60 text-[#A6536A] text-xs font-black flex items-center gap-1.5 shadow-2xs transition-all active:scale-95 cursor-pointer"
+              className="py-2 px-3.5 rounded-xl bg-[#FFF0DE] hover:bg-[#FFD0A6] border border-[#FF8E5B]/60 text-[#B85D3B] text-xs font-black flex items-center gap-1.5 shadow-2xs transition-all active:scale-95 cursor-pointer"
               title="Mở Báo Cáo & To-Do List của Thư Ký Mèo"
             >
               <span>🐾</span>
@@ -729,19 +729,19 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {/* KPI Stats Strip */}
       {stats && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="p-4 rounded-2xl bg-[#FFF9F4] border border-[#795653]/20">
+          <div className="p-4 rounded-2xl bg-[#FFF9F0] border border-[#795653]/20">
             <span className="text-[11px] font-bold text-[#795653]/60">Tổng người dùng</span>
             <div className="text-xl font-black text-[#795653] mt-1 tabular-nums">{stats.totalUsers}</div>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FFF9F4] border border-[#795653]/20">
+          <div className="p-4 rounded-2xl bg-[#FFF9F0] border border-[#795653]/20">
             <span className="text-[11px] font-bold text-[#795653]/60">Nam chính mở bán</span>
             <div className="text-xl font-black text-[#795653] mt-1 tabular-nums">{stats.totalCharacters}</div>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FFF9F4] border border-[#795653]/20">
+          <div className="p-4 rounded-2xl bg-[#FFF9F0] border border-[#795653]/20">
             <span className="text-[11px] font-bold text-[#795653]/60">Đơn mua cá thành công</span>
-            <div className="text-xl font-black text-[#A6536A] mt-1 tabular-nums">{stats.totalOrders}</div>
+            <div className="text-xl font-black text-[#B85D3B] mt-1 tabular-nums">{stats.totalOrders}</div>
           </div>
-          <div className="p-4 rounded-2xl bg-[#FFF9F4] border border-[#795653]/20">
+          <div className="p-4 rounded-2xl bg-[#FFF9F0] border border-[#795653]/20">
             <span className="text-[11px] font-bold text-[#795653]/60">Báo lỗi chưa xử lý</span>
             <div className="text-xl font-black text-amber-600 mt-1 tabular-nums">{pendingComplaintsCount}</div>
           </div>
@@ -753,7 +753,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <button
           onClick={() => setTab('characters')}
           className={`py-2 px-4 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-            tab === 'characters' ? 'bg-[#F6A6B8] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
+            tab === 'characters' ? 'bg-[#FFB884] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
           }`}
         >
           🧑‍🎨 Quản Lý Nhân Vật
@@ -761,7 +761,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <button
           onClick={() => setTab('special_orders')}
           className={`py-2 px-4 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-            tab === 'special_orders' ? 'bg-[#F6A6B8] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
+            tab === 'special_orders' ? 'bg-[#FFB884] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
           }`}
         >
           📝 Phiếu Đặt Cá ({specialOrders.length})
@@ -769,7 +769,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <button
           onClick={() => setTab('complaints')}
           className={`py-2 px-4 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
-            tab === 'complaints' ? 'bg-[#F6A6B8] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
+            tab === 'complaints' ? 'bg-[#FFB884] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
           }`}
         >
           <span>⚠️ Báo Lỗi / Complain</span>
@@ -782,7 +782,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <button
           onClick={() => setTab('fitbach')}
           className={`py-2 px-4 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-            tab === 'fitbach' ? 'bg-[#F6A6B8] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
+            tab === 'fitbach' ? 'bg-[#FFB884] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
           }`}
         >
           💬 Fít Bách ({characterFeedbacks.length})
@@ -790,7 +790,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <button
           onClick={() => setTab('wallet')}
           className={`py-2 px-4 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-            tab === 'wallet' ? 'bg-[#F6A6B8] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
+            tab === 'wallet' ? 'bg-[#FFB884] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
           }`}
         >
           👛 Xu Cá & Giftcode
@@ -798,7 +798,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <button
           onClick={() => setTab('loyalty')}
           className={`py-2 px-4 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
-            tab === 'loyalty' ? 'bg-[#F6A6B8] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
+            tab === 'loyalty' ? 'bg-[#FFB884] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
           }`}
         >
           <span>🐾 Dấu Chân Khách Quen</span>
@@ -809,7 +809,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             fetchCatTownData();
           }}
           className={`py-2 px-4 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
-            tab === 'cat_town' ? 'bg-[#F6A6B8] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
+            tab === 'cat_town' ? 'bg-[#FFB884] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
           }`}
         >
           <span>🏘️ Thị Trấn Cá Mèo</span>
@@ -817,7 +817,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <button
           onClick={() => setTab('feedbacks')}
           className={`py-2 px-4 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-            tab === 'feedbacks' ? 'bg-[#F6A6B8] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
+            tab === 'feedbacks' ? 'bg-[#FFB884] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
           }`}
         >
           💌 Hộp Thư Góp Ý ({feedbacks.length})
@@ -825,7 +825,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <button
           onClick={() => setTab('logs')}
           className={`py-2 px-4 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-            tab === 'logs' ? 'bg-[#F6A6B8] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
+            tab === 'logs' ? 'bg-[#FFB884] text-[#795653] shadow-xs' : 'text-[#795653]/70 hover:text-[#795653]'
           }`}
         >
           🛡️ Nhật Ký Audit Logs
@@ -846,7 +846,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 setCharError(null);
                 setCharSuccess(null);
               }}
-              className="py-2 px-4 rounded-xl bg-[#F6A6B8] hover:bg-[#f391a6] text-[#795653] text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer transition-all"
+              className="py-2 px-4 rounded-xl bg-[#FFB884] hover:bg-[#FF9D64] text-[#795653] text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer transition-all"
             >
               <Plus className="w-4 h-4" />
               <span>Thêm Nam Chính Mới</span>
@@ -909,7 +909,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       placeholder="VD: CK-001"
                       value={editingChar.fishCode || ''}
                       onChange={(e) => setEditingChar({ ...editingChar, fishCode: e.target.value })}
-                      className="w-full px-3 py-1.5 rounded-lg border border-[#795653]/25 text-xs font-mono font-bold uppercase text-[#A6536A]"
+                      className="w-full px-3 py-1.5 rounded-lg border border-[#795653]/25 text-xs font-mono font-bold uppercase text-[#B85D3B]"
                     />
                   </div>
                   <div>
@@ -931,7 +931,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <select
                       value={editingChar.category === 'khô hai nắng' ? 'khô cá hai nắng' : (editingChar.category || 'khô thượng phẩm')}
                       onChange={(e) => setEditingChar({ ...editingChar, category: e.target.value })}
-                      className="w-full px-3 py-1.5 rounded-lg border border-[#795653]/25 text-xs bg-white text-[#795653] font-semibold cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#F6A6B8]"
+                      className="w-full px-3 py-1.5 rounded-lg border border-[#795653]/25 text-xs bg-white text-[#795653] font-semibold cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FFB884]"
                     >
                       {CHARACTER_CATEGORIES.map((cat) => (
                         <option key={cat} value={cat}>
@@ -984,7 +984,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
 
                 {/* Trạng thái hiển thị: Hoạt động (Có link chat) vs Đang ấp plot / Sắp ra mắt (Chưa có link) */}
-                <div className="p-3.5 rounded-2xl bg-[#FFF9F4] border-2 border-[#795653]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                <div className="p-3.5 rounded-2xl bg-[#FFF9F0] border-2 border-[#795653]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
                   <div>
                     <div className="text-xs font-black text-[#795653] flex items-center gap-2">
                       <span>Trạng thái hiển thị:</span>
@@ -1032,12 +1032,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
 
                 {/* Huy hiệu Best-Seller (Điều chỉnh thủ công do Admin tự quyết) */}
-                <div className="p-3.5 rounded-2xl bg-[#FFF9F4] border-2 border-[#FF758F]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                <div className="p-3.5 rounded-2xl bg-[#FFF9F0] border-2 border-[#FF8E5B]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
                   <div>
                     <div className="text-xs font-black text-[#795653] flex items-center gap-2">
                       <span>Huy hiệu Best-Seller:</span>
                       {editingChar.isBestSeller ? (
-                        <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#FF4D6D] to-[#FF758F] text-white text-[11px] font-black border border-white shadow-2xs flex items-center gap-1">
+                        <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#DF5F26] to-[#FF8E5B] text-white text-[11px] font-black border border-white shadow-2xs flex items-center gap-1">
                           <span>👑</span>
                           <span>BEST SELLER (BẬT)</span>
                         </span>
@@ -1052,12 +1052,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     </p>
                   </div>
 
-                  <label className="flex items-center gap-2.5 cursor-pointer select-none bg-white px-3.5 py-2 rounded-xl border border-[#795653]/20 shadow-2xs hover:bg-[#FFE5EC]/30 transition-all shrink-0">
+                  <label className="flex items-center gap-2.5 cursor-pointer select-none bg-white px-3.5 py-2 rounded-xl border border-[#795653]/20 shadow-2xs hover:bg-[#FFF0DE]/30 transition-all shrink-0">
                     <input
                       type="checkbox"
                       checked={Boolean(editingChar.isBestSeller)}
                       onChange={(e) => setEditingChar({ ...editingChar, isBestSeller: e.target.checked })}
-                      className="w-4 h-4 rounded-md text-[#FF4D6D] focus:ring-[#FF758F] accent-[#FF4D6D] cursor-pointer"
+                      className="w-4 h-4 rounded-md text-[#DF5F26] focus:ring-[#FF8E5B] accent-[#DF5F26] cursor-pointer"
                     />
                     <span className="text-xs font-extrabold text-[#795653]">
                       Gắn mác Best-Seller
@@ -1077,7 +1077,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-bold text-[#A6536A] flex items-center gap-1">
+                    <label className="text-[11px] font-bold text-[#B85D3B] flex items-center gap-1">
                       <span>💐 Link ảnh trên Receipt (Hóa đơn)</span>
                       <span className="text-[10px] text-[#795653]/60 font-normal">(Không liên quan ảnh card)</span>
                     </label>
@@ -1086,7 +1086,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       value={editingChar.receiptAvatarUrl || ''}
                       onChange={(e) => setEditingChar({ ...editingChar, receiptAvatarUrl: e.target.value })}
                       placeholder="Để trống sẽ mặc định dùng ảnh Card..."
-                      className="w-full px-3 py-1.5 rounded-lg border border-[#A6536A]/40 bg-[#FFF9F4] text-xs font-medium focus:ring-1 focus:ring-[#F6A6B8]"
+                      className="w-full px-3 py-1.5 rounded-lg border border-[#B85D3B]/40 bg-[#FFF9F0] text-xs font-medium focus:ring-1 focus:ring-[#FFB884]"
                     />
                   </div>
                 </div>
@@ -1111,7 +1111,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     placeholder="VD: ThơMộng, LạnhLùng, TổngTài, NiênHạ, CáKhô..."
                     value={charTagsInput}
                     onChange={(e) => setCharTagsInput(e.target.value)}
-                    className="w-full px-3 py-1.5 rounded-lg border border-[#795653]/25 text-xs font-medium focus:outline-hidden focus:ring-1 focus:ring-[#F6A6B8]"
+                    className="w-full px-3 py-1.5 rounded-lg border border-[#795653]/25 text-xs font-medium focus:outline-hidden focus:ring-1 focus:ring-[#FFB884]"
                   />
                   {/* Tag preview chips with instant delete buttons */}
                   {charTagsInput.trim() && (
@@ -1123,7 +1123,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         .map((tag, idx) => (
                           <span
                             key={idx}
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFF9F4] text-[#A6536A] border border-[#F6A6B8]/50 text-[11px] font-bold shadow-2xs"
+                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFF9F0] text-[#B85D3B] border border-[#FFB884]/50 text-[11px] font-bold shadow-2xs"
                           >
                             <span>#{tag.replace(/^#/, '')}</span>
                             <button
@@ -1156,7 +1156,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     placeholder="Bối cảnh thân thế, quá khứ, tính cách, thói quen, mối liên hệ với tiệm cá khô..."
                     value={editingChar.backstory || ''}
                     onChange={(e) => setEditingChar({ ...editingChar, backstory: e.target.value })}
-                    className="w-full min-h-[200px] p-3 rounded-xl border border-[#795653]/30 text-xs font-medium leading-relaxed bg-[#FFF9F4]/40 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#F6A6B8] resize-y shadow-inner"
+                    className="w-full min-h-[200px] p-3 rounded-xl border border-[#795653]/30 text-xs font-medium leading-relaxed bg-[#FFF9F0]/40 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#FFB884] resize-y shadow-inner"
                   />
                 </div>
 
@@ -1172,7 +1172,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     placeholder="Đoạn văn mở màn kịch bản, câu thoại đầu tiên, hành động mở đầu..."
                     value={editingChar.openScene || ''}
                     onChange={(e) => setEditingChar({ ...editingChar, openScene: e.target.value })}
-                    className="w-full min-h-[200px] p-3 rounded-xl border border-[#795653]/30 text-xs font-medium leading-relaxed bg-[#FFF9F4]/40 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#F6A6B8] resize-y shadow-inner"
+                    className="w-full min-h-[200px] p-3 rounded-xl border border-[#795653]/30 text-xs font-medium leading-relaxed bg-[#FFF9F0]/40 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#FFB884] resize-y shadow-inner"
                   />
                 </div>
 
@@ -1218,7 +1218,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <button
                       type="submit"
                       disabled={isSavingChar}
-                      className="py-2.5 px-6 rounded-xl bg-[#F6A6B8] hover:bg-[#f391a6] active:scale-95 text-[#795653] text-xs font-black shadow-xs cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
+                      className="py-2.5 px-6 rounded-xl bg-[#FFB884] hover:bg-[#FF9D64] active:scale-95 text-[#795653] text-xs font-black shadow-xs cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
                     >
                       {isSavingChar ? (
                         <>
@@ -1238,7 +1238,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           {/* Characters Table */}
           <div className="bg-white rounded-3xl border border-[#795653]/20 overflow-hidden shadow-xs">
             <table className="w-full text-left text-xs text-[#795653]">
-              <thead className="bg-[#FFF9F4] border-b border-[#795653]/15 font-black uppercase tracking-wider text-[11px]">
+              <thead className="bg-[#FFF9F0] border-b border-[#795653]/15 font-black uppercase tracking-wider text-[11px]">
                 <tr>
                   <th className="p-3">Nhân vật</th>
                   <th className="p-3">Mã cá</th>
@@ -1257,7 +1257,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         <div className="font-bold flex items-center gap-1.5 flex-wrap">
                           <span>{c.name}</span>
                           {c.isBestSeller && (
-                            <span className="px-1.5 py-0.2 rounded-md bg-gradient-to-r from-[#FF4D6D] to-[#FF758F] text-white text-[9px] font-black border border-white shadow-xs">
+                            <span className="px-1.5 py-0.2 rounded-md bg-gradient-to-r from-[#DF5F26] to-[#FF8E5B] text-white text-[9px] font-black border border-white shadow-xs">
                               👑 Best-Seller
                             </span>
                           )}
@@ -1274,7 +1274,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         <div className="text-[10px] text-[#795653]/60">{c.age} tuổi</div>
                       </div>
                     </td>
-                    <td className="p-3 font-mono font-bold text-[#A6536A]">{c.fishCode || 'CK-001'}</td>
+                    <td className="p-3 font-mono font-bold text-[#B85D3B]">{c.fishCode || 'CK-001'}</td>
                     <td className="p-3 font-semibold">{c.category}</td>
                     <td className="p-3 font-black text-[#526C91]">{c.price} Xu</td>
                     <td className="p-3 font-semibold">{c.salesCount || 0}</td>
@@ -1288,7 +1288,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             setCharError(null);
                             setCharSuccess(null);
                           }}
-                          className="p-1.5 rounded-lg border border-[#795653]/20 hover:bg-[#F6A6B8]/30 cursor-pointer"
+                          className="p-1.5 rounded-lg border border-[#795653]/20 hover:bg-[#FFB884]/30 cursor-pointer"
                           title="Chỉnh sửa nhân vật"
                         >
                           <Edit className="w-3.5 h-3.5 text-[#795653]" />
@@ -1327,7 +1327,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <button
                 onClick={() => setComplaintFilter('all')}
                 className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
-                  complaintFilter === 'all' ? 'bg-[#F6A6B8] text-[#795653]' : 'text-[#795653]/70'
+                  complaintFilter === 'all' ? 'bg-[#FFB884] text-[#795653]' : 'text-[#795653]/70'
                 }`}
               >
                 Tất cả ({complaints.length})
@@ -1406,7 +1406,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       </div>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-[#795653]/90 leading-relaxed font-medium whitespace-pre-line bg-[#FFF9F4] p-3 rounded-xl border border-[#795653]/10">
+                    <p className="text-xs sm:text-sm text-[#795653]/90 leading-relaxed font-medium whitespace-pre-line bg-[#FFF9F0] p-3 rounded-xl border border-[#795653]/10">
                       {comp.content}
                     </p>
                   </div>
@@ -1464,7 +1464,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     </div>
                   </div>
 
-                  <p className="text-xs text-[#795653]/90 leading-relaxed font-medium bg-[#FFF9F4] p-3 rounded-xl border border-[#795653]/10 whitespace-pre-line">
+                  <p className="text-xs text-[#795653]/90 leading-relaxed font-medium bg-[#FFF9F0] p-3 rounded-xl border border-[#795653]/10 whitespace-pre-line">
                     {fb.content}
                   </p>
                 </div>
@@ -1570,7 +1570,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               </div>
               <button
                 type="submit"
-                className="w-full py-2 rounded-xl bg-[#F6A6B8] hover:bg-[#f391a6] text-[#795653] font-black text-xs cursor-pointer"
+                className="w-full py-2 rounded-xl bg-[#FFB884] hover:bg-[#FF9D64] text-[#795653] font-black text-xs cursor-pointer"
               >
                 Tạo Mã Giftcode
               </button>
@@ -1600,7 +1600,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
             <div className="p-4 rounded-2xl bg-white border border-[#795653]/20 shadow-2xs">
               <span className="text-[11px] font-bold text-[#795653]/60">Tổng lượt hoàn thành chu kỳ</span>
-              <div className="text-xl font-black text-[#D81C63] mt-1 tabular-nums">
+              <div className="text-xl font-black text-[#C84B1F] mt-1 tabular-nums">
                 {loyaltyLogs.length} chu kỳ
               </div>
             </div>
@@ -1616,7 +1616,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <div className="p-5 sm:p-6 rounded-3xl bg-white border-2 border-[#795653]/20 shadow-xs space-y-4">
             <div className="flex items-center justify-between border-b border-[#795653]/10 pb-3">
               <div className="flex items-center gap-2.5">
-                <span className="text-2xl p-2 bg-[#FFF9F4] rounded-2xl border border-[#795653]/15">🐾</span>
+                <span className="text-2xl p-2 bg-[#FFF9F0] rounded-2xl border border-[#795653]/15">🐾</span>
                 <div>
                   <h3 className="text-base font-extrabold text-[#795653]" style={{ fontFamily: "'Cal Sans', sans-serif" }}>
                     Điều Chỉnh Mức Thưởng Xu Cá - Thẻ Tích Xu (Loyalty Card)
@@ -1642,7 +1642,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
             <form onSubmit={handleSaveLoyaltyConfig} className="space-y-4 max-w-lg">
               {/* Toggle switch Bật / Tắt */}
-              <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#FFF9F4] border border-[#795653]/20">
+              <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#FFF9F0] border border-[#795653]/20">
                 <div>
                   <label className="text-xs font-black text-[#795653] block">
                     Bật / Tắt Thẻ Tích Xu
@@ -1669,12 +1669,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               </div>
 
               {/* 1. Mức Xu Cá thưởng khi đóng mộc hàng ngày (Mỗi ngày) */}
-              <div className="space-y-2 p-4 rounded-2xl bg-[#FFF9F4]/70 border border-[#795653]/15">
+              <div className="space-y-2 p-4 rounded-2xl bg-[#FFF9F0]/70 border border-[#795653]/15">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-black text-[#795653]">
                     1. Mức Xu Cá thưởng mỗi ngày khi đóng mộc:
                   </label>
-                  <span className="text-xs font-black text-[#D6336C] px-2.5 py-0.5 rounded-full bg-[#FF8FAB]/20 border border-[#FF8FAB]/40">
+                  <span className="text-xs font-black text-[#C84B1F] px-2.5 py-0.5 rounded-full bg-[#FF8E5B]/20 border border-[#FF8E5B]/40">
                     Hiện tại: {loyaltyConfig.dailyRewardCoins ?? 5} Xu / ngày
                   </span>
                 </div>
@@ -1692,7 +1692,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         dailyRewardCoins: Math.max(0, parseInt(e.target.value, 10) || 0),
                       }))
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#795653]/30 bg-white text-base font-black text-[#D81C63] focus:outline-hidden focus:ring-2 focus:ring-[#FF8FAB]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#795653]/30 bg-white text-base font-black text-[#C84B1F] focus:outline-hidden focus:ring-2 focus:ring-[#FF8E5B]"
                     placeholder="Nhập số xu thưởng đóng mộc hàng ngày (VD: 5)"
                   />
                   <span className="absolute right-3.5 top-3 text-xs font-bold text-[#795653]/60">
@@ -1711,8 +1711,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         onClick={() => setLoyaltyConfig((prev) => ({ ...prev, dailyRewardCoins: val }))}
                         className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                           (loyaltyConfig.dailyRewardCoins ?? 5) === val
-                            ? 'bg-[#FF8FAB] text-white border-[#FF8FAB] shadow-2xs'
-                            : 'bg-white hover:bg-[#FFF9F4] text-[#795653] border-[#795653]/20'
+                            ? 'bg-[#FF8E5B] text-white border-[#FF8E5B] shadow-2xs'
+                            : 'bg-white hover:bg-[#FFF9F0] text-[#795653] border-[#795653]/20'
                         }`}
                       >
                         {val === 0 ? '0 Xu (Tắt thưởng ngày)' : `${val} Xu${val === 5 ? ' (Mặc định)' : ''}`}
@@ -1727,12 +1727,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               </div>
 
               {/* 2. Mức Xu Cá thưởng thêm khi hoàn thành thẻ (7 ngày) */}
-              <div className="space-y-2 p-4 rounded-2xl bg-[#FFF9F4]/70 border border-[#795653]/15">
+              <div className="space-y-2 p-4 rounded-2xl bg-[#FFF9F0]/70 border border-[#795653]/15">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-black text-[#795653]">
                     2. Mức Xu Cá thưởng thêm khi hoàn thành thẻ (7/7 ngày):
                   </label>
-                  <span className="text-xs font-black text-[#D6336C] px-2.5 py-0.5 rounded-full bg-[#FF8FAB]/20 border border-[#FF8FAB]/40">
+                  <span className="text-xs font-black text-[#C84B1F] px-2.5 py-0.5 rounded-full bg-[#FF8E5B]/20 border border-[#FF8E5B]/40">
                     Hiện tại: {loyaltyConfig.rewardCoins} Xu
                   </span>
                 </div>
@@ -1750,7 +1750,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         rewardCoins: Math.max(0, parseInt(e.target.value, 10) || 0),
                       }))
                     }
-                    className="w-full px-4 py-2.5 rounded-xl border border-[#795653]/30 bg-white text-base font-black text-[#D81C63] focus:outline-hidden focus:ring-2 focus:ring-[#FF8FAB]"
+                    className="w-full px-4 py-2.5 rounded-xl border border-[#795653]/30 bg-white text-base font-black text-[#C84B1F] focus:outline-hidden focus:ring-2 focus:ring-[#FF8E5B]"
                     placeholder="Nhập số xu thưởng hoàn thành thẻ (VD: 50)"
                   />
                   <span className="absolute right-3.5 top-3 text-xs font-bold text-[#795653]/60">
@@ -1769,8 +1769,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         onClick={() => setLoyaltyConfig((prev) => ({ ...prev, rewardCoins: val }))}
                         className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                           loyaltyConfig.rewardCoins === val
-                            ? 'bg-[#FF8FAB] text-white border-[#FF8FAB] shadow-2xs'
-                            : 'bg-white hover:bg-[#FFF9F4] text-[#795653] border-[#795653]/20'
+                            ? 'bg-[#FF8E5B] text-white border-[#FF8E5B] shadow-2xs'
+                            : 'bg-white hover:bg-[#FFF9F0] text-[#795653] border-[#795653]/20'
                         }`}
                       >
                         {val} Xu {val === 50 ? '(Mặc định)' : ''}
@@ -1787,7 +1787,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <button
                 type="submit"
                 disabled={isSavingLoyalty}
-                className="py-2.5 px-6 rounded-2xl bg-[#FF8FAB] hover:bg-[#ff7aa0] text-white font-extrabold text-xs uppercase tracking-wider shadow-xs cursor-pointer active:scale-95 transition-all disabled:opacity-50 border border-white/80"
+                className="py-2.5 px-6 rounded-2xl bg-[#FF8E5B] hover:bg-[#FF8E5B] text-white font-extrabold text-xs uppercase tracking-wider shadow-xs cursor-pointer active:scale-95 transition-all disabled:opacity-50 border border-white/80"
               >
                 {isSavingLoyalty ? 'Đang lưu...' : 'Lưu Mức Xu Thưởng Thẻ Tích Xu'}
               </button>
@@ -1806,13 +1806,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   Ghi nhận tự động các lần người dùng tích lũy đủ 7/7 dấu chân và nhận thưởng xu.
                 </p>
               </div>
-              <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#FFE5EC] text-[#D81C63] border border-[#FF8FAB]/40">
+              <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#FFF0DE] text-[#C84B1F] border border-[#FF8E5B]/40">
                 Tổng {loyaltyLogs.length} lượt
               </span>
             </div>
 
             {loyaltyLogs.length === 0 ? (
-              <div className="p-8 text-center bg-[#FFF9F4] rounded-2xl border border-dashed border-[#795653]/20 text-xs text-[#795653]/70">
+              <div className="p-8 text-center bg-[#FFF9F0] rounded-2xl border border-dashed border-[#795653]/20 text-xs text-[#795653]/70">
                 🐾 Chưa có lượt hoàn thành chu kỳ nào được ghi nhận.
               </div>
             ) : (
@@ -1828,7 +1828,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   </thead>
                   <tbody className="divide-y divide-[#795653]/10">
                     {loyaltyLogs.map((log) => (
-                      <tr key={log.id} className="hover:bg-[#FFF9F4]/70 transition-colors">
+                      <tr key={log.id} className="hover:bg-[#FFF9F0]/70 transition-colors">
                         <td className="py-2.5 px-3 whitespace-nowrap text-[#795653]/80">
                           {new Date(log.completedAt).toLocaleString('vi-VN', {
                             timeZone: 'Asia/Ho_Chi_Minh',
@@ -1838,7 +1838,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           {log.username}
                         </td>
                         <td className="py-2.5 px-3">
-                          <span className="px-2 py-0.5 rounded-full bg-[#FFE5EC] text-[#D81C63] font-bold text-[11px] border border-[#FF8FAB]/30">
+                          <span className="px-2 py-0.5 rounded-full bg-[#FFF0DE] text-[#C84B1F] font-bold text-[11px] border border-[#FF8E5B]/30">
                             Chu kỳ #{log.cycleNumber}
                           </span>
                         </td>
@@ -1862,7 +1862,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
             <div className="p-3.5 rounded-2xl bg-white border border-[#795653]/20 shadow-2xs">
               <span className="text-[10px] font-bold text-[#795653]/60 uppercase">Tổng Cư Dân</span>
-              <div className="text-xl font-black text-[#D6336C] mt-1 tabular-nums">
+              <div className="text-xl font-black text-[#C84B1F] mt-1 tabular-nums">
                 {catTownStats?.totalResidents || 0}
               </div>
             </div>
@@ -1908,14 +1908,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               </div>
 
               {catTownFeedback && (
-                <div className="p-3 rounded-2xl bg-[#FFE5EC] border-2 border-[#FF8FAB] text-[#795653] text-xs font-bold">
+                <div className="p-3 rounded-2xl bg-[#FFF0DE] border-2 border-[#FF8E5B] text-[#795653] text-xs font-bold">
                   {catTownFeedback}
                 </div>
               )}
 
               <form onSubmit={handleSaveCatTownConfig} className="space-y-4">
                 {/* Switch Bật/Tắt */}
-                <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#FFF9F4] border border-[#795653]/15">
+                <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#FFF9F0] border border-[#795653]/15">
                   <div>
                     <label className="text-xs font-black text-[#795653] block">
                       Trạng thái Thị Trấn Cá Mèo
@@ -2023,7 +2023,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <button
                   type="submit"
                   disabled={isSavingCatTown}
-                  className="py-2.5 px-6 rounded-xl bg-[#F6A6B8] hover:bg-[#f391a6] text-[#795653] font-black text-xs uppercase tracking-wider shadow-xs cursor-pointer active:scale-95 transition-all disabled:opacity-50"
+                  className="py-2.5 px-6 rounded-xl bg-[#FFB884] hover:bg-[#FF9D64] text-[#795653] font-black text-xs uppercase tracking-wider shadow-xs cursor-pointer active:scale-95 transition-all disabled:opacity-50"
                 >
                   {isSavingCatTown ? 'Đang lưu...' : 'Lưu Cấu Hình Thị Trấn'}
                 </button>
@@ -2072,7 +2072,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <button
                       type="button"
                       onClick={handleResetDefaultFish}
-                      className="px-3 py-2 rounded-xl border border-[#795653]/30 hover:bg-[#FFF9F4] text-[#795653] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all"
+                      className="px-3 py-2 rounded-xl border border-[#795653]/30 hover:bg-[#FFF9F0] text-[#795653] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all"
                       title="Khôi phục 11 loài cá mặc định"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
@@ -2081,7 +2081,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <button
                       type="button"
                       onClick={handleOpenAddFish}
-                      className="px-3.5 py-2 rounded-xl bg-[#F6A6B8] hover:bg-[#f391a6] text-[#795653] text-xs font-black flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95 transition-all"
+                      className="px-3.5 py-2 rounded-xl bg-[#FFB884] hover:bg-[#FF9D64] text-[#795653] text-xs font-black flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95 transition-all"
                     >
                       <Plus className="w-4 h-4" />
                       <span>Thêm Giống Cá Mới</span>
@@ -2090,7 +2090,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
 
                 {/* Summary Metrics Bar */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-2xl bg-[#FFF9F4] border border-[#795653]/15 text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-3 rounded-2xl bg-[#FFF9F0] border border-[#795653]/15 text-xs">
                   <div>
                     <span className="text-[10px] font-bold text-[#795653]/60 uppercase">Tổng Giống Cá</span>
                     <div className="text-base font-black text-[#795653] mt-0.5">
@@ -2133,7 +2133,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       placeholder="Tìm theo tên hoặc mã cá (VD: fish_01, anh đào...)"
                       value={fishSearchTerm}
                       onChange={(e) => setFishSearchTerm(e.target.value)}
-                      className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#795653]/25 text-xs bg-white font-medium focus:outline-none focus:border-[#F6A6B8]"
+                      className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#795653]/25 text-xs bg-white font-medium focus:outline-none focus:border-[#FFB884]"
                     />
                   </div>
 
@@ -2152,7 +2152,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         className={`px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer transition-all ${
                           fishFilterRarity === tabItem.key
                             ? 'bg-[#795653] text-white shadow-2xs'
-                            : 'bg-[#FFF9F4] text-[#795653]/70 hover:text-[#795653] border border-[#795653]/15'
+                            : 'bg-[#FFF9F0] text-[#795653]/70 hover:text-[#795653] border border-[#795653]/15'
                         }`}
                       >
                         {tabItem.label}
@@ -2168,11 +2168,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     return (
                       <div
                         key={fish.id}
-                        className="p-3.5 rounded-2xl bg-white border-2 border-[#795653]/20 hover:border-[#F6A6B8] shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between gap-2.5 group"
+                        className="p-3.5 rounded-2xl bg-white border-2 border-[#795653]/20 hover:border-[#FFB884] shadow-2xs hover:shadow-xs transition-all flex flex-col justify-between gap-2.5 group"
                       >
                         <div className="flex items-start gap-3">
                           {/* Pixel Fish Avatar */}
-                          <div className="w-14 h-14 rounded-xl bg-[#FFF9F4] border-2 border-[#795653]/20 flex items-center justify-center p-1 shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
+                          <div className="w-14 h-14 rounded-xl bg-[#FFF9F0] border-2 border-[#795653]/20 flex items-center justify-center p-1 shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
                             {fish.imageSrc ? (
                               <img
                                 src={fish.imageSrc}
@@ -2191,7 +2191,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           {/* Info */}
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between gap-1">
-                              <span className="font-mono text-[10px] font-bold text-[#A6536A] uppercase">
+                              <span className="font-mono text-[10px] font-bold text-[#B85D3B] uppercase">
                                 {fish.id}
                               </span>
                               <span
@@ -2211,7 +2211,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             </h4>
 
                             <div className="flex items-center gap-2 mt-1 text-[11px] font-bold">
-                              <span className="text-[#D6336C]">+{fish.xuReward} Xu</span>
+                              <span className="text-[#C84B1F]">+{fish.xuReward} Xu</span>
                               <span className="text-[#795653]/50">·</span>
                               <span className="text-[#526C91]">Rơi: {fish.dropRate}%</span>
                             </div>
@@ -2219,7 +2219,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         </div>
 
                         {/* Weight & Description */}
-                        <div className="text-[11px] text-[#795653]/75 space-y-1 bg-[#FFF9F4] p-2 rounded-xl border border-[#795653]/10">
+                        <div className="text-[11px] text-[#795653]/75 space-y-1 bg-[#FFF9F0] p-2 rounded-xl border border-[#795653]/10">
                           <div className="flex items-center justify-between font-semibold text-[10px]">
                             <span>Trọng lượng:</span>
                             <span className="text-[#795653] font-bold">{fish.weightMin}g - {fish.weightMax}g</span>
@@ -2236,7 +2236,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           <button
                             type="button"
                             onClick={() => handleOpenEditFish(fish)}
-                            className="px-2.5 py-1 rounded-lg bg-[#FFE5EC] hover:bg-[#FFB3C6] text-[#795653] text-[11px] font-black flex items-center gap-1 cursor-pointer transition-colors"
+                            className="px-2.5 py-1 rounded-lg bg-[#FFF0DE] hover:bg-[#FFD0A6] text-[#795653] text-[11px] font-black flex items-center gap-1 cursor-pointer transition-colors"
                           >
                             <Edit className="w-3 h-3" />
                             <span>Sửa</span>
@@ -2256,7 +2256,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
 
                 {filteredFish.length === 0 && (
-                  <div className="p-8 text-center bg-[#FFF9F4] rounded-2xl border border-dashed border-[#795653]/20">
+                  <div className="p-8 text-center bg-[#FFF9F0] rounded-2xl border border-dashed border-[#795653]/20">
                     <p className="text-xs font-bold text-[#795653]">Không tìm thấy loài cá nào khớp với điều kiện tìm kiếm.</p>
                   </div>
                 )}
@@ -2277,7 +2277,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             >
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-full max-w-xl bg-[#FFF9F4] border-4 border-[#795653] shadow-[8px_8px_0px_#795653] rounded-3xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto flex flex-col cursor-default"
+                className="relative w-full max-w-xl bg-[#FFF9F0] border-4 border-[#795653] shadow-[8px_8px_0px_#795653] rounded-3xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto flex flex-col cursor-default"
               >
                 {/* Modal Header */}
                 <div className="flex items-center justify-between border-b-3 border-[#795653] pb-3 mb-3">
@@ -2285,7 +2285,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <span className="text-2xl animate-bounce">🐟</span>
                     <div>
                       <h3
-                        className="text-sm sm:text-base font-black text-[#D6336C] tracking-wide"
+                        className="text-sm sm:text-base font-black text-[#C84B1F] tracking-wide"
                         style={{ fontFamily: "'Tiny5', 'Press Start 2P', monospace" }}
                       >
                         {isCreatingFish ? 'THÊM GIỐNG CÁ MỚI VÀO HỒ BONG BÓNG' : `CHỈNH SỬA: ${editingFish.name || editingFish.id}`}
@@ -2302,7 +2302,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       setEditingFish(null);
                       setFishFeedback(null);
                     }}
-                    className="w-8 h-8 rounded-xl bg-[#FFE5EC] hover:bg-[#FFB3C6] border-2 border-[#795653] text-[#795653] font-black text-xs flex items-center justify-center cursor-pointer shadow-[2px_2px_0px_#795653]"
+                    className="w-8 h-8 rounded-xl bg-[#FFF0DE] hover:bg-[#FFD0A6] border-2 border-[#795653] text-[#795653] font-black text-xs flex items-center justify-center cursor-pointer shadow-[2px_2px_0px_#795653]"
                   >
                     ✕
                   </button>
@@ -2310,7 +2310,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                 {/* Feedback message */}
                 {fishFeedback && (
-                  <div className="mb-3 p-2.5 rounded-xl bg-[#FFE5EC] border-2 border-[#D6336C] text-[#D6336C] text-xs font-black">
+                  <div className="mb-3 p-2.5 rounded-xl bg-[#FFF0DE] border-2 border-[#C84B1F] text-[#C84B1F] text-xs font-black">
                     {fishFeedback}
                   </div>
                 )}
@@ -2329,7 +2329,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         value={editingFish.id || ''}
                         onChange={(e) => setEditingFish({ ...editingFish, id: e.target.value })}
                         placeholder="VD: fish_01, fish_12, fish_koi_gold..."
-                        className="w-full px-3 py-2 rounded-xl border-2 border-[#795653] bg-white text-xs font-mono font-black text-[#D6336C] focus:outline-none focus:border-[#D6336C]"
+                        className="w-full px-3 py-2 rounded-xl border-2 border-[#795653] bg-white text-xs font-mono font-black text-[#C84B1F] focus:outline-none focus:border-[#C84B1F]"
                       />
                       <span className="text-[10px] text-[#795653]/70 mt-0.5 block">
                         {isCreatingFish
@@ -2349,7 +2349,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         value={editingFish.name || ''}
                         onChange={(e) => setEditingFish({ ...editingFish, name: e.target.value })}
                         placeholder="VD: Cá Xiêm Hoa Anh Đào..."
-                        className="w-full px-3 py-2 rounded-xl border-2 border-[#795653] bg-white text-xs font-black text-[#795653] focus:outline-none focus:border-[#D6336C]"
+                        className="w-full px-3 py-2 rounded-xl border-2 border-[#795653] bg-white text-xs font-black text-[#795653] focus:outline-none focus:border-[#C84B1F]"
                       />
                     </div>
                   </div>
@@ -2390,7 +2390,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             xuReward: Number(e.target.value),
                           })
                         }
-                        className="w-full px-3 py-2 rounded-xl border-2 border-[#795653] bg-white text-xs font-black text-[#D6336C] focus:outline-none"
+                        className="w-full px-3 py-2 rounded-xl border-2 border-[#795653] bg-white text-xs font-black text-[#C84B1F] focus:outline-none"
                       />
                     </div>
 
@@ -2459,7 +2459,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             image: e.target.value,
                           })
                         }
-                        className="flex-1 px-3 py-2 rounded-xl border-2 border-[#795653] bg-white text-xs font-mono font-bold text-[#795653] focus:outline-none focus:border-[#D6336C]"
+                        className="flex-1 px-3 py-2 rounded-xl border-2 border-[#795653] bg-white text-xs font-mono font-bold text-[#795653] focus:outline-none focus:border-[#C84B1F]"
                       />
                       <div className="w-12 h-12 rounded-xl bg-white border-2 border-[#795653] flex items-center justify-center p-1 shrink-0 overflow-hidden shadow-[2px_2px_0px_#795653]">
                         {(editingFish.imageSrc || editingFish.image) ? (
@@ -2492,7 +2492,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       value={editingFish.description || ''}
                       onChange={(e) => setEditingFish({ ...editingFish, description: e.target.value })}
                       placeholder="Mô tả đặc điểm nhận dạng, hương vị khi đem nướng, tính cách chú cá..."
-                      className="w-full px-3 py-2 rounded-xl border-2 border-[#795653] bg-white text-xs font-medium text-[#795653] focus:outline-none focus:border-[#D6336C] resize-none"
+                      className="w-full px-3 py-2 rounded-xl border-2 border-[#795653] bg-white text-xs font-medium text-[#795653] focus:outline-none focus:border-[#C84B1F] resize-none"
                     />
                   </div>
 
@@ -2511,7 +2511,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <button
                       type="submit"
                       disabled={isSavingCatTown}
-                      className="px-6 py-2 rounded-xl bg-[#FF8FAB] hover:bg-[#FF7599] disabled:opacity-50 text-white font-black text-xs border-2 border-[#795653] shadow-[3px_3px_0px_#795653] hover:shadow-[1px_1px_0px_#795653] hover:translate-y-0.5 active:translate-y-1 cursor-pointer flex items-center gap-1.5"
+                      className="px-6 py-2 rounded-xl bg-[#FF8E5B] hover:bg-[#FF8E5B] disabled:opacity-50 text-white font-black text-xs border-2 border-[#795653] shadow-[3px_3px_0px_#795653] hover:shadow-[1px_1px_0px_#795653] hover:translate-y-0.5 active:translate-y-1 cursor-pointer flex items-center gap-1.5"
                     >
                       {isSavingCatTown ? 'Đang lưu...' : 'Lưu Thông Tin Cá ✓'}
                     </button>
@@ -2539,7 +2539,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsAddingFurniture(!isAddingFurniture)}
-                    className="px-3 py-2 bg-[#FFE5EC] hover:bg-[#FFCCD5] text-[#D6336C] font-black text-xs rounded-xl border-2 border-[#795653] shadow-[2px_2px_0px_#795653] active:translate-y-0.5 cursor-pointer flex items-center gap-1.5"
+                    className="px-3 py-2 bg-[#FFF0DE] hover:bg-[#FFD0A6] text-[#C84B1F] font-black text-xs rounded-xl border-2 border-[#795653] shadow-[2px_2px_0px_#795653] active:translate-y-0.5 cursor-pointer flex items-center gap-1.5"
                   >
                     <span>➕</span>
                     <span>{isAddingFurniture ? 'ĐÓNG FORM' : 'THÊM MÓN MỚI'}</span>
@@ -2581,7 +2581,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
               {/* Form to Add New Furniture Item */}
               {isAddingFurniture && (
-                <div className="p-4 bg-[#FFF9F4] border-2 border-[#795653] rounded-2xl space-y-3 animate-in fade-in">
+                <div className="p-4 bg-[#FFF9F0] border-2 border-[#795653] rounded-2xl space-y-3 animate-in fade-in">
                   <h4 className="text-xs font-black text-[#795653] uppercase flex items-center gap-1.5">
                     <span>✨</span>
                     <span>Thêm Món Đồ Nội Thất Mới Vào Shop</span>
@@ -2676,7 +2676,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         setFurnitureFeedback(`✓ Đã thêm "${newItem.name}" vào danh mục! Nhấn "LƯU TẤT CẢ THAY ĐỔI" để lưu.`);
                         setTimeout(() => setFurnitureFeedback(null), 3500);
                       }}
-                      className="px-4 py-1 bg-[#FF8FAB] hover:bg-[#f37898] text-white font-black text-xs rounded-lg border-2 border-[#795653] shadow-[2px_2px_0px_#795653] cursor-pointer"
+                      className="px-4 py-1 bg-[#FF8E5B] hover:bg-[#FF8E5B] text-white font-black text-xs rounded-lg border-2 border-[#795653] shadow-[2px_2px_0px_#795653] cursor-pointer"
                     >
                       + XÁC NHẬN THÊM VÀO SHOP
                     </button>
@@ -2714,7 +2714,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       onClick={() => setAdminFurnCategory(cat.id)}
                       className={`px-3 py-1.5 text-xs font-bold rounded-xl border transition-all cursor-pointer flex items-center gap-1 shrink-0 ${
                         adminFurnCategory === cat.id
-                          ? 'bg-[#FF8FAB] text-white border-[#795653] shadow-[2px_2px_0px_#795653]'
+                          ? 'bg-[#FF8E5B] text-white border-[#795653] shadow-[2px_2px_0px_#795653]'
                           : 'bg-white text-[#795653] border-[#795653]/20 hover:border-[#795653]'
                       }`}
                     >
@@ -2730,7 +2730,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     value={adminFurnSearch}
                     onChange={(e) => setAdminFurnSearch(e.target.value)}
                     placeholder="Tìm theo tên hoặc ID..."
-                    className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#795653]/30 bg-[#FFF9F4] text-xs font-semibold text-[#795653] focus:outline-none focus:border-[#FF8FAB]"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#795653]/30 bg-[#FFF9F0] text-xs font-semibold text-[#795653] focus:outline-none focus:border-[#FF8E5B]"
                   />
                   <Search className="w-3.5 h-3.5 text-[#795653]/50 absolute left-2.5 top-2.5" />
                 </div>
@@ -2775,7 +2775,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         className={`p-3 rounded-2xl border-2 flex flex-col justify-between gap-2 shadow-xs transition-all ${
                           item.isHidden
                             ? 'bg-neutral-100/90 border-neutral-300 opacity-75'
-                            : 'bg-[#FFF9F4] border-[#795653]/20 hover:border-[#795653]'
+                            : 'bg-[#FFF9F0] border-[#795653]/20 hover:border-[#795653]'
                         }`}
                       >
                         <div className="flex items-start gap-2.5">
@@ -2888,7 +2888,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 );
                                 setCatTownConfig({ ...catTownConfig, furnitureCatalog: updated });
                               }}
-                              className="w-14 px-1 py-0.5 text-center font-black text-xs text-[#D6336C] bg-white border border-[#795653]/40 rounded focus:outline-none focus:border-[#D6336C]"
+                              className="w-14 px-1 py-0.5 text-center font-black text-xs text-[#C84B1F] bg-white border border-[#795653]/40 rounded focus:outline-none focus:border-[#C84B1F]"
                             />
 
                             <button
@@ -2915,7 +2915,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               {/* Bottom Quick Save */}
               <div className="pt-3 border-t border-[#795653]/15 flex items-center justify-between">
                 <span className="text-xs text-[#795653]/70 font-semibold">
-                  Tổng số món nội thất: <strong className="text-[#D6336C]">{(catTownConfig.furnitureCatalog || []).length}</strong> món
+                  Tổng số món nội thất: <strong className="text-[#C84B1F]">{(catTownConfig.furnitureCatalog || []).length}</strong> món
                 </span>
 
                 <button
@@ -2944,7 +2944,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     }
                   }}
                   disabled={isSavingFurniture}
-                  className="px-5 py-2 bg-[#FF8FAB] hover:bg-[#f37898] disabled:opacity-50 text-white font-black text-xs rounded-xl border-2 border-[#795653] shadow-[3px_3px_0px_#795653] active:translate-y-0.5 cursor-pointer flex items-center gap-1.5"
+                  className="px-5 py-2 bg-[#FF8E5B] hover:bg-[#FF8E5B] disabled:opacity-50 text-white font-black text-xs rounded-xl border-2 border-[#795653] shadow-[3px_3px_0px_#795653] active:translate-y-0.5 cursor-pointer flex items-center gap-1.5"
                 >
                   <span>💾</span>
                   <span>{isSavingFurniture ? 'Đang lưu...' : 'LƯU TẤT CẢ GIÁ NỘI THẤT'}</span>
@@ -2969,7 +2969,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             feedbacks.map((fb) => (
               <div key={fb.id} className="p-4 rounded-2xl bg-white border border-[#795653]/15 text-xs space-y-1">
                 <div className="flex justify-between items-center">
-                  <span className="font-bold text-[#A6536A]">{fb.username} ({fb.type})</span>
+                  <span className="font-bold text-[#B85D3B]">{fb.username} ({fb.type})</span>
                   <span className="text-[10px] text-[#795653]/60">{new Date(fb.createdAt).toLocaleString('vi-VN')}</span>
                 </div>
                 <p className="text-sm font-medium text-[#795653] pt-1">{fb.content}</p>
@@ -3023,10 +3023,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#795653]/10 pb-2.5">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-black text-[#D6336C] text-sm">
+                      <span className="font-black text-[#C84B1F] text-sm">
                         {order.requestId}
                       </span>
-                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FFE5EC] text-[#E13F7C] border border-[#FF8FAB]/40">
+                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0DE] text-[#DF5F26] border border-[#FF8E5B]/40">
                         {order.requestTypeName}
                       </span>
                       <span className="text-xs text-[#795653]/70">
@@ -3047,7 +3047,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <div className="space-y-2">
                     {order.characterName && (
                       <div className="text-xs">
-                        <span className="font-bold text-[#E13F7C]">🐟 Tên cá: </span>
+                        <span className="font-bold text-[#DF5F26]">🐟 Tên cá: </span>
                         <span className="font-extrabold text-[#795653]">{order.characterName}</span>
                       </div>
                     )}
@@ -3062,24 +3062,24 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         <span className="text-[11px] font-bold text-[#795653] block mb-0.5">
                           📝 Miêu tả cá khô:
                         </span>
-                        <p className="text-xs text-[#795653]/90 whitespace-pre-wrap leading-relaxed bg-[#FFF9F4] p-2.5 rounded-xl border border-[#795653]/10">
+                        <p className="text-xs text-[#795653]/90 whitespace-pre-wrap leading-relaxed bg-[#FFF9F0] p-2.5 rounded-xl border border-[#795653]/10">
                           {order.description}
                         </p>
                       </div>
                     )}
                     {order.plotIdea && (
                       <div>
-                        <span className="text-[11px] font-bold text-[#A6536A] block mb-0.5">
+                        <span className="text-[11px] font-bold text-[#B85D3B] block mb-0.5">
                           📖 Ý tưởng cốt truyện:
                         </span>
-                        <p className="text-xs text-[#795653]/90 whitespace-pre-wrap leading-relaxed bg-[#FFF9F4] p-2.5 rounded-xl border border-[#795653]/10">
+                        <p className="text-xs text-[#795653]/90 whitespace-pre-wrap leading-relaxed bg-[#FFF9F0] p-2.5 rounded-xl border border-[#795653]/10">
                           {order.plotIdea}
                         </p>
                       </div>
                     )}
                     {(order.extraNotes || order.note) && (
-                      <div className="text-xs text-[#795653]/80 bg-[#FFF9F4]/60 p-2 rounded-xl border border-dashed border-[#795653]/15">
-                        <span className="font-bold text-[#E13F7C]">💌 Thông tin khác / Lời nhắn: </span>
+                      <div className="text-xs text-[#795653]/80 bg-[#FFF9F0]/60 p-2 rounded-xl border border-dashed border-[#795653]/15">
+                        <span className="font-bold text-[#DF5F26]">💌 Thông tin khác / Lời nhắn: </span>
                         {order.extraNotes || order.note}
                       </div>
                     )}
@@ -3096,8 +3096,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           onClick={() => handleUpdateSpecialOrderStatus(order.id, st)}
                           className={`px-2 py-0.5 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
                             order.status === st
-                              ? 'bg-[#E13F7C] text-white'
-                              : 'bg-white border border-[#795653]/20 hover:bg-[#FFE5EC] text-[#795653]'
+                              ? 'bg-[#DF5F26] text-white'
+                              : 'bg-white border border-[#795653]/20 hover:bg-[#FFF0DE] text-[#795653]'
                           }`}
                         >
                           {st === 'received'
@@ -3129,7 +3129,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           }}
         >
           <div
-            className="bg-[#FFF9F4] rounded-3xl p-6 sm:p-7 max-w-md w-full border-2 border-[#795653]/30 shadow-2xl space-y-4"
+            className="bg-[#FFF9F0] rounded-3xl p-6 sm:p-7 max-w-md w-full border-2 border-[#795653]/30 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">
@@ -3147,7 +3147,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
 
             <div className="p-3.5 rounded-2xl bg-white border border-[#795653]/15 text-xs text-[#795653] leading-relaxed">
-              Bà chủ có chắc muốn xóa nhân vật <span className="font-bold text-[#E13F7C]">"{deletingCharTarget.name}"</span> (ID: <code className="font-mono text-[#526C91]">{deletingCharTarget.id}</code>) không?
+              Bà chủ có chắc muốn xóa nhân vật <span className="font-bold text-[#DF5F26]">"{deletingCharTarget.name}"</span> (ID: <code className="font-mono text-[#526C91]">{deletingCharTarget.id}</code>) không?
             </div>
 
             <div className="flex gap-2.5 justify-end pt-1">

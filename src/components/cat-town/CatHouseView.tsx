@@ -371,10 +371,10 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
       style={{ imageRendering: 'pixelated' }}
     >
       {/* Top Header Controls */}
-      <div className="w-full bg-[#FFF9F4] border-4 border-[#795653] rounded-none p-3 mb-4 flex items-center justify-between shadow-[4px_4px_0px_#795653]">
+      <div className="w-full bg-[#FFF9F0] border-4 border-[#795653] rounded-none p-3 mb-4 flex items-center justify-between shadow-[4px_4px_0px_#795653]">
         <button
           onClick={onBackToMap}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#FFE5EC] text-[#795653] font-black text-xs rounded-none border-2 border-[#795653] shadow-[2px_2px_0px_#795653] cursor-pointer active:translate-y-0.5"
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#FFF0DE] text-[#795653] font-black text-xs rounded-none border-2 border-[#795653] shadow-[2px_2px_0px_#795653] cursor-pointer active:translate-y-0.5"
           style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
         >
           <span>←</span>
@@ -382,7 +382,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
         </button>
 
         {/* Tab switch between Cat Care & House Room (House Room is locked for non-admin) */}
-        <div className="flex bg-[#FFE5EC] p-1 rounded-none border-2 border-[#795653]">
+        <div className="flex bg-[#FFF0DE] p-1 rounded-none border-2 border-[#795653]">
           <button
             onClick={() => {
               if (!isAdmin) {
@@ -394,7 +394,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
             }}
             className={`px-3 py-1 text-xs font-black transition-all cursor-pointer rounded-none flex items-center gap-1.5 ${
               activeTab === 'house'
-                ? 'bg-white text-[#D6336C] shadow-[1px_1px_0px_#795653]'
+                ? 'bg-white text-[#C84B1F] shadow-[1px_1px_0px_#795653]'
                 : 'text-[#795653]/70 hover:text-[#795653]'
             } ${!isAdmin ? 'opacity-85' : ''}`}
             style={{ fontFamily: "'Tiny5', monospace" }}
@@ -402,7 +402,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
             <span style={{ fontFamily: "'Tiny5', monospace" }}>{isAdmin ? '🏡' : '🔒'}</span>
             <span style={{ fontFamily: "'Tiny5', monospace" }}>PHÒNG KHÁCH MÈO CƯNG</span>
             {isAdmin ? (
-              <span className="text-[9px] px-1 py-0.2 bg-[#D6336C] text-white font-bold ml-1" style={{ fontFamily: "'Tiny5', monospace" }}>
+              <span className="text-[9px] px-1 py-0.2 bg-[#C84B1F] text-white font-bold ml-1" style={{ fontFamily: "'Tiny5', monospace" }}>
                 ADMIN ONLY
               </span>
             ) : (
@@ -415,7 +415,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
             onClick={() => setActiveTab('cat')}
             className={`px-3 py-1 text-xs font-black transition-all cursor-pointer rounded-none ${
               activeTab === 'cat'
-                ? 'bg-white text-[#D6336C] shadow-[1px_1px_0px_#795653]'
+                ? 'bg-white text-[#C84B1F] shadow-[1px_1px_0px_#795653]'
                 : 'text-[#795653]/70 hover:text-[#795653]'
             }`}
             style={{ fontFamily: "'Tiny5', monospace" }}
@@ -436,9 +436,9 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
       </div>
 
       {actionFeedback && (
-        <div className="w-full mb-3 p-3 rounded-none bg-[#FFE5EC] border-3 border-[#FF8FAB] text-[#795653] font-bold text-xs flex items-center justify-between shadow-xs animate-in fade-in">
+        <div className="w-full mb-3 p-3 rounded-none bg-[#FFF0DE] border-3 border-[#FF8E5B] text-[#795653] font-bold text-xs flex items-center justify-between shadow-xs animate-in fade-in">
           <span>💖 {actionFeedback}</span>
-          <button onClick={() => setActionFeedback(null)} className="text-[#D6336C] font-black cursor-pointer">
+          <button onClick={() => setActionFeedback(null)} className="text-[#C84B1F] font-black cursor-pointer">
             ✕
           </button>
         </div>
@@ -446,8 +446,8 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
 
       {/* ================= NẾU USER KHÔNG PHẢI ADMIN MÀ TRUY CẬP PHÒNG KHÁCH ================= */}
       {activeTab === 'house' && !isAdmin && (
-        <div className="w-full bg-[#FFF9F4] border-4 border-[#795653] rounded-none p-6 sm:p-8 shadow-[6px_6px_0px_#795653] flex flex-col items-center text-center">
-          <div className="w-16 h-16 bg-[#FFE5EC] border-3 border-[#795653] flex items-center justify-center text-3xl shadow-[3px_3px_0px_#795653] mb-3 animate-bounce">
+        <div className="w-full bg-[#FFF9F0] border-4 border-[#795653] rounded-none p-6 sm:p-8 shadow-[6px_6px_0px_#795653] flex flex-col items-center text-center">
+          <div className="w-16 h-16 bg-[#FFF0DE] border-3 border-[#795653] flex items-center justify-center text-3xl shadow-[3px_3px_0px_#795653] mb-3 animate-bounce">
             🔒
           </div>
           <div
@@ -457,7 +457,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
             ⚡ CHỨC NĂNG ĐANG TẠM KHÓA BẢO TRÌ
           </div>
           <h3
-            className="text-base sm:text-lg font-black text-[#D6336C]"
+            className="text-base sm:text-lg font-black text-[#C84B1F]"
             style={{ fontFamily: "'Tiny5', monospace" }}
           >
             PHÒNG KHÁCH MÈO CƯNG ĐANG TẠM KHÓA BẢO TRÌ
@@ -470,7 +470,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
           </p>
           <button
             onClick={() => setActiveTab('cat')}
-            className="mt-5 px-6 py-2.5 bg-[#FF8FAB] hover:bg-[#ff7599] text-white font-black text-xs rounded-none border-3 border-[#795653] shadow-[3px_3px_0px_#795653] cursor-pointer flex items-center gap-2"
+            className="mt-5 px-6 py-2.5 bg-[#FF8E5B] hover:bg-[#DF5F26] text-white font-black text-xs rounded-none border-3 border-[#795653] shadow-[3px_3px_0px_#795653] cursor-pointer flex items-center gap-2"
             style={{ fontFamily: "'Tiny5', monospace" }}
           >
             <span>🐱</span>
@@ -482,7 +482,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
 
       {/* ================= TAB 1: PHÒNG KHÁCH MÈO CƯNG (SEAMLESS 2D FLAT RPG ROOM - CHỈ HIỂN THỊ CHO ADMIN) ================= */}
       {activeTab === 'house' && isAdmin && (
-        <div className="w-full bg-[#FFF9F4] border-4 border-[#795653] rounded-none p-4 sm:p-5 shadow-[6px_6px_0px_#795653] flex flex-col">
+        <div className="w-full bg-[#FFF9F0] border-4 border-[#795653] rounded-none p-4 sm:p-5 shadow-[6px_6px_0px_#795653] flex flex-col">
           {/* Admin editing mode banner */}
           <div
             className="mb-3 px-3 py-2 bg-[#F7DDA0] border-3 border-[#795653] text-[#795653] flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs font-black shadow-[2px_2px_0px_#795653]"
@@ -492,7 +492,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
               <span className="text-base" style={{ fontFamily: "'Tiny5', monospace" }}>👑</span>
               <span style={{ fontFamily: "'Tiny5', monospace" }}>CHẾ ĐỘ ADMIN: BẠN CÓ TOÀN QUYỀN THIẾT KẾ PHÒNG KHÁCH, XOAY, THU PHÓNG VÀ CHỈNH SỬA VẬT PHẨM!</span>
             </div>
-            <span className="px-2 py-0.5 bg-[#D6336C] text-white text-[10px] font-bold shrink-0" style={{ fontFamily: "'Tiny5', monospace" }}>
+            <span className="px-2 py-0.5 bg-[#C84B1F] text-white text-[10px] font-bold shrink-0" style={{ fontFamily: "'Tiny5', monospace" }}>
               ADMIN ONLY
             </span>
           </div>
@@ -542,7 +542,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
 
               <button
                 onClick={onOpenShop}
-                className="px-3 sm:px-3.5 py-1.5 sm:py-2 bg-[#FF8FAB] hover:bg-[#f37898] text-white font-black text-xs rounded-none border-3 border-[#795653] shadow-[3px_3px_0px_#795653] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer"
+                className="px-3 sm:px-3.5 py-1.5 sm:py-2 bg-[#FF8E5B] hover:bg-[#DF5F26] text-white font-black text-xs rounded-none border-3 border-[#795653] shadow-[3px_3px_0px_#795653] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer"
                 style={{ fontFamily: "'Tiny5', monospace" }}
               >
                 <span style={{ fontFamily: "'Tiny5', monospace" }}>🛍️ SHOP</span>
@@ -586,10 +586,10 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
               }}
             >
               {/* Bảng tên dinh thự bé mèo (Gắn trên tường phẳng) */}
-              <div className="px-3 py-1 bg-[#FFF9F4]/95 border-2 border-[#795653] shadow-[2px_2px_0px_#795653] flex items-center gap-1.5">
+              <div className="px-3 py-1 bg-[#FFF9F0]/95 border-2 border-[#795653] shadow-[2px_2px_0px_#795653] flex items-center gap-1.5">
                 <span className="text-xs">🐾</span>
                 <span
-                  className="text-[11px] sm:text-xs font-black text-[#D6336C]"
+                  className="text-[11px] sm:text-xs font-black text-[#C84B1F]"
                   style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
                 >
                   DINH THỰ {cat?.name ? cat.name.toUpperCase() : 'BÉ MÈO'}
@@ -622,7 +622,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                 }
               }}
               className={`w-full h-[65%] relative flex-1 overflow-hidden select-none ${
-                isEditingHouse ? 'cursor-default ring-inset ring-2 ring-[#FF8FAB]/40' : ''
+                isEditingHouse ? 'cursor-default ring-inset ring-2 ring-[#FF8E5B]/40' : ''
               }`}
               style={{
                 backgroundColor: '#E6C280',
@@ -729,7 +729,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                         isEditingHouse ? 'cursor-grab active:cursor-grabbing' : ''
                       } ${
                         isEditingHouse && isSelected
-                          ? 'ring-2 ring-dashed ring-[#FF8FAB] ring-offset-2 ring-offset-transparent'
+                          ? 'ring-2 ring-dashed ring-[#FF8E5B] ring-offset-2 ring-offset-transparent'
                           : ''
                       }`}
                     >
@@ -771,7 +771,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                           }}
                           className={`absolute ${
                             posY > 30 ? 'bottom-full mb-3' : 'top-full mt-3'
-                          } left-1/2 -translate-x-1/2 z-[10000] bg-[#FFF9F4] border-3 border-[#795653] shadow-[4px_4px_0px_#795653] p-2.5 rounded-none flex flex-col gap-2 min-w-[240px] max-w-[290px]`}
+                          } left-1/2 -translate-x-1/2 z-[10000] bg-[#FFF9F0] border-3 border-[#795653] shadow-[4px_4px_0px_#795653] p-2.5 rounded-none flex flex-col gap-2 min-w-[240px] max-w-[290px]`}
                         >
                           {/* Header Bảng điều khiển */}
                           <div className="flex items-center justify-between pb-1.5 border-b border-[#795653]/30">
@@ -780,7 +780,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                             </span>
                             <button
                               onClick={() => setSelectedItemId(null)}
-                              className="text-[10px] px-1.5 py-0.2 bg-white border border-[#795653] text-[#795653] hover:bg-[#FFE5EC] cursor-pointer"
+                              className="text-[10px] px-1.5 py-0.2 bg-white border border-[#795653] text-[#795653] hover:bg-[#FFF0DE] cursor-pointer"
                               title="Đóng bảng điều khiển"
                             >
                               ✕
@@ -791,7 +791,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                           <div className="flex flex-col gap-1">
                             <div className="flex items-center justify-between text-[10px] font-black text-[#795653]">
                               <span>🔄 XOAY GÓC:</span>
-                              <span className="text-[#D6336C] tabular-nums font-bold">
+                              <span className="text-[#C84B1F] tabular-nums font-bold">
                                 {rotation}°
                               </span>
                             </div>
@@ -802,7 +802,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                                     rotation: ((rotation - 15 + 360) % 360),
                                   })
                                 }
-                                className="px-1.5 py-0.5 bg-white hover:bg-[#FFE5EC] border border-[#795653] text-[9px] font-black shadow-[1px_1px_0px_#795653] active:translate-y-0.5 cursor-pointer"
+                                className="px-1.5 py-0.5 bg-white hover:bg-[#FFF0DE] border border-[#795653] text-[9px] font-black shadow-[1px_1px_0px_#795653] active:translate-y-0.5 cursor-pointer"
                                 title="Xoay trái 15°"
                               >
                                 ⟲ -15°
@@ -818,7 +818,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                                     rotation: Number(e.target.value),
                                   })
                                 }
-                                className="flex-1 h-2 accent-[#D6336C] cursor-pointer"
+                                className="flex-1 h-2 accent-[#C84B1F] cursor-pointer"
                               />
                               <button
                                 onClick={() =>
@@ -826,7 +826,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                                     rotation: ((rotation + 15) % 360),
                                   })
                                 }
-                                className="px-1.5 py-0.5 bg-white hover:bg-[#FFE5EC] border border-[#795653] text-[9px] font-black shadow-[1px_1px_0px_#795653] active:translate-y-0.5 cursor-pointer"
+                                className="px-1.5 py-0.5 bg-white hover:bg-[#FFF0DE] border border-[#795653] text-[9px] font-black shadow-[1px_1px_0px_#795653] active:translate-y-0.5 cursor-pointer"
                                 title="Xoay phải 15°"
                               >
                                 ⟳ +15°
@@ -856,7 +856,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                                     scale: Math.max(0.4, Number((scale - 0.1).toFixed(2))),
                                   })
                                 }
-                                className="w-5 h-5 bg-white hover:bg-[#FFE5EC] border border-[#795653] text-[10px] font-black flex items-center justify-center shadow-[1px_1px_0px_#795653] active:translate-y-0.5 cursor-pointer"
+                                className="w-5 h-5 bg-white hover:bg-[#FFF0DE] border border-[#795653] text-[10px] font-black flex items-center justify-center shadow-[1px_1px_0px_#795653] active:translate-y-0.5 cursor-pointer"
                                 title="Thu nhỏ -10%"
                               >
                                 -
@@ -880,7 +880,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                                     scale: Math.min(2.5, Number((scale + 0.1).toFixed(2))),
                                   })
                                 }
-                                className="w-5 h-5 bg-white hover:bg-[#FFE5EC] border border-[#795653] text-[10px] font-black flex items-center justify-center shadow-[1px_1px_0px_#795653] active:translate-y-0.5 cursor-pointer"
+                                className="w-5 h-5 bg-white hover:bg-[#FFF0DE] border border-[#795653] text-[10px] font-black flex items-center justify-center shadow-[1px_1px_0px_#795653] active:translate-y-0.5 cursor-pointer"
                                 title="Phóng to +10%"
                               >
                                 +
@@ -994,8 +994,8 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                       onClick={() => setInventoryFilter(mode)}
                       className={`px-2 py-0.5 text-[10px] font-black border-2 border-[#795653] rounded-none cursor-pointer ${
                         inventoryFilter === mode
-                          ? 'bg-[#FF8FAB] text-white shadow-[1px_1px_0px_#795653]'
-                          : 'bg-[#FFF9F4] text-[#795653] hover:bg-[#FFE5EC]'
+                          ? 'bg-[#FF8E5B] text-white shadow-[1px_1px_0px_#795653]'
+                          : 'bg-[#FFF9F0] text-[#795653] hover:bg-[#FFF0DE]'
                       }`}
                       style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
                     >
@@ -1044,7 +1044,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                       return (
                         <div
                           key={furn.id}
-                          className="p-2 bg-[#FFF9F4] hover:bg-[#FFE5EC] border-2 border-[#795653] rounded-none shadow-[2px_2px_0px_#795653] flex flex-col items-center gap-1.5 min-w-[84px] shrink-0"
+                          className="p-2 bg-[#FFF9F0] hover:bg-[#FFF0DE] border-2 border-[#795653] rounded-none shadow-[2px_2px_0px_#795653] flex flex-col items-center gap-1.5 min-w-[84px] shrink-0"
                         >
                           {/* Image preview */}
                           <div className="w-10 h-10 flex items-center justify-center bg-white border border-[#795653]/40 p-0.5">
@@ -1064,7 +1064,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                           {isWall ? (
                             <button
                               onClick={() => handleApplyWallpaperUrl(assetUrl, furn.name)}
-                              className="w-full py-1 bg-[#D6336C] hover:bg-[#b02253] text-white text-[9px] font-black border border-[#795653] rounded-none shadow-[1px_1px_0px_#795653] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer"
+                              className="w-full py-1 bg-[#C84B1F] hover:bg-[#A83B14] text-white text-[9px] font-black border border-[#795653] rounded-none shadow-[1px_1px_0px_#795653] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer"
                               style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
                             >
                               🧱 DÁN TƯỜNG
@@ -1098,10 +1098,10 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
 
       {/* ================= TAB 2: CHĂM BÉ MÈO ================= */}
       {activeTab === 'cat' && cat && (
-        <div className="w-full bg-[#FFF9F4] border-4 border-[#795653] rounded-none p-5 sm:p-6 shadow-[6px_6px_0px_#795653] flex flex-col md:flex-row items-center gap-6">
+        <div className="w-full bg-[#FFF9F0] border-4 border-[#795653] rounded-none p-5 sm:p-6 shadow-[6px_6px_0px_#795653] flex flex-col md:flex-row items-center gap-6">
           {/* Left: Animated Cat & Room Spot */}
           <div className="flex flex-col items-center">
-            <div className="relative w-48 h-48 bg-[#FFE5EC] border-4 border-[#795653] rounded-none shadow-[4px_4px_0px_#795653] flex flex-col items-center justify-center p-4 overflow-hidden">
+            <div className="relative w-48 h-48 bg-[#FFF0DE] border-4 border-[#795653] rounded-none shadow-[4px_4px_0px_#795653] flex flex-col items-center justify-center p-4 overflow-hidden">
               <div className="absolute top-2 right-3 text-xs animate-pulse">💖</div>
               <div className="absolute top-4 left-3 text-xs animate-bounce">✨</div>
 
@@ -1117,7 +1117,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
               </div>
 
               {/* Wooden Cushion Platform */}
-              <div className="w-28 h-5 bg-[#FF8FAB] border-2 border-[#795653] rounded-none shadow-[2px_2px_0px_#795653] -mt-1 flex items-center justify-center relative z-20">
+              <div className="w-28 h-5 bg-[#FF8E5B] border-2 border-[#795653] rounded-none shadow-[2px_2px_0px_#795653] -mt-1 flex items-center justify-center relative z-20">
               </div>
             </div>
 
@@ -1125,7 +1125,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
             <div className="mt-3 text-center">
               <div className="flex items-center justify-center gap-1.5">
                 <h3
-                  className="text-base font-black text-[#D6336C]"
+                  className="text-base font-black text-[#C84B1F]"
                   style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
                 >
                   {cat.name}
@@ -1133,7 +1133,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                 <button
                   onClick={() => setShowRenameModal(true)}
                   title="Đổi tên bé mèo"
-                  className="px-1.5 py-0.5 bg-white border border-[#795653]/30 rounded-none text-[10px] font-bold hover:bg-[#FFE5EC] cursor-pointer"
+                  className="px-1.5 py-0.5 bg-white border border-[#795653]/30 rounded-none text-[10px] font-bold hover:bg-[#FFF0DE] cursor-pointer"
                 >
                   ✏️
                 </button>
@@ -1149,7 +1149,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                 <div className="mt-2">
                   <button
                     onClick={onOpenCatSelection}
-                    className="px-3 py-1 bg-[#FFE5EC] hover:bg-[#FFB3C6] border-2 border-[#795653] rounded-none text-[11px] font-black text-[#D6336C] cursor-pointer shadow-[2px_2px_0px_#795653] flex items-center gap-1.5 mx-auto"
+                    className="px-3 py-1 bg-[#FFF0DE] hover:bg-[#FFD6A6] border-2 border-[#795653] rounded-none text-[11px] font-black text-[#C84B1F] cursor-pointer shadow-[2px_2px_0px_#795653] flex items-center gap-1.5 mx-auto"
                     style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
                   >
                     <span>🐾</span>
@@ -1176,10 +1176,10 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                   style={{ fontFamily: "'Tiny5', monospace" }}
                 >
                   <span style={{ fontFamily: "'Tiny5', monospace", fontWeight: 'normal' }}>Vui vẻ:</span>
-                  <span className="font-black text-[#D6336C]">{cat.happiness}/100</span>
+                  <span className="font-black text-[#C84B1F]">{cat.happiness}/100</span>
                 </div>
                 <div className="w-full h-3 bg-[#E5E7EB] rounded-none border border-[#795653]/30 overflow-hidden">
-                  <div className="h-full bg-[#FF8FAB] transition-all" style={{ width: `${cat.happiness}%` }} />
+                  <div className="h-full bg-[#FF8E5B] transition-all" style={{ width: `${cat.happiness}%` }} />
                 </div>
               </div>
 
@@ -1202,10 +1202,10 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                   style={{ fontFamily: "'Tiny5', monospace" }}
                 >
                   <span style={{ fontFamily: "'Tiny5', monospace", fontWeight: 'normal' }}>Thân thiết:</span>
-                  <span className="font-black text-[#7209B7]">{cat.affection}/100</span>
+                  <span className="font-black text-[#C84B1F]">{cat.affection}/100</span>
                 </div>
                 <div className="w-full h-3 bg-[#E5E7EB] rounded-none border border-[#795653]/30 overflow-hidden">
-                  <div className="h-full bg-[#CDB4DB] transition-all" style={{ width: `${cat.affection}%` }} />
+                  <div className="h-full bg-[#FFE2B8] transition-all" style={{ width: `${cat.affection}%` }} />
                 </div>
               </div>
             </div>
@@ -1213,7 +1213,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               <button
                 onClick={() => handleCatCare('feed')}
-                className="p-3 bg-[#FFE5EC] hover:bg-[#FFCCD5] active:translate-y-0.5 border-2 border-[#795653] rounded-none shadow-[2px_2px_0px_#795653] flex flex-col items-center gap-1 cursor-pointer"
+                className="p-3 bg-[#FFF0DE] hover:bg-[#FFD6A6] active:translate-y-0.5 border-2 border-[#795653] rounded-none shadow-[2px_2px_0px_#795653] flex flex-col items-center gap-1 cursor-pointer"
               >
                 <span className="text-xl">🥣</span>
                 <span
@@ -1226,7 +1226,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
 
               <button
                 onClick={() => handleCatCare('pet')}
-                className="p-3 bg-[#FFC2D1] hover:bg-[#ffaec2] active:translate-y-0.5 border-2 border-[#795653] rounded-none shadow-[2px_2px_0px_#795653] flex flex-col items-center gap-1 cursor-pointer"
+                className="p-3 bg-[#FFD6A6] hover:bg-[#FFD6A6] active:translate-y-0.5 border-2 border-[#795653] rounded-none shadow-[2px_2px_0px_#795653] flex flex-col items-center gap-1 cursor-pointer"
               >
                 <span className="text-xl">🫳</span>
                 <span
@@ -1276,12 +1276,12 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
           onClick={() => setWallFloorModalType(null)}
         >
           <div
-            className="relative w-full max-w-2xl bg-[#FFF9F4] rounded-none border-4 sm:border-6 border-[#795653] shadow-[8px_8px_0px_#795653] flex flex-col max-h-[90vh] overflow-hidden"
+            className="relative w-full max-w-2xl bg-[#FFF9F0] rounded-none border-4 sm:border-6 border-[#795653] shadow-[8px_8px_0px_#795653] flex flex-col max-h-[90vh] overflow-hidden"
             onClick={(e) => e.stopPropagation()}
             style={{ imageRendering: 'pixelated' }}
           >
             {/* Header */}
-            <div className="flex items-center justify-between p-3 sm:p-4 bg-[#FFE5EC] border-b-4 border-[#795653]">
+            <div className="flex items-center justify-between p-3 sm:p-4 bg-[#FFF0DE] border-b-4 border-[#795653]">
               <div className="flex items-center gap-2">
                 <span className="text-2xl">{wallFloorModalType === 'wallpaper' ? '🧱' : '🪵'}</span>
                 <div>
@@ -1301,7 +1301,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
 
               <button
                 onClick={() => setWallFloorModalType(null)}
-                className="w-8 h-8 rounded-none bg-white hover:bg-[#FF8FAB] text-[#795653] hover:text-white border-2 border-[#795653] font-black text-xs flex items-center justify-center cursor-pointer shadow-[2px_2px_0px_#795653]"
+                className="w-8 h-8 rounded-none bg-white hover:bg-[#FF8E5B] text-[#795653] hover:text-white border-2 border-[#795653] font-black text-xs flex items-center justify-center cursor-pointer shadow-[2px_2px_0px_#795653]"
               >
                 ✕
               </button>
@@ -1323,7 +1323,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                   }}
                   className={`px-3 py-1 text-[10px] font-black border-2 border-[#795653] rounded-none cursor-pointer ${
                     (wallFloorModalType === 'wallpaper' ? wallpaperMode : floorMode) === 'repeat'
-                      ? 'bg-[#FF8FAB] text-white shadow-[2px_2px_0px_#795653]'
+                      ? 'bg-[#FF8E5B] text-white shadow-[2px_2px_0px_#795653]'
                       : 'bg-white text-[#795653]'
                   }`}
                   style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
@@ -1337,7 +1337,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                   }}
                   className={`px-3 py-1 text-[10px] font-black border-2 border-[#795653] rounded-none cursor-pointer ${
                     (wallFloorModalType === 'wallpaper' ? wallpaperMode : floorMode) === 'cover'
-                      ? 'bg-[#FF8FAB] text-white shadow-[2px_2px_0px_#795653]'
+                      ? 'bg-[#FF8E5B] text-white shadow-[2px_2px_0px_#795653]'
                       : 'bg-white text-[#795653]'
                   }`}
                   style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
@@ -1440,9 +1440,9 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
       {/* Rename Modal */}
       {showRenameModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#795653]/50 backdrop-blur-xs">
-          <div className="relative w-full max-w-sm bg-[#FFF9F4] rounded-none border-4 border-[#795653] p-6 shadow-[6px_6px_0px_#795653]">
+          <div className="relative w-full max-w-sm bg-[#FFF9F0] rounded-none border-4 border-[#795653] p-6 shadow-[6px_6px_0px_#795653]">
             <h3
-              className="text-sm font-black text-[#D6336C] mb-2"
+              className="text-sm font-black text-[#C84B1F] mb-2"
               style={{ fontFamily: "'Tiny5 Duo', 'Tiny5', monospace" }}
             >
               ĐỔI TÊN CHO BÉ MÈO
@@ -1466,7 +1466,7 @@ export const CatHouseView: React.FC<CatHouseViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2 bg-[#FF8FAB] text-white border-2 border-[#795653] rounded-none text-xs font-black cursor-pointer shadow-[2px_2px_0px_#795653]"
+                  className="flex-1 py-2 bg-[#FF8E5B] text-white border-2 border-[#795653] rounded-none text-xs font-black cursor-pointer shadow-[2px_2px_0px_#795653]"
                 >
                   Lưu Tên Mới
                 </button>

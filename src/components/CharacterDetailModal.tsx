@@ -57,7 +57,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
         <div className="relative z-10 flex items-center gap-2 pb-2.5 mb-3.5 sm:pb-3.5 sm:mb-5 border-b border-dashed border-white/80 pr-10">
           <span className="text-lg sm:text-xl">🐟</span>
           <h3
-            className="text-base sm:text-xl font-black uppercase tracking-wide text-[#E13F7C]"
+            className="text-base sm:text-xl font-black uppercase tracking-wide text-[#DF5F26]"
             style={{ fontFamily: "'Cal Sans', sans-serif" }}
           >
             MUA CÁ KHÔ
@@ -85,7 +85,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
             <div>
               <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2 flex-wrap">
                 {character.isBestSeller && (
-                  <span className="text-xs sm:text-[13px] font-black px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-gradient-to-r from-[#FF4D6D] to-[#FF758F] text-white border border-white shadow-xs flex items-center gap-1 select-none">
+                  <span className="text-xs sm:text-[13px] font-black px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full bg-gradient-to-r from-[#DF5F26] to-[#FF8E5B] text-white border border-white shadow-xs flex items-center gap-1 select-none">
                     <span>👑</span>
                     <span>BEST SELLER</span>
                   </span>
@@ -105,7 +105,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
 
               <div className="flex items-center gap-2 flex-wrap mb-2 sm:mb-3">
                 <h2
-                  className="text-2xl sm:text-4xl font-black text-[#E13F7C] tracking-tight leading-tight"
+                  className="text-2xl sm:text-4xl font-black text-[#DF5F26] tracking-tight leading-tight"
                   style={{ fontFamily: "'Cal Sans', sans-serif" }}
                 >
                   {character.name}
@@ -117,7 +117,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
                       onClose();
                       onAdminEdit(character);
                     }}
-                    className="px-2.5 py-1 rounded-xl bg-[#D6336C] text-white hover:bg-[#b02253] text-xs font-bold flex items-center gap-1 shadow-xs cursor-pointer transition-all active:scale-95"
+                    className="px-2.5 py-1 rounded-xl bg-[#C84B1F] text-white hover:bg-[#A83B14] text-xs font-bold flex items-center gap-1 shadow-xs cursor-pointer transition-all active:scale-95"
                     title="Chỉnh sửa hồ sơ cá này trong Admin Dashboard"
                   >
                     <Edit className="w-3.5 h-3.5" />
@@ -138,7 +138,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
             {/* Giá Xu Cá */}
             <div className="mt-3 sm:mt-5 flex items-center justify-between pt-2.5 sm:pt-3 border-t border-dashed border-white/80">
               <div className="flex items-center gap-2 text-lg sm:text-2xl font-black text-[#526C91]">
-                <span className="text-[#E13F7C] font-black">{character.price}</span>
+                <span className="text-[#DF5F26] font-black">{character.price}</span>
                 <XuCaIcon className="w-6 h-6 sm:w-7 sm:h-7 object-contain shrink-0" />
               </div>
               <span className="text-xs sm:text-sm font-bold text-[#795653]/75">
@@ -175,10 +175,10 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenFitBach?.(character)}
-                  className="glass-pill-btn w-full h-10 sm:h-11 px-3 sm:px-4 rounded-full text-[#A6536A] font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer whitespace-nowrap"
+                  className="glass-pill-btn w-full h-10 sm:h-11 px-3 sm:px-4 rounded-full text-[#B85D3B] font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer whitespace-nowrap"
                   title="FÍT BÁCH"
                 >
-                  <MessageSquareHeart className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#A6536A] shrink-0" />
+                  <MessageSquareHeart className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#B85D3B] shrink-0" />
                   <span style={{ fontFamily: "'Quicksand', sans-serif", fontWeight: 'bold' }}>FÍT BÁCH</span>
                 </button>
 
@@ -244,7 +244,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
                       <span className="shimmer-liquid" />
                       <span className="relative z-10 flex items-center gap-1.5 font-black">
                         <span>Nhận Cá</span>
-                        <ExternalLink className="w-4 h-4 text-[#A6536A]" />
+                        <ExternalLink className="w-4 h-4 text-[#B85D3B]" />
                       </span>
                     </a>
                   )}
@@ -261,7 +261,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
               character.tags.map((tag, idx) => (
                 <span
                   key={idx}
-                  className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/75 backdrop-blur-xs text-[#E13F7C] text-[11px] sm:text-xs font-normal border border-white/90 shadow-2xs"
+                  className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/75 backdrop-blur-xs text-[#DF5F26] text-[11px] sm:text-xs font-normal border border-white/90 shadow-2xs"
                   style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal' }}
                 >
                   #{tag.replace(/^#/, '')}
@@ -269,7 +269,7 @@ export const CharacterDetailModal: React.FC<CharacterDetailModalProps> = ({
               ))
             ) : (
               <span
-                className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/75 backdrop-blur-xs text-[#E13F7C] text-[11px] sm:text-xs font-normal border border-white/90 shadow-2xs"
+                className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/75 backdrop-blur-xs text-[#DF5F26] text-[11px] sm:text-xs font-normal border border-white/90 shadow-2xs"
                 style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal' }}
               >
                 #{character.category || 'CáKhô'}

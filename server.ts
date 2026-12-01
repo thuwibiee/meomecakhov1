@@ -1176,6 +1176,7 @@ app.get('/api/loyalty-card', authMiddleware, (req, res) => {
       accumulatedDays: 0,
       totalCyclesCompleted: 0,
       totalXuEarnedFromLoyalty: 0,
+      isRewardClaimed: false,
     };
     db.user_loyalty_cards.push(card);
     saveDatabase();
@@ -1183,22 +1184,30 @@ app.get('/api/loyalty-card', authMiddleware, (req, res) => {
 
   const todayVN = getVietnamDateStr();
   const hasCheckedInToday = card.lastCheckInDate === todayVN;
+  const hasCompletedCard = Boolean(
+    card.isRewardClaimed ||
+    (card.totalCyclesCompleted || 0) >= 1 ||
+    (card.accumulatedDays || 0) >= 7
+  );
 
-  // Reset to 0/7 on subsequent day after completion
-  if (card.accumulatedDays >= 7 && !hasCheckedInToday) {
-    card.accumulatedDays = 0;
+  // Permanently lock completed card at 7/7 (never reset back to 0)
+  if (hasCompletedCard && (card.accumulatedDays < 7 || !card.isRewardClaimed)) {
+    card.accumulatedDays = 7;
+    card.isRewardClaimed = true;
+    card.totalCyclesCompleted = Math.max(1, card.totalCyclesCompleted || 0);
     saveDatabase();
   }
 
   res.json({
     config: db.loyalty_config,
     card: {
-      accumulatedDays: card.accumulatedDays,
+      accumulatedDays: hasCompletedCard ? 7 : card.accumulatedDays,
       totalCyclesCompleted: card.totalCyclesCompleted || 0,
       totalXuEarnedFromLoyalty: card.totalXuEarnedFromLoyalty || 0,
       lastCheckInDate: card.lastCheckInDate,
       hasCheckedInToday,
-      isCompleteToday: card.accumulatedDays >= 7 && hasCheckedInToday,
+      isCompleteToday: hasCompletedCard && hasCheckedInToday,
+      hasCompletedCard,
     },
   });
 });
@@ -1224,15 +1233,23 @@ app.post('/api/loyalty-card/checkin', authMiddleware, (req, res) => {
       accumulatedDays: 0,
       totalCyclesCompleted: 0,
       totalXuEarnedFromLoyalty: 0,
+      isRewardClaimed: false,
     };
     db.user_loyalty_cards.push(card);
   }
 
   const todayVN = getVietnamDateStr();
+  const alreadyCompleted = Boolean(
+    card.isRewardClaimed ||
+    (card.totalCyclesCompleted || 0) >= 1 ||
+    (card.accumulatedDays || 0) >= 7
+  );
 
-  // If previous cycle completed and today is a new day, reset to 0 before stamping
-  if (card.accumulatedDays >= 7 && card.lastCheckInDate !== todayVN) {
-    card.accumulatedDays = 0;
+  if (alreadyCompleted) {
+    res.status(400).json({
+      error: 'Tài khoản của quý khách đã hoàn thành Thẻ Tích Xu 7 ngày và nhận thưởng rồi! Mỗi tài khoản chỉ được đóng mộc và nhận thưởng 1 lần duy nhất ♡',
+    });
+    return;
   }
 
   if (card.lastCheckInDate === todayVN) {
@@ -1241,13 +1258,14 @@ app.post('/api/loyalty-card/checkin', authMiddleware, (req, res) => {
   }
 
   // Increment accumulated days
+  const nowIso = new Date().toISOString();
   card.accumulatedDays = Math.min(7, (card.accumulatedDays || 0) + 1);
   card.lastCheckInDate = todayVN;
-  card.lastCheckInTimestamp = new Date().toISOString();
+  card.lastCheckInTimestamp = nowIso;
 
-  let isCompleted = false;
+  const isCompleted = card.accumulatedDays >= 7;
   const dailyReward = Math.max(0, Number(db.loyalty_config.dailyRewardCoins ?? 5));
-  const cycleReward = card.accumulatedDays === 7 ? Math.max(0, Number(db.loyalty_config.rewardCoins) || 50) : 0;
+  const cycleReward = isCompleted ? Math.max(0, Number(db.loyalty_config.rewardCoins) || 50) : 0;
   const totalEarnedThisCheckIn = dailyReward + cycleReward;
 
   if (totalEarnedThisCheckIn > 0) {
@@ -1261,25 +1279,26 @@ app.post('/api/loyalty-card/checkin', authMiddleware, (req, res) => {
       amount: totalEarnedThisCheckIn,
       balanceAfter: user.balance,
       referenceId: `loyalty_day_${card.accumulatedDays}`,
-      description: card.accumulatedDays === 7
+      description: isCompleted
         ? `Đóng mộc hàng ngày (+${dailyReward} Xu) & Hoàn thành thẻ (+${cycleReward} Xu)`
         : `Đóng mộc Dấu Chân Khách Quen (Ngày ${card.accumulatedDays}/7)`,
-      createdAt: new Date().toISOString(),
+      createdAt: nowIso,
     };
     db.wallet_transactions.push(tx);
   }
 
-  if (card.accumulatedDays === 7) {
-    isCompleted = true;
-    card.totalCyclesCompleted = (card.totalCyclesCompleted || 0) + 1;
+  if (isCompleted) {
+    card.totalCyclesCompleted = 1;
+    card.isRewardClaimed = true;
+    card.completedAt = nowIso;
 
     db.loyalty_completion_logs.unshift({
       id: `lcl_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`,
       userId: user.id,
       username: user.username,
-      cycleNumber: card.totalCyclesCompleted,
+      cycleNumber: 1,
       rewardCoins: totalEarnedThisCheckIn,
-      completedAt: new Date().toISOString(),
+      completedAt: nowIso,
     });
   }
 
@@ -1294,6 +1313,7 @@ app.post('/api/loyalty-card/checkin', authMiddleware, (req, res) => {
     success: true,
     message: isCompleted ? completionMsg : normalMsg,
     isCompleted,
+    hasCompletedCard: isCompleted,
     rewardCoins: totalEarnedThisCheckIn,
     accumulatedDays: card.accumulatedDays,
     totalCyclesCompleted: card.totalCyclesCompleted,

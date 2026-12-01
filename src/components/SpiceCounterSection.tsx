@@ -240,13 +240,13 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
   // If section is locked and user is NOT Admin -> Render cute Locked Screen
   if (isLocked && !isAdmin) {
     return (
-      <div className="p-8 sm:p-12 text-center bg-[#FFF9F4] rounded-3xl border-2 border-[#795653]/25 shadow-kawaii space-y-4 max-w-xl mx-auto my-8 animate-fade-in">
-        <div className="w-16 h-16 mx-auto rounded-3xl bg-[#FF8FAB]/20 border-2 border-[#FF8FAB]/40 flex items-center justify-center text-3xl shadow-xs">
+      <div className="p-8 sm:p-12 text-center bg-[#FFF9F0] rounded-3xl border-2 border-[#795653]/25 shadow-kawaii space-y-4 max-w-xl mx-auto my-8 animate-fade-in">
+        <div className="w-16 h-16 mx-auto rounded-3xl bg-[#FF8E5B]/20 border-2 border-[#FF8E5B]/40 flex items-center justify-center text-3xl shadow-xs">
           🔒
         </div>
         <div>
           <span
-            className="text-[11px] font-black uppercase px-3.5 py-1 rounded-full bg-[#FF8FAB]/25 text-[#D6336C] tracking-wide"
+            className="text-[11px] font-black uppercase px-3.5 py-1 rounded-full bg-[#FF8E5B]/25 text-[#C84B1F] tracking-wide"
             style={{ fontFamily: "'Cal Sans', sans-serif" }}
           >
             Chế độ chuẩn bị nội dung 🧂
@@ -267,7 +267,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
         <div className="pt-3">
           <button
             onClick={onGoToShop}
-            className="py-2.5 px-6 rounded-2xl bg-[#FF8FAB] hover:bg-[#ff7aa0] text-white font-black text-xs shadow-xs hover:shadow-md transition-all cursor-pointer inline-flex items-center gap-2 border border-white/80"
+            className="py-2.5 px-6 rounded-2xl bg-[#FF8E5B] hover:bg-[#FF8E5B] text-white font-black text-xs shadow-xs hover:shadow-md transition-all cursor-pointer inline-flex items-center gap-2 border border-white/80"
             style={{ fontFamily: "'Cal Sans', sans-serif" }}
           >
             <span> Quay về Quầy Cá 🐟</span>
@@ -280,9 +280,9 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
   return (
     <div className="space-y-6">
       {/* 1. Header Banner */}
-      <div className="bg-[#FFF9F4] p-5 sm:p-7 rounded-3xl border-2 border-[#795653]/25 shadow-kawaii flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden">
+      <div className="bg-[#FFF9F0] p-5 sm:p-7 rounded-3xl border-2 border-[#795653]/25 shadow-kawaii flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative overflow-hidden">
         <div className="relative z-10 flex items-start sm:items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-[#F6A6B8]/25 border-2 border-[#F6A6B8]/50 flex items-center justify-center text-2xl shrink-0 shadow-xs">
+          <div className="w-12 h-12 rounded-2xl bg-[#FFB884]/25 border-2 border-[#FFB884]/50 flex items-center justify-center text-2xl shrink-0 shadow-xs">
             {isLocked ? '🔒' : '🧂'}
           </div>
           <div>
@@ -341,7 +341,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                 });
                 setErrorMessage(null);
               }}
-              className="py-2 px-4 rounded-2xl bg-[#FF8FAB] hover:bg-[#ff7aa0] text-white font-extrabold text-xs flex items-center gap-1.5 shadow-xs hover:shadow-md active:scale-95 cursor-pointer transition-all border border-white/80"
+              className="py-2 px-4 rounded-2xl bg-[#FF8E5B] hover:bg-[#FF8E5B] text-white font-extrabold text-xs flex items-center gap-1.5 shadow-xs hover:shadow-md active:scale-95 cursor-pointer transition-all border border-white/80"
             >
               <Plus className="w-4 h-4 stroke-[3]" />
               <span>+ Thêm Gia Vị Mới</span>
@@ -386,12 +386,12 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
       {/* 2. Navigation Tabs & Search Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         {/* Pill-shape classification tabs */}
-        <div className="flex p-1.5 bg-[#FFF9F4] rounded-full border border-[#795653]/20 shadow-xs self-start">
+        <div className="flex p-1.5 bg-[#FFF9F0] rounded-full border border-[#795653]/20 shadow-xs self-start">
           <button
             onClick={() => setActiveTab('command')}
             className={`py-2 px-5 rounded-full text-xs font-black transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'command'
-                ? 'bg-[#FF8FAB] text-white shadow-xs scale-[1.02]'
+                ? 'bg-[#FF8E5B] text-white shadow-xs scale-[1.02]'
                 : 'text-[#795653]/80 hover:text-[#795653] hover:bg-white/60'
             }`}
             style={{ fontFamily: "'Cal Sans', sans-serif" }}
@@ -406,7 +406,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
             onClick={() => setActiveTab('lore')}
             className={`py-2 px-5 rounded-full text-xs font-black transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'lore'
-                ? 'bg-[#FF8FAB] text-white shadow-xs scale-[1.02]'
+                ? 'bg-[#FF8E5B] text-white shadow-xs scale-[1.02]'
                 : 'text-[#795653]/80 hover:text-[#795653] hover:bg-white/60'
             }`}
             style={{ fontFamily: "'Cal Sans', sans-serif" }}
@@ -425,7 +425,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
             placeholder="Tìm gia vị, câu lệnh, luật..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-8 py-2 rounded-2xl bg-[#FFF9F4] border border-[#795653]/20 text-xs font-medium focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#FF8FAB] shadow-2xs"
+            className="w-full pl-9 pr-8 py-2 rounded-2xl bg-[#FFF9F0] border border-[#795653]/20 text-xs font-medium focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#FF8E5B] shadow-2xs"
           />
           <Search className="w-4 h-4 text-[#795653]/50 absolute left-3 top-2.5" />
           {searchTerm && (
@@ -441,7 +441,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
 
       {/* 3. Cards Grid Layout */}
       {filteredSpices.length === 0 ? (
-        <div className="p-12 text-center bg-[#FFF9F4]/80 rounded-3xl border-2 border-dashed border-[#795653]/20 space-y-3">
+        <div className="p-12 text-center bg-[#FFF9F0]/80 rounded-3xl border-2 border-dashed border-[#795653]/20 space-y-3">
           <div className="text-4xl">🧂</div>
           <h3
             className="font-extrabold text-[#795653] text-sm"
@@ -472,7 +472,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
               <div
                 key={spice.id}
                 onClick={() => setReadingSpice(spice)}
-                className="group bg-[#FFF9F4] rounded-2xl p-4 sm:p-5 border-2 border-[#795653]/15 hover:border-[#FF8FAB] shadow-kawaii hover:shadow-md transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between relative overflow-hidden"
+                className="group bg-[#FFF9F0] rounded-2xl p-4 sm:p-5 border-2 border-[#795653]/15 hover:border-[#FF8E5B] shadow-kawaii hover:shadow-md transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between relative overflow-hidden"
               >
                 {/* Top header */}
                 <div>
@@ -482,7 +482,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                         {isCommand ? '⚡' : '📜'}
                       </span>
                       <h3
-                        className="font-extrabold text-sm sm:text-base text-[#795653] group-hover:text-[#E13F7C] transition-colors line-clamp-1"
+                        className="font-extrabold text-sm sm:text-base text-[#795653] group-hover:text-[#DF5F26] transition-colors line-clamp-1"
                         style={{ fontFamily: "'Cal Sans', sans-serif" }}
                       >
                         {spice.title}
@@ -492,7 +492,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                     <div className="flex items-center gap-1.5 shrink-0">
                       {/* Author badge */}
                       <span
-                        className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F6A6B8]/20 text-[#A6536A]"
+                        className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFB884]/20 text-[#B85D3B]"
                         style={{ fontFamily: "'Cal Sans', sans-serif" }}
                       >
                         {spice.author || 'Chủ Tiệm'}
@@ -536,7 +536,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                       <>
                         {spice.content && (
                           <div
-                            className="relative my-1 p-3 rounded-xl bg-[#FFF0F4] border border-[#FF8FAB]/40 font-mono text-[11px] text-[#526C91] leading-normal group/code"
+                            className="relative my-1 p-3 rounded-xl bg-[#FFF0DE] border border-[#FF8E5B]/40 font-mono text-[11px] text-[#526C91] leading-normal group/code"
                             style={{ fontFamily: "'Cal Sans', sans-serif" }}
                           >
                             <div className="line-clamp-3 whitespace-pre-wrap pr-20">{spice.content}</div>
@@ -548,7 +548,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                               className={`absolute top-2 right-2 py-1 px-2.5 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-all cursor-pointer shadow-2xs border ${
                                 isCopied
                                   ? 'bg-emerald-500 text-white border-emerald-400'
-                                  : 'bg-white hover:bg-[#FF8FAB] text-[#795653] hover:text-white border-[#795653]/20'
+                                  : 'bg-white hover:bg-[#FF8E5B] text-[#795653] hover:text-white border-[#795653]/20'
                               }`}
                             >
                               {isCopied ? (
@@ -567,18 +567,23 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                         )}
                         {spice.docsUrl && (
                           <div
-                            className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-sky-50/90 border border-sky-200 text-sky-800"
+                            className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border"
+                            style={{
+                              backgroundColor: '#FFD6A6',
+                              borderColor: '#FFF6A1',
+                              color: '#df5f26',
+                            }}
                             onClick={(e) => e.stopPropagation()}
                           >
                             <div className="flex items-center gap-1.5 min-w-0">
-                              <Link2 className="w-3.5 h-3.5 text-sky-600 shrink-0" />
+                              <Link2 className="w-3.5 h-3.5 shrink-0" style={{ color: '#df5f26' }} />
                               <span className="text-[11px] font-bold truncate">Link Google Docs của lệnh</span>
                             </div>
                             <a
                               href={spice.docsUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="py-1 px-2.5 rounded-lg bg-white hover:bg-sky-600 text-sky-700 hover:text-white border border-sky-200 text-[10px] font-extrabold inline-flex items-center gap-1 shrink-0 transition-all shadow-2xs"
+                              className="py-1 px-2.5 rounded-lg bg-white hover:bg-sky-600 text-[#df5f26] hover:text-white border border-sky-200 text-[10px] font-extrabold inline-flex items-center gap-1 shrink-0 transition-all shadow-2xs"
                             >
                               <span>MỞ DOCS</span>
                               <ExternalLink className="w-3 h-3" />
@@ -601,7 +606,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                     {new Date(spice.createdAt || Date.now()).toLocaleDateString('vi-VN')}
                   </span>
                   <span
-                    className="font-bold text-[#E13F7C] group-hover:underline flex items-center gap-1"
+                    className="font-bold text-[#DF5F26] group-hover:underline flex items-center gap-1"
                     style={{ fontFamily: "'Cal Sans', sans-serif" }}
                   >
                     <span>Xem chi tiết</span>
@@ -621,7 +626,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
           onClick={() => setReadingSpice(null)}
         >
           <div
-            className="bg-[#FFF9F4] w-full max-w-2xl rounded-3xl p-6 sm:p-7 border-2 border-[#795653]/30 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
+            className="bg-[#FFF9F0] w-full max-w-2xl rounded-3xl p-6 sm:p-7 border-2 border-[#795653]/30 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -638,7 +643,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                     {readingSpice.title}
                   </h3>
                   <div className="flex items-center gap-2 text-xs text-[#795653]/70 mt-0.5">
-                    <span className="font-bold text-[#E13F7C]">{readingSpice.author || 'Chủ Tiệm'}</span>
+                    <span className="font-bold text-[#DF5F26]">{readingSpice.author || 'Chủ Tiệm'}</span>
                     <span>·</span>
                     <span>{new Date(readingSpice.createdAt || Date.now()).toLocaleDateString('vi-VN')}</span>
                   </div>
@@ -648,7 +653,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setReadingSpice(null)}
-                className="w-8 h-8 rounded-full bg-white hover:bg-rose-100 text-[#795653] hover:text-rose-600 flex items-center justify-center font-bold text-sm cursor-pointer border border-[#795653]/20 transition-all shrink-0"
+                className="w-8 h-8 rounded-full bg-white hover:bg-orange-100 text-[#795653] hover:text-orange-600 flex items-center justify-center font-bold text-sm cursor-pointer border border-[#795653]/20 transition-all shrink-0"
               >
                 ✕
               </button>
@@ -672,7 +677,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                         className={`py-1.5 px-3 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-xs border shrink-0 ${
                           copiedId === readingSpice.id
                             ? 'bg-emerald-500 text-white border-emerald-400'
-                            : 'bg-[#FF8FAB] hover:bg-[#ff7aa0] text-white border-white'
+                            : 'bg-[#FF8E5B] hover:bg-[#FF8E5B] text-white border-white'
                         }`}
                       >
                         {copiedId === readingSpice.id ? (
@@ -689,7 +694,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                       </button>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-[#FFF0F4] border-2 border-[#FF8FAB]/40 font-mono text-xs sm:text-sm text-[#526C91] leading-relaxed whitespace-pre-wrap select-all shadow-inner">
+                    <div className="p-4 rounded-2xl bg-[#FFF0DE] border-2 border-[#FF8E5B]/40 font-mono text-xs sm:text-sm text-[#526C91] leading-relaxed whitespace-pre-wrap select-all shadow-inner">
                       {readingSpice.content}
                     </div>
                   </div>
@@ -822,7 +827,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                   placeholder="VD: Lệnh neo thời gian (Time-Anchor)"
                   value={editingSpice.title || ''}
                   onChange={(e) => setEditingSpice({ ...editingSpice, title: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#795653]/25 text-xs font-bold text-[#795653] focus:outline-hidden focus:ring-2 focus:ring-[#FF8FAB]"
+                  className="w-full px-3.5 py-2 rounded-xl border border-[#795653]/25 text-xs font-bold text-[#795653] focus:outline-hidden focus:ring-2 focus:ring-[#FF8E5B]"
                 />
               </div>
 
@@ -862,13 +867,13 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                     placeholder="Nhập nội dung bối cảnh, luật ngầm hoặc thiết lập nhân vật..."
                     value={editingSpice.content || ''}
                     onChange={(e) => setEditingSpice({ ...editingSpice, content: e.target.value })}
-                    className="w-full p-3.5 rounded-xl border border-[#795653]/25 text-xs font-medium leading-relaxed bg-[#FFF9F4]/50 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#FF8FAB] resize-y"
+                    className="w-full p-3.5 rounded-xl border border-[#795653]/25 text-xs font-medium leading-relaxed bg-[#FFF9F0]/50 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#FF8E5B] resize-y"
                   />
                 </div>
               ) : (
-                <div className="space-y-3 p-3.5 rounded-2xl bg-[#FFF9F4] border border-[#FF8FAB]/40">
+                <div className="space-y-3 p-3.5 rounded-2xl bg-[#FFF9F0] border border-[#FF8E5B]/40">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold text-[#E13F7C]">
+                    <span className="text-xs font-extrabold text-[#DF5F26]">
                       2 Tùy chọn cho Lệnh Nêm Nếm
                     </span>
                     <span className="text-[10px] font-bold text-[#795653]/70">
@@ -879,7 +884,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                   {/* Option 1: Lệnh để sao chép */}
                   <div>
                     <label className="text-xs font-bold text-[#795653] mb-1 flex items-center gap-1.5">
-                      <Copy className="w-3.5 h-3.5 text-[#E13F7C]" />
+                      <Copy className="w-3.5 h-3.5 text-[#DF5F26]" />
                       <span>Option 1: Lệnh để sao chép (Prompt / Text)</span>
                     </label>
                     <textarea
@@ -887,7 +892,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                       placeholder="Nhập đoạn lệnh Prompt để người dùng bấm Sao Chép trực tiếp..."
                       value={editingSpice.content || ''}
                       onChange={(e) => setEditingSpice({ ...editingSpice, content: e.target.value })}
-                      className="w-full p-3.5 rounded-xl border border-[#795653]/25 text-xs font-mono leading-relaxed bg-white focus:outline-hidden focus:ring-2 focus:ring-[#FF8FAB] resize-y"
+                      className="w-full p-3.5 rounded-xl border border-[#795653]/25 text-xs font-mono leading-relaxed bg-white focus:outline-hidden focus:ring-2 focus:ring-[#FF8E5B] resize-y"
                     />
                   </div>
 
@@ -919,7 +924,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="py-2 px-6 rounded-xl bg-[#FF8FAB] hover:bg-[#ff7aa0] text-white text-xs font-extrabold cursor-pointer shadow-xs transition-all disabled:opacity-50 flex items-center gap-1.5"
+                  className="py-2 px-6 rounded-xl bg-[#FF8E5B] hover:bg-[#FF8E5B] text-white text-xs font-extrabold cursor-pointer shadow-xs transition-all disabled:opacity-50 flex items-center gap-1.5"
                 >
                   {isSaving ? 'Đang lưu...' : 'Lưu Bài Viết'}
                 </button>
@@ -937,7 +942,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
             if (e.target === e.currentTarget && !isDeleting) setConfirmDeleteSpice(null);
           }}
         >
-          <div className="bg-[#FFF9F4] w-full max-w-sm rounded-3xl p-6 border-2 border-rose-300 shadow-2xl space-y-4">
+          <div className="bg-[#FFF9F0] w-full max-w-sm rounded-3xl p-6 border-2 border-rose-300 shadow-2xl space-y-4">
             <div className="space-y-1.5">
               <h3
                 className="text-base font-extrabold text-rose-700"

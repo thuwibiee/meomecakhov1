@@ -77,7 +77,7 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
   return (
     <div className="space-y-6">
       {/* Search and Filters Container */}
-      <div className="bg-[#FFF9F4] p-4 sm:p-5 rounded-3xl border-2 border-[#795653]/20 shadow-xs flex flex-col gap-4">
+      <div className="bg-[#FFF9F0] p-4 sm:p-5 rounded-3xl border-2 border-[#795653]/20 shadow-xs flex flex-col gap-4">
         {/* Top Row: Categories Strip & Sorting Dropdown */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           {/* Categories Strip */}
@@ -86,10 +86,14 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
               onClick={() => setSelectedCategory('all')}
               className={`px-3 py-1.5 rounded-xl text-xs transition-all shrink-0 cursor-pointer ${
                 selectedCategory === 'all'
-                  ? 'bg-[#F6A6B8] shadow-xs'
+                  ? 'bg-[#FFD6A8] border border-[#FFAE72] shadow-xs'
                   : 'bg-white/80 hover:bg-white border border-[#795653]/15'
               }`}
-              style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal', color: '#E13F7C' }}
+              style={{
+                fontFamily: "'Cal Sans', sans-serif",
+                fontWeight: 'normal',
+                color: selectedCategory === 'all' ? '#A83B14' : '#DF5F26',
+              }}
             >
               tất cả ({characters.length})
             </button>
@@ -99,10 +103,14 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 rounded-xl text-xs transition-all shrink-0 cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-[#F6A6B8] shadow-xs'
+                    ? 'bg-[#FFD6A8] border border-[#FFAE72] shadow-xs'
                     : 'bg-white/80 hover:bg-white border border-[#795653]/15'
                 }`}
-                style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal', color: '#E13F7C' }}
+                style={{
+                  fontFamily: "'Cal Sans', sans-serif",
+                  fontWeight: 'normal',
+                  color: selectedCategory === cat ? '#A83B14' : '#DF5F26',
+                }}
               >
                 {cat}
               </button>
@@ -115,7 +123,7 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="py-1.5 px-2.5 rounded-xl border border-[#795653]/25 bg-white text-xs text-[#795653] focus:outline-hidden focus:ring-2 focus:ring-[#F6A6B8] cursor-pointer"
+              className="py-1.5 px-2.5 rounded-xl border border-[#795653]/25 bg-white text-xs text-[#795653] focus:outline-hidden focus:ring-2 focus:ring-[#FFB884] cursor-pointer"
               style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal' }}
             >
               <option value="fish_code">Mã cá khô (Mặc định)</option>
@@ -134,8 +142,8 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Quý khách cần tìm cá khô nào?"
-            className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-[#795653]/25 bg-white/70 focus:bg-white text-xs sm:text-sm focus:outline-hidden focus:ring-2 focus:ring-[#F6A6B8] transition-all"
-            style={{ fontFamily: "'Cal Sans', sans-serif", color: '#9e6161' }}
+            className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-[#795653]/25 bg-white/70 focus:bg-white text-xs sm:text-sm focus:outline-hidden focus:ring-2 focus:ring-[#FFB884] transition-all"
+            style={{ fontFamily: "'Cal Sans', sans-serif", color: '#8C5338' }}
           />
         </div>
       </div>
@@ -158,15 +166,15 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
 
           {/* Swipe Indicator / Hint for Mobile/Tablet */}
           <div className="flex lg:hidden items-center justify-center gap-2 mt-1 mb-2 text-xs font-bold text-[#795653]/80 select-none">
-            <span className="animate-pulse text-[#E13F7C]">◀</span>
-            <span style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal', color: '#E13F7C' }}>
+            <span className="animate-pulse text-[#DF5F26]">◀</span>
+            <span style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal', color: '#DF5F26' }}>
               Vuốt ngang để xem thêm cá khô
             </span>
-            <span className="animate-pulse text-[#E13F7C]">▶</span>
+            <span className="animate-pulse text-[#DF5F26]">▶</span>
           </div>
         </div>
       ) : (
-        <div className="p-12 text-center bg-[#FFF9F4] rounded-3xl border-2 border-dashed border-[#795653]/20">
+        <div className="p-12 text-center bg-[#FFF9F0] rounded-3xl border-2 border-dashed border-[#795653]/20">
           <div className="text-4xl mb-3">🐱🔍</div>
           <h3 className="text-base font-bold text-[#795653]">
             Không tìm thấy em cá khô nào phù hợp
@@ -179,7 +187,7 @@ export const ShopSection: React.FC<ShopSectionProps> = ({
               setSearchTerm('');
               setSelectedCategory('all');
             }}
-            className="mt-4 px-4 py-2 rounded-xl bg-[#F6A6B8]/50 hover:bg-[#F6A6B8] text-[#795653] text-xs font-bold transition-colors cursor-pointer"
+            className="mt-4 px-4 py-2 rounded-xl bg-[#FFB884]/50 hover:bg-[#FFB884] text-[#795653] text-xs font-bold transition-colors cursor-pointer"
           >
             Đặt lại bộ lọc
           </button>

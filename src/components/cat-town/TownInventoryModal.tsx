@@ -27,7 +27,7 @@ export const TownInventoryModal: React.FC<TownInventoryModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#795653]/50 backdrop-blur-xs animate-in fade-in select-none">
       <div
-        className="relative w-full max-w-lg bg-[#FFF9F4] rounded-3xl border-4 border-[#795653] p-5 sm:p-6 shadow-[6px_6px_0px_#795653] flex flex-col max-h-[85vh] overflow-hidden"
+        className="relative w-full max-w-lg bg-[#FFF9F0] rounded-3xl border-4 border-[#795653] p-5 sm:p-6 shadow-[6px_6px_0px_#795653] flex flex-col max-h-[85vh] overflow-hidden"
         style={{ imageRendering: 'pixelated' }}
       >
         {/* Header */}
@@ -45,7 +45,7 @@ export const TownInventoryModal: React.FC<TownInventoryModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-xl bg-white hover:bg-[#FFE5EC] border-2 border-[#795653] font-black text-sm flex items-center justify-center cursor-pointer active:translate-y-0.5"
+            className="w-8 h-8 rounded-xl bg-white hover:bg-[#FFF0DE] border-2 border-[#795653] font-black text-sm flex items-center justify-center cursor-pointer active:translate-y-0.5"
           >
             ✕
           </button>
@@ -64,8 +64,8 @@ export const TownInventoryModal: React.FC<TownInventoryModalProps> = ({
               onClick={() => setFilter(tab.id as any)}
               className={`px-3 py-1 rounded-xl text-xs font-black transition-all cursor-pointer whitespace-nowrap border-2 ${
                 filter === tab.id
-                  ? 'bg-[#FF8FAB] text-white border-[#795653] shadow-[1px_1px_0px_#795653]'
-                  : 'bg-white text-[#795653] border-[#795653]/30 hover:bg-[#FFE5EC]'
+                  ? 'bg-[#FF8E5B] text-white border-[#795653] shadow-[1px_1px_0px_#795653]'
+                  : 'bg-white text-[#795653] border-[#795653]/30 hover:bg-[#FFF0DE]'
               }`}
               style={{ fontFamily: "'Tiny5', monospace" }}
             >
@@ -105,7 +105,7 @@ export const TownInventoryModal: React.FC<TownInventoryModalProps> = ({
                     </div>
                   </div>
 
-                  <span className="px-2.5 py-1 rounded-full bg-[#FFE5EC] border border-[#FF8FAB] text-xs font-black text-[#D6336C]">
+                  <span className="px-2.5 py-1 rounded-full bg-[#FFF0DE] border border-[#FF8E5B] text-xs font-black text-[#C84B1F]">
                     x{item.quantity}
                   </span>
                 </div>
@@ -118,7 +118,7 @@ export const TownInventoryModal: React.FC<TownInventoryModalProps> = ({
         <div className="pt-3 border-t-2 border-[#795653]/20 flex justify-end">
           <button
             onClick={onClose}
-            className="px-5 py-2 bg-white hover:bg-[#FFE5EC] border-2 border-[#795653] rounded-xl text-xs font-black text-[#795653] shadow-[2px_2px_0px_#795653] cursor-pointer"
+            className="px-5 py-2 bg-white hover:bg-[#FFF0DE] border-2 border-[#795653] rounded-xl text-xs font-black text-[#795653] shadow-[2px_2px_0px_#795653] cursor-pointer"
             style={{ fontFamily: "'Tiny5', monospace" }}
           >
             ĐÓNG TÚI ĐỒ

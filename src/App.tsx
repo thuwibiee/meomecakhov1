@@ -370,18 +370,25 @@ export default function App() {
   if (activeTab === 'cat_town') {
     return (
       <div
-        className="relative min-h-screen w-full bg-[#f8cad8] text-[#795653] flex flex-col selection:bg-[#FF8FAB]/30"
+        className="relative min-h-screen w-full bg-[#FDE4C4] text-[#795653] flex flex-col selection:bg-[#FFAE7A]/35"
         style={{ imageRendering: 'pixelated' }}
       >
-        {/* Background matching main web design */}
-        <div className="fixed inset-0 pointer-events-none overflow-hidden select-none z-0">
-          <img
-            src="/assets/aistudio/image_acaed8f2.png"
-            alt="Mèo Mê Cá Khô Background"
-            className="w-full h-full object-cover object-top opacity-45"
-            style={{ imageRendering: 'pixelated' }}
+        {/* Background matching main web Golden-Orange & Peach-Orange design */}
+        <div
+          className="fixed inset-0 pointer-events-none overflow-hidden select-none z-0"
+          style={{
+            background:
+              'radial-gradient(circle at 12% 10%, rgba(255, 240, 194, 0.85) 0%, rgba(255, 240, 194, 0) 44%), radial-gradient(circle at 88% 85%, rgba(255, 186, 134, 0.45) 0%, rgba(255, 186, 134, 0) 48%), linear-gradient(155deg, #FFF7E8 0%, #FDE5C6 48%, #FCD6B0 100%)',
+          }}
+        >
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(238, 166, 98, 0.24) 1px, transparent 1px), linear-gradient(to bottom, rgba(238, 166, 98, 0.24) 1px, transparent 1px)',
+              backgroundSize: '56px 56px',
+            }}
           />
-          <div className="absolute inset-0 bg-[#f7a8c4]/20 mix-blend-multiply pointer-events-none" />
         </div>
 
         <main className="relative z-10 w-full min-h-screen flex flex-col">
@@ -414,19 +421,27 @@ export default function App() {
 
   // Render Main Web (2 Columns: Sidebar + Main Content)
   return (
-    <div className="relative min-h-screen bg-[#f8cad8] text-[#795653] flex flex-col selection:bg-[#F6A6B8]/30">
-      {/* Background matching design of landing page: Scalloped lace trim, soft pink aura & dreamy stars */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden select-none z-0">
-        <img
-          src="/assets/aistudio/image_acaed8f2.png"
-          alt="Mèo Mê Cá Khô Background"
-          className="w-full h-full object-cover object-top"
+    <div className="relative min-h-screen bg-[#FDE4C4] text-[#795653] flex flex-col selection:bg-[#FFAE7A]/35">
+      {/* Warm Golden-Orange & Peach-Orange (Vàng Cam - Cam Đào) Main Web Backdrop */}
+      <div
+        className="fixed inset-0 pointer-events-none overflow-hidden select-none z-0"
+        style={{
+          background:
+            'radial-gradient(circle at 12% 10%, rgba(255, 240, 194, 0.85) 0%, rgba(255, 240, 194, 0) 44%), radial-gradient(circle at 88% 85%, rgba(255, 186, 134, 0.45) 0%, rgba(255, 186, 134, 0) 48%), linear-gradient(155deg, #FFF7E8 0%, #FDE5C6 48%, #FCD6B0 100%)',
+        }}
+      >
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(238, 166, 98, 0.24) 1px, transparent 1px), linear-gradient(to bottom, rgba(238, 166, 98, 0.24) 1px, transparent 1px)',
+            backgroundSize: '56px 56px',
+          }}
         />
-        <div className="absolute inset-0 bg-[#f7a8c4]/20 mix-blend-multiply pointer-events-none" />
       </div>
 
       {/* ================= HEADER / TOP BAR ================= */}
-      <header className="sticky top-0 z-30 bg-[#FFF9F4]/90 backdrop-blur-md border-b-2 border-[#795653]/15 px-4 sm:px-6 py-3 shadow-xs">
+      <header className="sticky top-0 z-30 bg-[#FFF9F0]/90 backdrop-blur-md border-b-2 border-[#795653]/15 px-4 sm:px-6 py-3 shadow-xs">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           {/* Brand Logo & Slogan */}
           <div className="flex items-center gap-3">
@@ -458,7 +473,7 @@ export default function App() {
                     className={`py-1.5 px-3 rounded-full text-xs font-black border transition-all flex items-center gap-1.5 ${
                       showAdmin
                         ? 'bg-[#F7DDA0] text-[#795653] border-[#795653]/30 shadow-xs'
-                        : 'bg-[#FFF9F4] text-[#795653] border-[#F7DDA0] hover:bg-[#F7DDA0]/30'
+                        : 'bg-[#FFF9F0] text-[#795653] border-[#F7DDA0] hover:bg-[#F7DDA0]/30'
                     }`}
                   >
                     <span>👑</span>
@@ -472,7 +487,7 @@ export default function App() {
                     setShowAdmin(false);
                     setActiveTab('wallet');
                   }}
-                  className="liquid-glass-btn relative overflow-hidden flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/80 text-[#D6336C] shadow-xs cursor-pointer select-none"
+                  className="liquid-glass-btn relative overflow-hidden flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-white/80 text-[#C84B1F] shadow-xs cursor-pointer select-none"
                   title="Nhấn để xem Ví Xu Cá"
                 >
                   <span className="shimmer-liquid" />
@@ -500,13 +515,13 @@ export default function App() {
                 <div className="flex items-center gap-2 pl-1 border-l border-[#795653]/20">
                   <span
                     className="text-xs hidden lg:inline"
-                    style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal', color: '#E13F7C' }}
+                    style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'normal', color: '#DF5F26' }}
                   >
                     {user.username}
                   </span>
                   <button
                     onClick={handleLogout}
-                    className="p-1.5 rounded-xl hover:bg-[#795653]/10 text-[#795653]/70 hover:text-[#A6536A] transition-colors"
+                    className="p-1.5 rounded-xl hover:bg-[#795653]/10 text-[#795653]/70 hover:text-[#B85D3B] transition-colors"
                     title="Đăng xuất"
                   >
                     <LogOut className="w-4 h-4" />
@@ -519,8 +534,8 @@ export default function App() {
                   setAuthMode('login');
                   setIsAuthModalOpen(true);
                 }}
-                className="py-2 px-4 rounded-2xl font-bold text-xs shadow-xs border border-[#A6536A]/30 transition-all"
-                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#E13F7C', backgroundColor: '#FBEFEF' }}
+                className="py-2 px-4 rounded-2xl font-bold text-xs shadow-xs border border-[#B85D3B]/30 transition-all"
+                style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26', backgroundColor: '#FFF0DE' }}
               >
                 Đăng Nhập / Đăng Ký
               </button>
@@ -530,7 +545,7 @@ export default function App() {
             <button
               onClick={() => setCurrentView('landing')}
               className="p-2 rounded-xl border border-[#795653]/20 hover:bg-[#795653]/10 text-xs font-bold hidden sm:flex items-center gap-1"
-              style={{ color: '#E13F7C' }}
+              style={{ color: '#DF5F26' }}
               title="Về trang bìa"
             >
               <Home className="w-3.5 h-3.5" />
@@ -545,8 +560,11 @@ export default function App() {
         <aside className="hidden md:block w-64 lg:w-72 shrink-0">
           <div className="sticky top-20 space-y-4">
             {/* Navigation Card */}
-            <nav className="bg-[#FFF9F4]/90 backdrop-blur-md p-3 rounded-3xl border-2 border-[#795653]/20 shadow-kawaii space-y-2">
-              {/* 1. QUẦY CÁ */}
+            <nav
+              className="bg-[#FFF9F0]/90 backdrop-blur-md p-3 rounded-3xl border-2 border-[#795653]/20 shadow-kawaii space-y-2"
+              style={{ width: '264.993px' }}
+            >
+              {/* QUẦY CÁ */}
               <button
                 onClick={() => {
                   setShowAdmin(false);
@@ -554,8 +572,8 @@ export default function App() {
                 }}
                 className={`w-full flex items-center justify-between p-3 rounded-2xl font-black text-sm transition-all duration-200 cursor-pointer overflow-hidden relative ${
                   !showAdmin && activeTab === 'shop'
-                    ? 'liquid-glass-btn text-[#D6336C] border-2 border-white/90 shadow-md scale-[1.02]'
-                    : 'bg-white/70 hover:bg-white text-[#795653]/85 border border-white/80 hover:border-[#F6A6B8]/50 shadow-2xs hover:shadow-xs hover:-translate-y-0.5'
+                    ? 'liquid-glass-btn text-[#C84B1F] border-2 border-white/90 shadow-md scale-[1.02]'
+                    : 'bg-white/70 hover:bg-white text-[#795653]/85 border border-white/80 hover:border-[#FFB884]/50 shadow-2xs hover:shadow-xs hover:-translate-y-0.5'
                 }`}
               >
                 {!showAdmin && activeTab === 'shop' && <span className="shimmer-liquid" />}
@@ -563,19 +581,19 @@ export default function App() {
                   <span className="text-lg">🐟</span>
                   <span
                     className="uppercase font-bold"
-                    style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#E13F7C' }}
+                    style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#DF5F26' }}
                   >
-                    1. QUẦY CÁ
+                    QUẦY CÁ
                   </span>
                 </div>
                 <span
                   className={`relative z-10 text-xs px-2.5 py-0.5 rounded-full font-bold ${
-                    !showAdmin && activeTab === 'shop' ? 'bg-[#D6336C] text-white shadow-xs' : 'bg-white/80'
+                    !showAdmin && activeTab === 'shop' ? 'bg-[#C84B1F] text-white shadow-xs' : 'bg-white/80'
                   }`}
                   style={{
                     fontFamily: "'Cal Sans', sans-serif",
                     fontWeight: 'bold',
-                    color: !showAdmin && activeTab === 'shop' ? '#ffffff' : '#E13F7C',
+                    color: !showAdmin && activeTab === 'shop' ? '#ffffff' : '#DF5F26',
                   }}
                 >
                   {characters.length}
@@ -590,8 +608,8 @@ export default function App() {
                 }}
                 className={`w-full flex items-center justify-between p-3 rounded-2xl font-black text-sm transition-all duration-200 cursor-pointer overflow-hidden relative ${
                   !showAdmin && activeTab === 'spice_counter'
-                    ? 'liquid-glass-btn text-[#D6336C] border-2 border-white/90 shadow-md scale-[1.02]'
-                    : 'bg-white/70 hover:bg-white text-[#795653]/85 border border-white/80 hover:border-[#F6A6B8]/50 shadow-2xs hover:shadow-xs hover:-translate-y-0.5'
+                    ? 'liquid-glass-btn text-[#C84B1F] border-2 border-white/90 shadow-md scale-[1.02]'
+                    : 'bg-white/70 hover:bg-white text-[#795653]/85 border border-white/80 hover:border-[#FFB884]/50 shadow-2xs hover:shadow-xs hover:-translate-y-0.5'
                 }`}
               >
                 {!showAdmin && activeTab === 'spice_counter' && <span className="shimmer-liquid" />}
@@ -599,17 +617,14 @@ export default function App() {
                   <span className="text-lg">🧂</span>
                   <span
                     className="uppercase font-bold"
-                    style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#E13F7C' }}
+                    style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#DF5F26' }}
                   >
                     QUẦY GIA VỊ
                   </span>
                 </div>
-                <span className="relative z-10 text-[10px] px-2.5 py-0.5 rounded-full bg-[#FF8FAB]/25 text-[#D6336C] font-black uppercase">
-                  WIKI 🧂
-                </span>
               </button>
 
-              {/* 2. GIỎ CÁ */}
+              {/* GIỎ CÁ */}
               <button
                 onClick={() => {
                   if (!user) {
@@ -621,8 +636,8 @@ export default function App() {
                 }}
                 className={`w-full flex items-center justify-between p-3 rounded-2xl font-black text-sm transition-all duration-200 cursor-pointer overflow-hidden relative ${
                   !showAdmin && activeTab === 'inventory'
-                    ? 'liquid-glass-btn text-[#D6336C] border-2 border-white/90 shadow-md scale-[1.02]'
-                    : 'bg-white/70 hover:bg-white text-[#795653]/85 border border-white/80 hover:border-[#F6A6B8]/50 shadow-2xs hover:shadow-xs hover:-translate-y-0.5'
+                    ? 'liquid-glass-btn text-[#C84B1F] border-2 border-white/90 shadow-md scale-[1.02]'
+                    : 'bg-white/70 hover:bg-white text-[#795653]/85 border border-white/80 hover:border-[#FFB884]/50 shadow-2xs hover:shadow-xs hover:-translate-y-0.5'
                 }`}
               >
                 {!showAdmin && activeTab === 'inventory' && <span className="shimmer-liquid" />}
@@ -630,26 +645,26 @@ export default function App() {
                   <span className="text-lg">🧺</span>
                   <span
                     className="uppercase font-bold"
-                    style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#E13F7C' }}
+                    style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#DF5F26' }}
                   >
-                    2. GIỎ CÁ
+                    GIỎ CÁ
                   </span>
                 </div>
                 <span
                   className={`relative z-10 text-xs px-2.5 py-0.5 rounded-full font-bold ${
-                    !showAdmin && activeTab === 'inventory' ? 'bg-[#D6336C] text-white shadow-xs' : 'bg-white/80'
+                    !showAdmin && activeTab === 'inventory' ? 'bg-[#C84B1F] text-white shadow-xs' : 'bg-white/80'
                   }`}
                   style={{
                     fontFamily: "'Cal Sans', sans-serif",
                     fontWeight: 'bold',
-                    color: !showAdmin && activeTab === 'inventory' ? '#ffffff' : '#E13F7C',
+                    color: !showAdmin && activeTab === 'inventory' ? '#ffffff' : '#DF5F26',
                   }}
                 >
                   {inventoryItems.length}
                 </span>
               </button>
 
-              {/* 3. Ví Xu Cá */}
+              {/* Ví Xu Cá */}
               <button
                 onClick={() => {
                   if (!user) {
@@ -661,8 +676,8 @@ export default function App() {
                 }}
                 className={`w-full flex items-center justify-between p-3 rounded-2xl font-black text-sm transition-all duration-200 cursor-pointer overflow-hidden relative ${
                   !showAdmin && activeTab === 'wallet'
-                    ? 'liquid-glass-btn text-[#D6336C] border-2 border-white/90 shadow-md scale-[1.02]'
-                    : 'bg-white/70 hover:bg-white text-[#795653]/85 border border-white/80 hover:border-[#F6A6B8]/50 shadow-2xs hover:shadow-xs hover:-translate-y-0.5'
+                    ? 'liquid-glass-btn text-[#C84B1F] border-2 border-white/90 shadow-md scale-[1.02]'
+                    : 'bg-white/70 hover:bg-white text-[#795653]/85 border border-white/80 hover:border-[#FFB884]/50 shadow-2xs hover:shadow-xs hover:-translate-y-0.5'
                 }`}
               >
                 {!showAdmin && activeTab === 'wallet' && <span className="shimmer-liquid" />}
@@ -670,26 +685,26 @@ export default function App() {
                   <span className="text-lg">👛</span>
                   <span
                     className="uppercase font-bold"
-                    style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#E13F7C' }}
+                    style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#DF5F26' }}
                   >
-                    3. VÍ XU CÁ
+                    VÍ XU CÁ
                   </span>
                 </div>
                 <span
                   className={`relative z-10 text-xs px-2.5 py-0.5 rounded-full font-bold uppercase ${
-                    !showAdmin && activeTab === 'wallet' ? 'bg-[#D6336C] text-white shadow-xs' : 'bg-white/80'
+                    !showAdmin && activeTab === 'wallet' ? 'bg-[#C84B1F] text-white shadow-xs' : 'bg-white/80'
                   }`}
                   style={{
                     fontFamily: "'Cal Sans', sans-serif",
                     fontWeight: 'bold',
-                    color: !showAdmin && activeTab === 'wallet' ? '#ffffff' : '#E13F7C',
+                    color: !showAdmin && activeTab === 'wallet' ? '#ffffff' : '#DF5F26',
                   }}
                 >
                   {user ? `${user.balance} XU` : ''}
                 </span>
               </button>
 
-              {/* 4. Kiếm Xu Cá */}
+              {/* Kiếm Xu Cá */}
               <button
                 onClick={() => {
                   if (!user) {
@@ -701,8 +716,8 @@ export default function App() {
                 }}
                 className={`w-full flex items-center justify-between p-3 rounded-2xl font-black text-sm transition-all duration-200 cursor-pointer overflow-hidden relative ${
                   !showAdmin && activeTab === 'quests'
-                    ? 'liquid-glass-btn text-[#D6336C] border-2 border-white/90 shadow-md scale-[1.02]'
-                    : 'bg-white/70 hover:bg-white text-[#795653]/85 border border-white/80 hover:border-[#F6A6B8]/50 shadow-2xs hover:shadow-xs hover:-translate-y-0.5'
+                    ? 'liquid-glass-btn text-[#C84B1F] border-2 border-white/90 shadow-md scale-[1.02]'
+                    : 'bg-white/70 hover:bg-white text-[#795653]/85 border border-white/80 hover:border-[#FFB884]/50 shadow-2xs hover:shadow-xs hover:-translate-y-0.5'
                 }`}
               >
                 {!showAdmin && activeTab === 'quests' && <span className="shimmer-liquid" />}
@@ -710,14 +725,14 @@ export default function App() {
                   <span className="text-lg">✨</span>
                   <span
                     className="uppercase font-bold"
-                    style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#E13F7C' }}
+                    style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#DF5F26' }}
                   >
-                    4. KIẾM XU CÁ
+                    KIẾM XU CÁ
                   </span>
                 </div>
               </button>
 
-              {/* 5. Phiếu Đặt Cá */}
+              {/* Phiếu Đặt Cá */}
               <button
                 onClick={() => {
                   if (!user) {
@@ -729,8 +744,8 @@ export default function App() {
                 }}
                 className={`w-full flex items-center justify-between p-3 rounded-2xl font-black text-sm transition-all duration-200 cursor-pointer overflow-hidden relative ${
                   !showAdmin && activeTab === 'special_order'
-                    ? 'liquid-glass-btn text-[#D6336C] border-2 border-white/90 shadow-md scale-[1.02]'
-                    : 'bg-white/70 hover:bg-white text-[#795653]/85 border border-white/80 hover:border-[#F6A6B8]/50 shadow-2xs hover:shadow-xs hover:-translate-y-0.5'
+                    ? 'liquid-glass-btn text-[#C84B1F] border-2 border-white/90 shadow-md scale-[1.02]'
+                    : 'bg-white/70 hover:bg-white text-[#795653]/85 border border-white/80 hover:border-[#FFB884]/50 shadow-2xs hover:shadow-xs hover:-translate-y-0.5'
                 }`}
               >
                 {!showAdmin && activeTab === 'special_order' && <span className="shimmer-liquid" />}
@@ -738,14 +753,14 @@ export default function App() {
                   <span className="text-lg">📝</span>
                   <span
                     className="uppercase font-bold"
-                    style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#E13F7C' }}
+                    style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#DF5F26' }}
                   >
-                    5. PHIẾU ĐẶT CÁ
+                    PHIẾU ĐẶT CÁ
                   </span>
                 </div>
               </button>
 
-              {/* 6. THỊ TRẤN CÁ MÈO */}
+              {/* THỊ TRẤN CÁ MÈO */}
               <button
                 onClick={() => {
                   if (!user) {
@@ -756,8 +771,8 @@ export default function App() {
                 }}
                 className={`w-full flex items-center justify-between p-3 rounded-2xl font-black text-sm transition-all duration-200 cursor-pointer overflow-hidden relative ${
                   !showAdmin && (activeTab as string) === 'cat_town'
-                    ? 'liquid-glass-btn text-[#D6336C] border-2 border-white/90 shadow-md scale-[1.02]'
-                    : 'bg-white/70 hover:bg-white text-[#795653]/85 border border-white/80 hover:border-[#F6A6B8]/50 shadow-2xs hover:shadow-xs hover:-translate-y-0.5'
+                    ? 'liquid-glass-btn text-[#C84B1F] border-2 border-white/90 shadow-md scale-[1.02]'
+                    : 'bg-white/70 hover:bg-white text-[#795653]/85 border border-white/80 hover:border-[#FFB884]/50 shadow-2xs hover:shadow-xs hover:-translate-y-0.5'
                 }`}
               >
                 {!showAdmin && (activeTab as string) === 'cat_town' && <span className="shimmer-liquid" />}
@@ -765,22 +780,19 @@ export default function App() {
                   <span className="text-lg">🏘️</span>
                   <span
                     className="uppercase font-bold"
-                    style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#E13F7C' }}
+                    style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#DF5F26' }}
                   >
-                    6. THỊ TRẤN CÁ MÈO
+                    THỊ TRẤN CÁ MÈO
                   </span>
                 </div>
-                <span className="relative z-10 text-[10px] px-2 py-0.5 rounded-full bg-[#FF8FAB]/25 text-[#D6336C] font-black uppercase">
-                  Mới 🐾
-                </span>
               </button>
             </nav>
 
             {/* Shop Slogan & Community Box */}
-            <div className="bg-[#FFF9F4] p-4 rounded-3xl border border-[#795653]/20 text-xs space-y-2">
+            <div className="bg-[#FFF9F0] p-4 rounded-3xl border border-[#795653]/20 text-xs space-y-2">
               <div className="flex items-center gap-1.5">
                 <span>🎀</span>
-                <span style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#E13F7C' }}>Lời Nhắn Tiệm Cá</span>
+                <span style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold', color: '#DF5F26' }}>Lời Nhắn Tiệm Cá</span>
               </div>
               <p
                 className="text-[#795653]/75 leading-relaxed"
@@ -790,10 +802,10 @@ export default function App() {
               </p>
               <button
                 onClick={() => setShowFeedbackModal(true)}
-                className="w-full mt-2 py-2 px-3 rounded-xl bg-white border border-[#795653]/20 hover:bg-[#F6A6B8]/20 text-[#795653] font-bold text-[11px] flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full mt-2 py-2 px-3 rounded-xl bg-white border border-[#795653]/20 hover:bg-[#FFB884]/20 text-[#795653] font-bold text-[11px] flex items-center justify-center gap-1.5 transition-colors"
               >
-                <MessageCircleHeart className="w-3.5 h-3.5" style={{ color: '#E13F7C' }} />
-                <span style={{ fontFamily: "'Cal Sans', sans-serif", color: '#E13F7C' }}>Gửi lời nhắn / Góp ý</span>
+                <MessageCircleHeart className="w-3.5 h-3.5" style={{ color: '#DF5F26' }} />
+                <span style={{ fontFamily: "'Cal Sans', sans-serif", color: '#DF5F26' }}>Gửi lời nhắn / Góp ý</span>
               </button>
             </div>
           </div>
@@ -891,14 +903,14 @@ export default function App() {
       </div>
 
       {/* ================= MOBILE BOTTOM NAVIGATION BAR ================= */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFF9F4] border-t-2 border-[#795653]/20 shadow-lg px-2 py-1.5 flex items-center justify-around">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFF9F0] border-t-2 border-[#795653]/20 shadow-lg px-2 py-1.5 flex items-center justify-around">
         <button
           onClick={() => {
             setShowAdmin(false);
             setActiveTab('shop');
           }}
           className={`flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] uppercase font-bold transition-colors ${
-            !showAdmin && activeTab === 'shop' ? 'text-[#D6336C]' : 'text-[#795653]/70'
+            !showAdmin && activeTab === 'shop' ? 'text-[#C84B1F]' : 'text-[#795653]/70'
           }`}
           style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold' }}
         >
@@ -912,7 +924,7 @@ export default function App() {
             setActiveTab('spice_counter');
           }}
           className={`flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] uppercase font-bold transition-colors ${
-            !showAdmin && activeTab === 'spice_counter' ? 'text-[#D6336C]' : 'text-[#795653]/70'
+            !showAdmin && activeTab === 'spice_counter' ? 'text-[#C84B1F]' : 'text-[#795653]/70'
           }`}
           style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold' }}
         >
@@ -930,7 +942,7 @@ export default function App() {
             setActiveTab('inventory');
           }}
           className={`flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] uppercase font-bold transition-colors ${
-            !showAdmin && activeTab === 'inventory' ? 'text-[#D6336C]' : 'text-[#795653]/70'
+            !showAdmin && activeTab === 'inventory' ? 'text-[#C84B1F]' : 'text-[#795653]/70'
           }`}
           style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold' }}
         >
@@ -948,7 +960,7 @@ export default function App() {
             setActiveTab('wallet');
           }}
           className={`flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] uppercase font-bold transition-colors ${
-            !showAdmin && activeTab === 'wallet' ? 'text-[#D6336C]' : 'text-[#795653]/70'
+            !showAdmin && activeTab === 'wallet' ? 'text-[#C84B1F]' : 'text-[#795653]/70'
           }`}
           style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold' }}
         >
@@ -966,7 +978,7 @@ export default function App() {
             setActiveTab('quests');
           }}
           className={`flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] uppercase font-bold transition-colors ${
-            !showAdmin && activeTab === 'quests' ? 'text-[#D6336C]' : 'text-[#795653]/70'
+            !showAdmin && activeTab === 'quests' ? 'text-[#C84B1F]' : 'text-[#795653]/70'
           }`}
           style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold' }}
         >
@@ -984,7 +996,7 @@ export default function App() {
             setActiveTab('special_order');
           }}
           className={`flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] uppercase font-bold transition-colors ${
-            !showAdmin && activeTab === 'special_order' ? 'text-[#D6336C]' : 'text-[#795653]/70'
+            !showAdmin && activeTab === 'special_order' ? 'text-[#C84B1F]' : 'text-[#795653]/70'
           }`}
           style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold' }}
         >
@@ -1001,7 +1013,7 @@ export default function App() {
             setShowCatTownConfirmModal(true);
           }}
           className={`flex flex-col items-center py-1 px-1.5 rounded-xl text-[10px] uppercase font-bold transition-colors ${
-            !showAdmin && (activeTab as string) === 'cat_town' ? 'text-[#D6336C]' : 'text-[#795653]/70'
+            !showAdmin && (activeTab as string) === 'cat_town' ? 'text-[#C84B1F]' : 'text-[#795653]/70'
           }`}
           style={{ fontFamily: "'Cal Sans', sans-serif", fontWeight: 'bold' }}
         >
@@ -1102,7 +1114,7 @@ export default function App() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md bg-[#FFF9F4] rounded-3xl border-2 border-[#795653]/30 shadow-2xl p-6 text-[#795653] max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200 cursor-default"
+            className="relative w-full max-w-md bg-[#FFF9F0] rounded-3xl border-2 border-[#795653]/30 shadow-2xl p-6 text-[#795653] max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200 cursor-default"
           >
             <button
               type="button"
@@ -1131,12 +1143,12 @@ export default function App() {
                   value={feedbackContent}
                   onChange={(e) => setFeedbackContent(e.target.value)}
                   placeholder="Nhập cảm nhận hoặc yêu cầu nam chính mới..."
-                  className="w-full p-3 rounded-2xl border border-[#795653]/25 bg-white text-xs text-[#795653] focus:outline-hidden focus:ring-2 focus:ring-[#F6A6B8]"
+                  className="w-full p-3 rounded-2xl border border-[#795653]/25 bg-white text-xs text-[#795653] focus:outline-hidden focus:ring-2 focus:ring-[#FFB884]"
                 />
                 <button
                   type="submit"
                   disabled={!authToken}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#F6A6B8] hover:bg-[#f391a6] text-[#795653] font-bold text-xs disabled:opacity-50 cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#FFB884] hover:bg-[#FF9D64] text-[#795653] font-bold text-xs disabled:opacity-50 cursor-pointer"
                 >
                   {authToken ? 'GỬI LỜI NHẮN' : 'VUI LÒNG ĐĂNG NHẬP ĐỂ GỬI'}
                 </button>
@@ -1154,19 +1166,19 @@ export default function App() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-sm sm:max-w-md bg-[#FFF9F4] rounded-3xl border-2 border-[#FFB3C6] p-6 sm:p-7 text-center animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto cursor-default"
+            className="relative w-full max-w-sm sm:max-w-md bg-[#FFF9F0] rounded-3xl border-2 border-[#FFD0A6] p-6 sm:p-7 text-center animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto cursor-default"
             style={{
-              boxShadow: '0 20px 45px -15px rgba(225, 63, 124, 0.3), 0 0 0 1px #FFB3C6',
+              boxShadow: '0 20px 45px -15px rgba(223, 95, 38, 0.28), 0 0 0 1px #FFD0A6',
             }}
           >
             {/* Cute Train Stamp */}
-            <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#FFE5EC] border-2 border-[#FFB3C6] flex items-center justify-center text-3xl shadow-xs">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#FFF0DE] border-2 border-[#FFD0A6] flex items-center justify-center text-3xl shadow-xs">
               🚂
             </div>
 
             {/* Title */}
             <h3
-              className="text-lg sm:text-xl font-black text-[#D6336C] tracking-wide mb-3"
+              className="text-lg sm:text-xl font-black text-[#C84B1F] tracking-wide mb-3"
               style={{ fontFamily: "'Cal Sans', sans-serif" }}
             >
               LÊN TÀU ĐẾN THỊ TRẤN CÁ MÈO?
@@ -1185,7 +1197,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setShowCatTownConfirmModal(false)}
-                className="flex-1 py-3 px-4 rounded-2xl bg-white hover:bg-[#FFE5EC] border-2 border-[#795653]/20 text-[#795653] font-black text-xs sm:text-sm transition-all active:scale-95 cursor-pointer shadow-2xs"
+                className="flex-1 py-3 px-4 rounded-2xl bg-white hover:bg-[#FFF0DE] border-2 border-[#795653]/20 text-[#795653] font-black text-xs sm:text-sm transition-all active:scale-95 cursor-pointer shadow-2xs"
                 style={{ fontFamily: "'Cal Sans', sans-serif" }}
               >
                 Hủy
@@ -1200,7 +1212,7 @@ export default function App() {
                 }}
                 className="liquid-glass-btn relative overflow-hidden flex-1 py-3 px-5 rounded-full font-black text-sm sm:text-base tracking-wider flex items-center justify-center gap-2 cursor-pointer select-none active:outline-hidden transition-all duration-300"
                 style={{
-                  color: '#D6336C',
+                  color: '#C84B1F',
                   textShadow: '0 1px 2px rgba(255, 255, 255, 0.95)',
                   fontFamily: "'Cal Sans', sans-serif",
                 }}

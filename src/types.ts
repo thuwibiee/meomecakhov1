@@ -240,6 +240,8 @@ export interface UserLoyaltyCard {
   accumulatedDays: number;
   totalCyclesCompleted: number;
   totalXuEarnedFromLoyalty: number;
+  isRewardClaimed?: boolean;
+  completedAt?: string;
 }
 
 export interface LoyaltyCompletionLog {
@@ -260,6 +262,7 @@ export interface LoyaltyStatusResponse {
     lastCheckInDate: string;
     hasCheckedInToday: boolean;
     isCompleteToday: boolean;
+    hasCompletedCard?: boolean;
   };
 }
 
