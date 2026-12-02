@@ -17,7 +17,6 @@ import {
   getDocFromServer,
   getDocsFromServer,
   onSnapshot,
-  runTransaction,
 } from 'firebase/firestore';
 import firebaseAppletConfig from '../firebase-applet-config.json';
 import {
@@ -1073,6 +1072,8 @@ function makeRes(status: number, data: any): ApiResponse {
     json: async () => data,
   };
 }
+
+const activeLoyaltyCheckIns = new Set<string>();
 
 /**
  * Direct client-side Firebase Auth + Firestore handler replacing all fetch('/api/...') calls.
@@ -2163,22 +2164,33 @@ export async function firebaseApi(rawUrl: string, options: RequestInit = {}): Pr
         };
         await setDoc(cardRef, card);
       } else {
-        card = cardSnap.data() as UserLoyaltyCard;
+        const raw = cardSnap.data() as UserLoyaltyCard;
+        card = {
+          id: raw.id || `ulc_${user.id}`,
+          userId: raw.userId || user.id,
+          lastCheckInDate: raw.lastCheckInDate || '',
+          accumulatedDays: Number(raw.accumulatedDays) || 0,
+          totalCyclesCompleted: Number(raw.totalCyclesCompleted) || 0,
+          totalXuEarnedFromLoyalty: Number(raw.totalXuEarnedFromLoyalty) || 0,
+          isRewardClaimed: Boolean(raw.isRewardClaimed),
+          ...(raw.lastCheckInTimestamp ? { lastCheckInTimestamp: raw.lastCheckInTimestamp } : {}),
+          ...(raw.completedAt ? { completedAt: raw.completedAt } : {}),
+        };
       }
 
       const todayVN = getVietnamDateStr();
       const hasCheckedInToday = card.lastCheckInDate === todayVN;
       const hasCompletedCard = Boolean(
         card.isRewardClaimed ||
-        (card.totalCyclesCompleted || 0) >= 1 ||
-        (card.accumulatedDays || 0) >= 7
+        card.totalCyclesCompleted >= 1 ||
+        card.accumulatedDays >= 7
       );
 
       // Preserve permanent 7/7 completion state (never reset back to 0)
       if (hasCompletedCard && (card.accumulatedDays < 7 || !card.isRewardClaimed)) {
         card.accumulatedDays = 7;
         card.isRewardClaimed = true;
-        card.totalCyclesCompleted = Math.max(1, card.totalCyclesCompleted || 0);
+        card.totalCyclesCompleted = Math.max(1, card.totalCyclesCompleted);
         await setDoc(cardRef, card);
       }
 
@@ -2186,8 +2198,8 @@ export async function firebaseApi(rawUrl: string, options: RequestInit = {}): Pr
         config,
         card: {
           accumulatedDays: hasCompletedCard ? 7 : card.accumulatedDays,
-          totalCyclesCompleted: card.totalCyclesCompleted || 0,
-          totalXuEarnedFromLoyalty: card.totalXuEarnedFromLoyalty || 0,
+          totalCyclesCompleted: card.totalCyclesCompleted,
+          totalXuEarnedFromLoyalty: card.totalXuEarnedFromLoyalty,
           lastCheckInDate: card.lastCheckInDate,
           hasCheckedInToday,
           isCompleteToday: hasCompletedCard && hasCheckedInToday,
@@ -2200,139 +2212,131 @@ export async function firebaseApi(rawUrl: string, options: RequestInit = {}): Pr
       const user = await resolveUser(options);
       if (!user) return makeRes(401, { error: 'Vui lòng đăng nhập.' });
 
-      const todayVN = getVietnamDateStr();
-      const nowIso = new Date().toISOString();
-      const cfgRef = doc(db, 'settings', 'loyalty_config');
-      const cardRef = doc(db, 'user_loyalty_cards', `ulc_${user.id}`);
-      const userRef = doc(db, 'users', user.id);
+      if (activeLoyaltyCheckIns.has(user.id)) {
+        return makeRes(429, { error: 'Đang xử lý đóng mộc, vui lòng đợi trong giây lát nhé ♡' });
+      }
+      activeLoyaltyCheckIns.add(user.id);
 
       try {
-        const result = await runTransaction(db, async (transaction) => {
-          const [cfgSnap, cardSnap, userSnap] = await Promise.all([
-            transaction.get(cfgRef),
-            transaction.get(cardRef),
-            transaction.get(userRef),
-          ]);
+        const cfgSnap = await getDoc(doc(db, 'settings', 'loyalty_config'));
+        const config: LoyaltyCardConfig = cfgSnap.exists()
+          ? (cfgSnap.data() as LoyaltyCardConfig)
+          : DEFAULT_LOYALTY_CONFIG;
 
-          const config: LoyaltyCardConfig = cfgSnap.exists()
-            ? (cfgSnap.data() as LoyaltyCardConfig)
-            : DEFAULT_LOYALTY_CONFIG;
+        if (config.isEnabled === false) {
+          return makeRes(403, { error: 'Tính năng Dấu Chân Khách Quen hiện đang tạm đóng.' });
+        }
 
-          if (!config.isEnabled) {
-            throw { status: 403, error: 'Tính năng Dấu Chân Khách Quen hiện đang tạm đóng.' };
-          }
+        const cardRef = doc(db, 'user_loyalty_cards', `ulc_${user.id}`);
+        const cardSnap = await getDoc(cardRef);
+        const rawCard = cardSnap.exists() ? (cardSnap.data() as UserLoyaltyCard) : null;
 
-          const userData = userSnap.exists() ? (userSnap.data() as User) : user;
-          const card: UserLoyaltyCard = cardSnap.exists()
-            ? { ...(cardSnap.data() as UserLoyaltyCard) }
-            : {
-                id: `ulc_${user.id}`,
-                userId: user.id,
-                lastCheckInDate: '',
-                accumulatedDays: 0,
-                totalCyclesCompleted: 0,
-                totalXuEarnedFromLoyalty: 0,
-                isRewardClaimed: false,
-              };
+        const card: UserLoyaltyCard = {
+          id: rawCard?.id || `ulc_${user.id}`,
+          userId: rawCard?.userId || user.id,
+          lastCheckInDate: rawCard?.lastCheckInDate || '',
+          accumulatedDays: Number(rawCard?.accumulatedDays) || 0,
+          totalCyclesCompleted: Number(rawCard?.totalCyclesCompleted) || 0,
+          totalXuEarnedFromLoyalty: Number(rawCard?.totalXuEarnedFromLoyalty) || 0,
+          isRewardClaimed: Boolean(rawCard?.isRewardClaimed),
+          ...(rawCard?.lastCheckInTimestamp ? { lastCheckInTimestamp: rawCard.lastCheckInTimestamp } : {}),
+          ...(rawCard?.completedAt ? { completedAt: rawCard.completedAt } : {}),
+        };
 
-          const alreadyCompleted = Boolean(
-            card.isRewardClaimed ||
-            (card.totalCyclesCompleted || 0) >= 1 ||
-            (card.accumulatedDays || 0) >= 7
-          );
+        const todayVN = getVietnamDateStr();
+        const nowIso = new Date().toISOString();
 
-          if (alreadyCompleted) {
-            throw {
-              status: 400,
-              error: 'Tài khoản của quý khách đã hoàn thành Thẻ Tích Xu 7 ngày và nhận thưởng rồi! Mỗi tài khoản chỉ được đóng mộc và nhận thưởng 1 lần duy nhất ♡',
-            };
-          }
+        const alreadyCompleted = Boolean(
+          card.isRewardClaimed ||
+          card.totalCyclesCompleted >= 1 ||
+          card.accumulatedDays >= 7
+        );
 
-          if (card.lastCheckInDate === todayVN) {
-            throw {
-              status: 400,
-              error: 'Hôm nay quý khách đã đóng dấu rồi! Hãy quay lại vào ngày mai nhé ♡',
-            };
-          }
+        if (alreadyCompleted) {
+          return makeRes(400, {
+            error: 'Tài khoản của quý khách đã hoàn thành Thẻ Tích Xu 7 ngày và nhận thưởng rồi! Mỗi tài khoản chỉ được đóng mộc và nhận thưởng 1 lần duy nhất ♡',
+          });
+        }
 
-          card.accumulatedDays = Math.min(7, (card.accumulatedDays || 0) + 1);
-          card.lastCheckInDate = todayVN;
-          card.lastCheckInTimestamp = nowIso;
+        if (card.lastCheckInDate === todayVN) {
+          return makeRes(400, {
+            error: 'Hôm nay quý khách đã đóng dấu rồi! Hãy quay lại vào ngày mai nhé ♡',
+          });
+        }
 
-          const isCompleted = card.accumulatedDays >= 7;
-          const dailyReward = Math.max(0, Number(config.dailyRewardCoins ?? 5));
-          const cycleReward = isCompleted ? Math.max(0, Number(config.rewardCoins) || 50) : 0;
-          const totalEarnedThisCheckIn = dailyReward + cycleReward;
-          let newBalance = Number(userData.balance || 0);
+        card.accumulatedDays = Math.min(7, card.accumulatedDays + 1);
+        card.lastCheckInDate = todayVN;
+        card.lastCheckInTimestamp = nowIso;
 
-          if (totalEarnedThisCheckIn > 0) {
-            newBalance += totalEarnedThisCheckIn;
-            card.totalXuEarnedFromLoyalty = (card.totalXuEarnedFromLoyalty || 0) + totalEarnedThisCheckIn;
-            transaction.update(userRef, { balance: newBalance });
+        const isCompleted = card.accumulatedDays >= 7;
+        const dailyReward = Math.max(0, Number(config.dailyRewardCoins ?? 5));
+        const cycleReward = isCompleted ? Math.max(0, Number(config.rewardCoins) || 50) : 0;
+        const totalEarnedThisCheckIn = dailyReward + cycleReward;
+        let newBalance = Number(user.balance || 0);
 
-            const txId = genId('tx');
-            transaction.set(doc(db, 'wallet_transactions', txId), {
-              id: txId,
-              userId: user.id,
-              type: 'DAILY_QUEST',
-              amount: totalEarnedThisCheckIn,
-              balanceAfter: newBalance,
-              referenceId: `loyalty_day_${card.accumulatedDays}`,
-              description: isCompleted
-                ? `Đóng mộc hàng ngày (+${dailyReward} Xu) & Hoàn thành thẻ (+${cycleReward} Xu)`
-                : `Đóng mộc Dấu Chân Khách Quen (Ngày ${card.accumulatedDays}/7)`,
-              createdAt: nowIso,
-            });
-          }
+        if (isCompleted) {
+          card.totalCyclesCompleted = 1;
+          card.isRewardClaimed = true;
+          card.completedAt = nowIso;
+        }
 
-          if (isCompleted) {
-            card.totalCyclesCompleted = 1;
-            card.isRewardClaimed = true;
-            card.completedAt = nowIso;
+        if (totalEarnedThisCheckIn > 0) {
+          newBalance += totalEarnedThisCheckIn;
+          card.totalXuEarnedFromLoyalty += totalEarnedThisCheckIn;
+        }
 
-            const logId = genId('lcl');
-            transaction.set(doc(db, 'loyalty_logs', logId), {
-              id: logId,
-              userId: user.id,
-              username: user.username,
-              cycleNumber: 1,
-              rewardCoins: totalEarnedThisCheckIn,
-              completedAt: nowIso,
-            });
-          }
+        // Persist stamped card state first to prevent duplicate check-ins
+        await setDoc(cardRef, card);
 
-          transaction.set(cardRef, card);
+        if (totalEarnedThisCheckIn > 0) {
+          await updateDoc(doc(db, 'users', user.id), { balance: newBalance });
 
-          return {
-            isCompleted,
-            dailyReward,
-            totalEarnedThisCheckIn,
-            card,
-            newBalance,
-          };
-        });
+          const txId = genId('tx');
+          await setDoc(doc(db, 'wallet_transactions', txId), {
+            id: txId,
+            userId: user.id,
+            type: 'DAILY_QUEST',
+            amount: totalEarnedThisCheckIn,
+            balanceAfter: newBalance,
+            referenceId: `loyalty_day_${card.accumulatedDays}`,
+            description: isCompleted
+              ? `Đóng mộc hàng ngày (+${dailyReward} Xu) & Hoàn thành thẻ (+${cycleReward} Xu)`
+              : `Đóng mộc Dấu Chân Khách Quen (Ngày ${card.accumulatedDays}/7)`,
+            createdAt: nowIso,
+          });
+        }
+
+        if (isCompleted) {
+          const logId = genId('lcl');
+          await setDoc(doc(db, 'loyalty_logs', logId), {
+            id: logId,
+            userId: user.id,
+            username: user.username,
+            cycleNumber: 1,
+            rewardCoins: totalEarnedThisCheckIn,
+            completedAt: nowIso,
+          });
+        }
 
         const randomMsg = RANDOM_PAW_MESSAGES[Math.floor(Math.random() * RANDOM_PAW_MESSAGES.length)];
-        const dailyEarnText = result.dailyReward > 0 ? ` (+${result.dailyReward} Xu điểm danh)` : '';
-        const completionMsg = `CHÚC MỪNG QUÝ KHÁCH ♡ Quý khách đã đóng mộc ngày 7/7 và nhận được +${result.totalEarnedThisCheckIn} XU CÁ!`;
+        const dailyEarnText = dailyReward > 0 ? ` (+${dailyReward} Xu điểm danh)` : '';
+        const completionMsg = `CHÚC MỪNG QUÝ KHÁCH ♡ Quý khách đã đóng mộc ngày 7/7 và nhận được +${totalEarnedThisCheckIn} XU CÁ!`;
         const normalMsg = `${randomMsg}${dailyEarnText}`;
 
         return makeRes(200, {
           success: true,
-          message: result.isCompleted ? completionMsg : normalMsg,
-          isCompleted: result.isCompleted,
-          hasCompletedCard: result.isCompleted,
-          rewardCoins: result.totalEarnedThisCheckIn,
-          accumulatedDays: result.card.accumulatedDays,
-          totalCyclesCompleted: result.card.totalCyclesCompleted,
-          totalXuEarnedFromLoyalty: result.card.totalXuEarnedFromLoyalty,
-          updatedBalance: result.newBalance,
+          message: isCompleted ? completionMsg : normalMsg,
+          isCompleted,
+          hasCompletedCard: isCompleted,
+          rewardCoins: totalEarnedThisCheckIn,
+          accumulatedDays: card.accumulatedDays,
+          totalCyclesCompleted: card.totalCyclesCompleted,
+          totalXuEarnedFromLoyalty: card.totalXuEarnedFromLoyalty,
+          lastCheckInDate: todayVN,
+          updatedBalance: newBalance,
         });
-      } catch (err: any) {
-        if (err && typeof err.status === 'number' && typeof err.error === 'string') {
-          return makeRes(err.status, { error: err.error });
-        }
-        throw err;
+      } finally {
+        activeLoyaltyCheckIns.delete(user.id);
       }
     }
 

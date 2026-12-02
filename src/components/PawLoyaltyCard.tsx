@@ -109,7 +109,11 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
   // Handle stamping today's paw
   const handleCheckIn = async (targetDay: number) => {
     if (!authToken) {
-      if (onOpenAuth) onOpenAuth();
+      if (onOpenAuth) {
+        onOpenAuth();
+      } else {
+        setToastMessage('Vui lòng đăng nhập để đóng mộc Thẻ Tích Xu nhé ♡');
+      }
       return;
     }
     if (
@@ -141,6 +145,20 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
         throw new Error(data.error || 'Điểm danh không thành công.');
       }
 
+      // Immediately sync card UI state from check-in response so stamp stays visible
+      setLoyaltyData((prev) => ({
+        config: prev?.config || { isEnabled: true, rewardCoins: 50, dailyRewardCoins: 5 },
+        card: {
+          accumulatedDays: Number(data.accumulatedDays ?? targetDay),
+          totalCyclesCompleted: Number(data.totalCyclesCompleted ?? (data.isCompleted ? 1 : 0)),
+          totalXuEarnedFromLoyalty: Number(data.totalXuEarnedFromLoyalty ?? (prev?.card.totalXuEarnedFromLoyalty || 0)),
+          lastCheckInDate: data.lastCheckInDate || prev?.card.lastCheckInDate || '',
+          hasCheckedInToday: true,
+          isCompleteToday: Boolean(data.isCompleted),
+          hasCompletedCard: Boolean(data.hasCompletedCard || data.isCompleted),
+        },
+      }));
+
       setTimeout(() => {
         setStampingDay(null);
       }, 700);
@@ -170,11 +188,11 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
     }
   };
 
-  const rawAccumulatedDays = loyaltyData?.card.accumulatedDays || 0;
+  const rawAccumulatedDays = Number(loyaltyData?.card.accumulatedDays) || 0;
   const hasCheckedInToday = !!loyaltyData?.card.hasCheckedInToday;
   const hasCompletedCard = Boolean(
     loyaltyData?.card.hasCompletedCard ||
-    (loyaltyData?.card.totalCyclesCompleted || 0) >= 1 ||
+    (Number(loyaltyData?.card.totalCyclesCompleted) || 0) >= 1 ||
     rawAccumulatedDays >= 7
   );
   const accumulatedDays = hasCompletedCard ? 7 : rawAccumulatedDays;
@@ -186,7 +204,11 @@ export const PawLoyaltyCard: React.FC<PawLoyaltyCardProps> = ({
   // Click handler on any cell
   const handleCellClick = (day: number) => {
     if (!authToken) {
-      if (onOpenAuth) onOpenAuth();
+      if (onOpenAuth) {
+        onOpenAuth();
+      } else {
+        setToastMessage('Vui lòng đăng nhập để đóng mộc Thẻ Tích Xu nhé ♡');
+      }
       return;
     }
 
