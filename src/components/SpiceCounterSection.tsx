@@ -161,6 +161,10 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
     const titleStr = (editingSpice.title || '').trim();
     const contentStr = (editingSpice.content || '').trim();
     const rawDocsUrl = (editingSpice.docsUrl || '').trim();
+    if (rawDocsUrl && /^(javascript|data|vbscript):/i.test(rawDocsUrl)) {
+      setErrorMessage('Link Google Docs không hợp lệ. Vui lòng nhập URL bắt đầu bằng https://');
+      return;
+    }
     const docsUrlStr = rawDocsUrl
       ? (rawDocsUrl.startsWith('http://') || rawDocsUrl.startsWith('https://') ? rawDocsUrl : `https://${rawDocsUrl}`)
       : '';
@@ -171,13 +175,12 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
       setErrorMessage('Vui lòng nhập Tiêu đề cho bài gia vị.');
       return;
     }
-    if (typeVal === 'command') {
-      if (!contentStr && !docsUrlStr) {
-        setErrorMessage('Vui lòng nhập ít nhất 1 trong 2 mục: Lệnh để sao chép hoặc Link GG Docs của lệnh.');
-        return;
-      }
-    } else if (!contentStr) {
-      setErrorMessage('Vui lòng nhập Nội dung chi tiết cho Tủ Ướp Cá.');
+    if (!contentStr && !docsUrlStr) {
+      setErrorMessage(
+        typeVal === 'command'
+          ? 'Vui lòng nhập ít nhất 1 trong 2 mục: Lệnh để sao chép hoặc Link GG Docs của lệnh.'
+          : 'Vui lòng nhập ít nhất 1 trong 2 mục: Nội dung chi tiết hoặc Link GG Docs cho Tủ Ướp Cá.'
+      );
       return;
     }
 
@@ -189,7 +192,7 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
         ...editingSpice,
         title: titleStr,
         content: contentStr,
-        docsUrl: typeVal === 'command' ? docsUrlStr : '',
+        docsUrl: docsUrlStr,
         author: authorStr,
         type: typeVal,
       };
@@ -592,7 +595,36 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                         )}
                       </>
                     ) : (
-                      <p className="line-clamp-4 whitespace-pre-wrap leading-relaxed">{spice.content}</p>
+                      <>
+                        {spice.content && (
+                          <p className="line-clamp-4 whitespace-pre-wrap leading-relaxed">{spice.content}</p>
+                        )}
+                        {spice.docsUrl && (
+                          <div
+                            className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border"
+                            style={{
+                              backgroundColor: '#FFD6A6',
+                              borderColor: '#FFF6A1',
+                              color: '#df5f26',
+                            }}
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <Link2 className="w-3.5 h-3.5 shrink-0" style={{ color: '#df5f26' }} />
+                              <span className="text-[11px] font-bold truncate">Link Google Docs Tủ Ướp Cá</span>
+                            </div>
+                            <a
+                              href={spice.docsUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="py-1 px-2.5 rounded-lg bg-white hover:bg-sky-600 text-[#df5f26] hover:text-white border border-sky-200 text-[10px] font-extrabold inline-flex items-center gap-1 shrink-0 transition-all shadow-2xs"
+                            >
+                              <span>MỞ DOCS</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          </div>
+                        )}
+                      </>
                     )}
                   </div>
                 </div>
@@ -747,8 +779,58 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
                 )}
               </div>
             ) : (
-              <div className="p-4 rounded-2xl bg-white border border-[#795653]/15 text-xs sm:text-sm text-[#795653] leading-relaxed whitespace-pre-wrap shadow-inner">
-                {readingSpice.content}
+              <div className="space-y-4">
+                {readingSpice.content && (
+                  <div className="p-4 rounded-2xl bg-white border border-[#795653]/15 text-xs sm:text-sm text-[#795653] leading-relaxed whitespace-pre-wrap shadow-inner">
+                    {readingSpice.content}
+                  </div>
+                )}
+
+                {readingSpice.docsUrl && (
+                  <div className="p-4 rounded-2xl bg-sky-50/90 border-2 border-sky-200 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs font-extrabold text-sky-900">
+                        <Link2 className="w-4 h-4 text-sky-600 shrink-0" />
+                        <span>Link Google Docs Tủ Ướp Cá</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleCopyCommand(readingSpice.docsUrl || '', `${readingSpice.id}_docs`)}
+                          className={`py-1.5 px-3 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs border ${
+                            copiedId === `${readingSpice.id}_docs`
+                              ? 'bg-emerald-500 text-white border-emerald-400'
+                              : 'bg-white hover:bg-sky-100 text-sky-800 border-sky-200'
+                          }`}
+                        >
+                          {copiedId === `${readingSpice.id}_docs` ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 stroke-[3]" />
+                              <span>Đã Copy Link ✓</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3.5 h-3.5" />
+                              <span>Sao Chép Link</span>
+                            </>
+                          )}
+                        </button>
+                        <a
+                          href={readingSpice.docsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="py-1.5 px-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-xs transition-all"
+                        >
+                          <span>Mở Google Docs</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
+                    </div>
+                    <p className="text-[11px] text-sky-700/90 font-mono break-all bg-white/80 px-3 py-2 rounded-xl border border-sky-200/80">
+                      {readingSpice.docsUrl}
+                    </p>
+                  </div>
+                )}
               </div>
             )}
 
@@ -857,18 +939,44 @@ export const SpiceCounterSection: React.FC<SpiceCounterSectionProps> = ({
               </div>
 
               {editingSpice.type === 'lore' ? (
-                <div>
-                  <label className="text-xs font-bold text-[#795653] mb-1 block">
-                    Nội dung chi tiết <span className="text-rose-500">*</span>
-                  </label>
-                  <textarea
-                    rows={8}
-                    required
-                    placeholder="Nhập nội dung bối cảnh, luật ngầm hoặc thiết lập nhân vật..."
-                    value={editingSpice.content || ''}
-                    onChange={(e) => setEditingSpice({ ...editingSpice, content: e.target.value })}
-                    className="w-full p-3.5 rounded-xl border border-[#795653]/25 text-xs font-medium leading-relaxed bg-[#FFF9F0]/50 focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#FF8E5B] resize-y"
-                  />
+                <div className="space-y-3 p-3.5 rounded-2xl bg-[#FFF9F0] border border-[#FF8E5B]/40">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold text-[#DF5F26]">
+                      2 Tùy chọn cho Tủ Ướp Cá
+                    </span>
+                    <span className="text-[10px] font-bold text-[#795653]/70">
+                      (Điền 1 trong 2 hoặc cả 2)
+                    </span>
+                  </div>
+
+                  {/* Option 1: Nội dung chi tiết */}
+                  <div>
+                    <label className="text-xs font-bold text-[#795653] mb-1 block">
+                      Option 1: Nội dung chi tiết (Text)
+                    </label>
+                    <textarea
+                      rows={6}
+                      placeholder="Nhập nội dung bối cảnh, luật ngầm hoặc thiết lập nhân vật..."
+                      value={editingSpice.content || ''}
+                      onChange={(e) => setEditingSpice({ ...editingSpice, content: e.target.value })}
+                      className="w-full p-3.5 rounded-xl border border-[#795653]/25 text-xs font-medium leading-relaxed bg-white focus:outline-hidden focus:ring-2 focus:ring-[#FF8E5B] resize-y"
+                    />
+                  </div>
+
+                  {/* Option 2: Link GG Docs của Tủ Ướp Cá */}
+                  <div>
+                    <label className="text-xs font-bold text-[#795653] mb-1 flex items-center gap-1.5">
+                      <Link2 className="w-3.5 h-3.5 text-sky-600" />
+                      <span>Option 2: Link GG Docs của Tủ Ướp Cá</span>
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="https://docs.google.com/document/d/..."
+                      value={editingSpice.docsUrl ?? ''}
+                      onChange={(e) => setEditingSpice({ ...editingSpice, docsUrl: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#795653]/25 text-xs font-medium text-[#795653] bg-white focus:outline-hidden focus:ring-2 focus:ring-sky-400"
+                    />
+                  </div>
                 </div>
               ) : (
                 <div className="space-y-3 p-3.5 rounded-2xl bg-[#FFF9F0] border border-[#FF8E5B]/40">

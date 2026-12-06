@@ -1640,6 +1640,9 @@ export async function firebaseApi(rawUrl: string, options: RequestInit = {}): Pr
       const cleanTitle = (title || '').trim();
       const cleanContent = (content || '').trim();
       const rawDocsUrl = (docsUrl || '').trim();
+      if (rawDocsUrl && /^(javascript|data|vbscript):/i.test(rawDocsUrl)) {
+        return makeRes(400, { error: 'Link Google Docs không hợp lệ.' });
+      }
       const cleanDocsUrl = rawDocsUrl
         ? (rawDocsUrl.startsWith('http://') || rawDocsUrl.startsWith('https://') ? rawDocsUrl : `https://${rawDocsUrl}`)
         : '';
@@ -1647,12 +1650,13 @@ export async function firebaseApi(rawUrl: string, options: RequestInit = {}): Pr
       if (!cleanTitle) {
         return makeRes(400, { error: 'Vui lòng nhập tiêu đề gia vị.' });
       }
-      if (typeVal === 'command') {
-        if (!cleanContent && !cleanDocsUrl) {
-          return makeRes(400, { error: 'Vui lòng nhập Lệnh để sao chép hoặc Link GG Docs của lệnh.' });
-        }
-      } else if (!cleanContent) {
-        return makeRes(400, { error: 'Vui lòng nhập nội dung chi tiết cho Tủ Ướp Cá.' });
+      if (!cleanContent && !cleanDocsUrl) {
+        return makeRes(400, {
+          error:
+            typeVal === 'command'
+              ? 'Vui lòng nhập Lệnh để sao chép hoặc Link GG Docs của lệnh.'
+              : 'Vui lòng nhập nội dung chi tiết hoặc Link GG Docs cho Tủ Ướp Cá.',
+        });
       }
 
       const nowIso = new Date().toISOString();
@@ -1668,7 +1672,7 @@ export async function firebaseApi(rawUrl: string, options: RequestInit = {}): Pr
         type: typeVal,
         title: cleanTitle,
         content: cleanContent,
-        docsUrl: typeVal === 'command' ? cleanDocsUrl : '',
+        docsUrl: cleanDocsUrl,
         author: (author || '').trim() || 'Chủ Tiệm',
         createdAt: preservedCreatedAt,
         updatedAt: nowIso,

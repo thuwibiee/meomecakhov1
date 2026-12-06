@@ -2184,6 +2184,10 @@ app.post('/api/admin/spices', authMiddleware, adminMiddleware, (req, res) => {
   const cleanTitle = (title || '').trim();
   const cleanContent = (content || '').trim();
   const rawDocsUrl = (docsUrl || '').trim();
+  if (rawDocsUrl && /^(javascript|data|vbscript):/i.test(rawDocsUrl)) {
+    res.status(400).json({ error: 'Link Google Docs không hợp lệ.' });
+    return;
+  }
   const cleanDocsUrl = rawDocsUrl
     ? (rawDocsUrl.startsWith('http://') || rawDocsUrl.startsWith('https://') ? rawDocsUrl : `https://${rawDocsUrl}`)
     : '';
@@ -2192,13 +2196,13 @@ app.post('/api/admin/spices', authMiddleware, adminMiddleware, (req, res) => {
     res.status(400).json({ error: 'Vui lòng nhập tiêu đề gia vị.' });
     return;
   }
-  if (typeVal === 'command') {
-    if (!cleanContent && !cleanDocsUrl) {
-      res.status(400).json({ error: 'Vui lòng nhập Lệnh để sao chép hoặc Link GG Docs của lệnh.' });
-      return;
-    }
-  } else if (!cleanContent) {
-    res.status(400).json({ error: 'Vui lòng nhập nội dung gia vị.' });
+  if (!cleanContent && !cleanDocsUrl) {
+    res.status(400).json({
+      error:
+        typeVal === 'command'
+          ? 'Vui lòng nhập Lệnh để sao chép hoặc Link GG Docs của lệnh.'
+          : 'Vui lòng nhập nội dung chi tiết hoặc Link GG Docs cho Tủ Ướp Cá.',
+    });
     return;
   }
 
@@ -2213,7 +2217,7 @@ app.post('/api/admin/spices', authMiddleware, adminMiddleware, (req, res) => {
     }
     existing.title = cleanTitle;
     existing.content = cleanContent;
-    existing.docsUrl = typeVal === 'command' ? cleanDocsUrl : '';
+    existing.docsUrl = cleanDocsUrl;
     existing.author = author ? author.trim() : existing.author;
     existing.type = typeVal;
     existing.updatedAt = new Date().toISOString();
@@ -2224,7 +2228,7 @@ app.post('/api/admin/spices', authMiddleware, adminMiddleware, (req, res) => {
       type: typeVal,
       title: cleanTitle,
       content: cleanContent,
-      docsUrl: typeVal === 'command' ? cleanDocsUrl : '',
+      docsUrl: cleanDocsUrl,
       author: author ? author.trim() : 'Chủ Tiệm',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
